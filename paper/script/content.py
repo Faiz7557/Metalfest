@@ -208,6 +208,56 @@ PUSTAKA = {
                    "tentang Keselamatan dan Kesehatan Kerja Lingkungan Kerja*, Berita Negara RI Tahun 2018 Nomor 567.",
     "ferrell1976": "E. F. Ferrell, \"Recovering gold from scrap electronic solders by drossing,\" U.S. Bureau of Mines, "
                    "Report of Investigations 8169, 1976.",
+    # --- sumber yang hanya dipakai di lampiran ---
+    "jia2013": "G.-B. Jia, B. Yang, dan D.-C. Liu, \"Deeply removing lead from Pb-Sn alloy with vacuum distillation,\" "
+               "*Trans. Nonferrous Met. Soc. China*, vol. 23, no. 6, hlm. 1822–1831, 2013, "
+               "doi: 10.1016/S1003-6326(13)62666-7.",
+    "kong2012": "L. Kong, B. Yang, Y. Li, B. Xu, D. Liu, dan G. Jia, \"Application of MIVM for Pb-Sn system in vacuum "
+                "distillation,\" *Metall. Mater. Trans. B*, vol. 43, no. 6, hlm. 1649–1656, 2012, "
+                "doi: 10.1007/s11663-012-9726-3.",
+    "pu2018": "Z. Pu, J. Han, Y. Li, Y. Dai, B. Yang, dan A. Wang, \"Removal of arsenic from crude tin by vacuum "
+              "distillation,\" *Mater. Trans.*, vol. 59, no. 2, hlm. 311–315, 2018, doi: 10.2320/matertrans.M2017303.",
+    "yang2025": "Y. Yang, Z. Wang, X. Wang, W. Xu, H. Yuan, Q. Liu, R. Xu, dan L. Yang, \"Efficient electrolytic refining "
+                "of crude solder assisted by additives in a fluosilicic acid system,\" *Materials*, vol. 18, no. 17, "
+                "Art. no. 4122, 2025, doi: 10.3390/ma18174122.",
+    "mysteel": "Mysteel, \"Xi dianjie jinglian chejian sheji [Desain bengkel elektrorefining timah],\" ensiklopedia daring, 2009. "
+               "[Daring]. Tersedia: https://baike.mysteel.com/doc/view/49568.html (diakses 6 Des. 2026).",
+    "chmm": "Hunan CHMM Metallurgy Engineering Co., Ltd., \"Lead-tin vacuum distillation unit,\" spesifikasi produk. "
+            "[Daring]. Tersedia: https://www.chmme.com/metal-vacuum-distillation-furnace/lead-distillation-furnace/"
+            "pb-vacuum-distillation-unit.html (diakses 6 Des. 2026).",
+    "alibaba": "Alibaba.com, \"Tin lead vacuum distillation furnace (CHMM, kapasitas 6 t/d),\" listing produk. [Daring]. "
+               "Tersedia: https://www.alibaba.com/product-introduction/Tin-Lead-vacuum-distillation-furnace_"
+               "1600114642312.html (diakses 6 Des. 2026).",
+    "dming": "Henan Dming Technology Co., Ltd., \"1200c vacuum distillation furnace for lead-tin alloy purification,\" "
+             "Made-in-China.com. [Daring]. Tersedia: https://dmingfurnace.en.made-in-china.com/product/vdWGFiHArMVz/"
+             "China-1200c-Vacuum-Distillation-Furnace-for-Lead-Tin-Alloy-Purification.html (diakses 6 Des. 2026).",
+    "metalcharts": "MetalCharts, \"Scrap lead prices per pound,\" 18 Sep. 2026. [Daring]. Tersedia: "
+                   "https://metalcharts.org/scrap-lead-prices (diakses 6 Des. 2026).",
+    "kemenlh2026": "Kementerian Lingkungan Hidup, \"Soroti potensi pembuangan limbah liar, Menteri LH: Kontrak pengolahan "
+                   "B3 wajib ke pengelola, bukan transporter,\" 15 Agu. 2026. [Daring]. Tersedia: "
+                   "https://www.kemenlh.go.id/news/detail/soroti-potensi-pembuangan-limbah-liar-menteri-lh-kontrak-"
+                   "pengolahan-b3-wajib-ke-pengelola-bukan-transporter (diakses 6 Des. 2026).",
+    "bpjs": "BPJS Ketenagakerjaan, \"Berapa besaran iuran JHT, JKK, JKM, JP dan JKP?,\" 17 Des. 2025. [Daring]. "
+            "Tersedia: https://www.bpjsketenagakerjaan.go.id/artikel/18913/artikel-berapa-besaran-iuran-jht-jkk-jkm-jp-"
+            "dan-jkp (diakses 6 Des. 2026).",
+    "kepgub703": "Gubernur Banten, *Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum "
+                 "Kabupaten/Kota di Provinsi Banten Tahun 2026*, Serang, 2025.",
+    "hukumonline2026": "Firyalfatin, \"Kemendag terbitkan dua Permendag ekspor, aturan dipangkas untuk komoditas "
+                       "strategis,\" *Hukumonline*, 9 Apr. 2026. [Daring]. Tersedia: https://www.hukumonline.com/berita/"
+                       "a/kemendag-terbitkan-dua-permendag-ekspor--aturan-dipangkas-untuk-komoditas-strategis-"
+                       "lt69d74b8c702e6/ (diakses 6 Des. 2026).",
+    "uu7": "Pemerintah Republik Indonesia, *Undang-Undang Nomor 7 Tahun 2021 tentang Harmonisasi Peraturan "
+           "Perpajakan*, Jakarta, 2021.",
+    "pmk72": "Menteri Keuangan Republik Indonesia, *Peraturan Menteri Keuangan Nomor 72 Tahun 2023 tentang Penyusutan "
+             "Harta Berwujud dan/atau Amortisasi Harta Tak Berwujud untuk Keperluan Perpajakan*, Jakarta, 2023.",
+    "kepmen102": "Menteri Tenaga Kerja dan Transmigrasi Republik Indonesia, *Keputusan Menteri Nomor KEP.102/MEN/VI/2004 "
+                 "tentang Waktu Kerja Lembur dan Upah Kerja Lembur*, Jakarta, 2004.",
+    "osha": "U.S. Occupational Safety and Health Administration, \"Lead,\" 29 CFR 1910.1025. [Daring]. Tersedia: "
+            "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1025 (diakses 6 Des. 2026).",
+    "permenlhk6": "Menteri Lingkungan Hidup dan Kehutanan Republik Indonesia, *Peraturan Menteri LHK Nomor 6 Tahun 2021 "
+                  "tentang Tata Cara dan Persyaratan Pengelolaan Limbah Bahan Berbahaya dan Beracun*, Jakarta, 2021.",
+    "pp50": "Pemerintah Republik Indonesia, *Peraturan Pemerintah Nomor 50 Tahun 2012 tentang Penerapan Sistem "
+            "Manajemen Keselamatan dan Kesehatan Kerja*, Jakarta, 2012.",
 }
 
 # Lampiran: (kode, judul, sumber). "model:<awalan judul §>" dari model/output_case02.md;
@@ -224,7 +274,7 @@ LAMPIRAN = [
     ("I", "Analisis Ketidakpastian", ["fig:ketidakpastian.png", "model:9.1", "model:9.2", "model:9.3", "model:10."]),
     ("J", "Validasi dan Konteks REMIND", ["model:11.", "model:12."]),
     ("K", "K3 dan Lingkungan", ["md:EA/lampiran/Lampiran_K_K3_lingkungan.md"]),
-    ("L", "Peta Jalan dan Gerbang Keputusan", ["fig:peta_jalan.png", "md:EA/lampiran/Lampiran_L_peta_jalan.md"]),
+    ("L", "Peta Jalan dan Gerbang Keputusan", ["md:EA/lampiran/Lampiran_L_peta_jalan.md", "fig:peta_jalan.png"]),
 ]
 
 ABSTRAK = _isi(ABSTRAK)

@@ -28,9 +28,9 @@ ALIRAN = [  # (no, kunci neraca, nama, tujuan)
     (3, "dross_S1", "Dross S1 (Cu6Sn5 + oksida)", "ke pemanfaat limbah B3 berizin"),
     (4, "paduan_S1", "Paduan Sn-Pb bersih", "produk L1, atau umpan S2"),
     (5, "kondensat_S2", "Kondensat Pb", "jual ke smelter Pb sekunder berizin"),
-    (6, "crude_S2", "Crude tin", "produk L2, atau anoda S3"),
-    (7, "katoda_S3", "Katoda Sn", "produk L3 (target ≥99,9% Sn)"),
-    (8, "slime_S3", "Slime anoda S3 (PbSO4, Ag)", "jual ke refiner logam mulia/Pb"),
+    (6, "crude_S2", "Crude tin", "produk L2, atau anode S3"),
+    (7, "katoda_S3", "Katode Sn", "produk L3 (target ≥99,9% Sn)"),
+    (8, "slime_S3", "Slime anode S3 (PbSO4, Ag)", "jual ke refiner logam mulia/Pb"),
 ]
 
 
@@ -93,7 +93,7 @@ def diagram_alir(p, s):
         cell.set_height(0.1)
         if r == 0:
             cell.set_text_props(weight="bold")
-    fig.text(0.02, 0.01, "Satuan kg/bulan, logam saja (reagen dan oksigen tidak dihitung).\nSn katoda 100% adalah "
+    fig.text(0.02, 0.01, "Satuan kg/bulan, logam saja (reagen dan oksigen tidak dihitung).\nSn katode 100% adalah "
                          "artefak model; target spesifikasi ≥99,9%.", fontsize=7, color=TEKS2)
     fig.savefig(OUT / "diagram_alir_aliran.png", dpi=300)
     plt.close(fig)
@@ -398,18 +398,21 @@ def ketidakpastian(p):
 
 
 def peta_jalan(p):
-    """Gambar 5 naskah: Gantt implementasi bertahap + gerbang keputusan (sumber: Lampiran L, tabel L.1 dan L.3)."""
-    ambang = m.ambang_p0(p, "L2", 7.5)
-    s23 = m.silang_skala(p, "L2", "L3")
-    gerbang = [(3, "G0", f"p0 <{angka(ambang * 100, '.1f')}% dan izin terbit"), (6, "G1", f"skala ≥{angka(m.silang_skala(p, 'L1', 'L2'), '.1f')} t/bulan"),
-               (15, "G2", f"skala ≥{angka(s23, '.1f')} t atau Ag ≥{angka(m.ambang_ag(p, 7.5) * 100, '.3f')}%")]
-    # (label, mulai bangun, selesai bangun, akhir operasi, warna, CAPEX kumulatif, posisi label CAPEX)
+    """Gambar L.1: Gantt implementasi bertahap + gerbang keputusan (sumber: Lampiran L, tabel L.1 dan L.3)."""
+    ambang = m.ambang_p0(p, "L1", m.S_REAL)
+    s12, s23 = m.silang_skala(p, "L1", "L2"), m.silang_skala(p, "L2", "L3")
+    impas = m.selisih_pay_impas(p, 7.5)
+    gerbang = [(3, "G0", f"p0 <{angka(ambang * 100, '.1f')}% (L1, {angka(m.S_REAL, 'g')} t) dan izin terbit"),
+               (9, "G1", f"skala ≥{angka(s12, '.1f')} t dan selisih payable ≥{angka(impas * 100, '.1f')} poin"),
+               (21, "G2", f"skala ≥{angka(s23, '.0f')} t atau Ag ≥{angka(m.ambang_ag(p, 7.5) * 100, '.3f')}%")]
+    cx = {lv: m.capex_level(p, lv, 7.5) for lv in m.LEVEL}
+    # (label, mulai bangun, selesai bangun, akhir operasi, warna, CAPEX kumulatif, posisi label CAPEX (x, dy, ha))
     baris = [("Assay, izin", 0, 3, None, ABU, None, None),
-             ("L1 kettle S0–S1", 0, 6, 21, LEVEL_WARNA["L1"], m.LEVEL["L1"]["capex"], (6.3, -0.33)),
-             ("L2 tungku S2", 3, 9, 21, LEVEL_WARNA["L2"], m.LEVEL["L2"]["capex"], (9.3, -0.33)),
-             ("Pilot sel S3", 9, 15, None, ABU2, None, None),
-             ("L3 sel S3", 15, 21, None, LEVEL_WARNA["L3"], m.LEVEL["L3"]["capex"], (11.0, 0.33))]
-    fig, ax = plt.subplots(figsize=(3.05, 3.6), layout="constrained")
+             ("L1 kettle + pemisah", 3, 6, 27, LEVEL_WARNA["L1"], cx["L1"], (6.3, -0.33, "left")),
+             ("L2 tungku S2", 9, 15, 27, LEVEL_WARNA["L2"], cx["L2"], (15.3, -0.33, "left")),
+             ("Pilot sel S3", 15, 21, None, ABU2, None, None),
+             ("L3 sel S3", 21, 27, None, LEVEL_WARNA["L3"], cx["L3"], (20.6, 0, "right"))]
+    fig, ax = plt.subplots(figsize=(6.1, 3.0), layout="constrained")
     for i, (lab, a, b, op, c, capex, pos) in enumerate(baris):
         y = len(baris) - 1 - i
         bersyarat = lab.startswith("L3")
@@ -420,18 +423,18 @@ def peta_jalan(p):
             ax.text(op, y + 0.17, "operasi", fontsize=7, color=TEKS2, ha="right", va="bottom")
         if capex:
             ax.text(pos[0], y + pos[1], f"CAPEX US${angka(capex / 1e3)} rb", fontsize=7, color=TEKS,
-                    va="bottom" if pos[1] > 0 else "center")
+                    va="center", ha=pos[2])
     for x, g, _ in gerbang:
         ax.axvline(x, color=TEKS, lw=0.6, ls=(0, (2, 2)), zorder=0)
         ax.text(x, len(baris) - 0.45, g, ha="center", va="bottom", fontsize=7, weight="bold",
                 bbox=dict(boxstyle="round,pad=0.12", fc="#ffffff", ec=TEKS, lw=0.6))
-    ax.text(0.2, -1.1, chr(10).join(f"{g}: {syarat}" for _, g, syarat in gerbang), fontsize=7, color=TEKS,
+    ax.text(0.4, -1.1, chr(10).join(f"{g}: {syarat}" for _, g, syarat in gerbang), fontsize=7, color=TEKS,
             va="center", linespacing=1.25, zorder=3,
             bbox=dict(boxstyle="round,pad=0.3", fc="#ffffff", ec=ABU2, lw=0.6))
     ax.set_yticks(range(len(baris)), [r[0] for r in reversed(baris)], fontsize=7)
-    ax.set_xlim(0, 21), ax.set_ylim(-1.75, len(baris) + 0.05)
-    ax.set_xticks([0, 3, 6, 9, 12, 15, 18, 21])
-    ax.set_xlabel("Bulan sejak keputusan investasi", fontsize=7)
+    ax.set_xlim(0, 27), ax.set_ylim(-1.75, len(baris) + 0.05)
+    ax.set_xticks([0, 3, 6, 9, 15, 21, 27])
+    ax.set_xlabel("Bulan sejak keputusan memulai Fase 0", fontsize=7)
     _gaya(ax, "Peta jalan bertahap dan gerbang keputusan")
     ax.spines["left"].set_visible(False), ax.tick_params(axis="y", length=0)
     fig.savefig(OUT / "peta_jalan.png", dpi=300)
@@ -462,7 +465,7 @@ if __name__ == "__main__":
     best75 = ketidakpastian(p)
     assert all(angka(v * 100) + "%" == js["mc_" + k.lower()] for k, v in best75.items())
     ambang, s23 = peta_jalan(p)
-    assert angka(ambang * 100, ".1f") + "%" == js["ambang_l2"] and angka(s23, ".0f") == js["x23"]
+    assert angka(ambang * 100, ".1f") + "%" == js["ambang_real_l1"] and angka(s23, ".0f") == js["x23"]
     z, skala, p0s = peta_keputusan(p)
     # self-check: neraca tertutup; sel peta di dekat base sama dengan terbaik() langsung
     keluar = sum(sum(nb[k].values()) for k in ("skim_S0", "dross_S1", "kondensat_S2", "katoda_S3", "slime_S3"))
