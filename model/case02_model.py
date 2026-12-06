@@ -59,9 +59,12 @@ ASUMSI = {
     "s0_sweating": (0.70, "fraksi", "asumsi; logam skim yang dipulihkan lewat sweating"),
     # S1 drossing (pendinginan -> Cu6Sn5, lalu NaOH dan S)
     "s1_cu_ke_cu6sn5": (0.966, "fraksi Cu", "CALPHAD §3c (96,6% Cu mengendap sebagai Cu6Sn5); sisanya ke Cu2S"),
-    "s1_terbawa": (1.0, "kg lelehan/kg padatan dross", "asumsi; lelehan Sn-Pb yang terbawa padatan dross (Cu6Sn5, Al, "
-                   "intermetalik Fe/Ni) sebelum pressing, lalu ikut dipulihkan sebesar s1_dross_pulih. Belum ada "
-                   "sumber literatur drossing; rentang 0,5-2 di Monte Carlo"),
+    "s1_terbawa": (1.5, "kg lelehan/kg padatan dross", "median sumber dross Cu industri (rentang 0,8-2,8 di Monte "
+                   "Carlo): US 4.678.507 (Mount Isa/CSIRO 1987), dross Cu timbal kasar ~50% Pb logam terbawa, Tabel II "
+                   "47,6% = 0,9-1,0 kg/kg; US 4.033.761 (Asarco 1977), Pb yang dibebaskan dari dross Cu 2,0 (Gbr. 1) "
+                   "dan 2,6-2,8 kg/kg (Contoh 1-2), dross solder Cu-Sn Pb 45% = >=0,8 kg/kg. Analogi: dross sumber "
+                   "berbasis sulfida pada bullion Pb, bukan Cu6Sn5 di Sn-Pb. Lelehan terbawa ikut dipulihkan sebesar "
+                   "s1_dross_pulih"),
     "s1_sn_per_lain": (1.0, "kg Sn/kg Zn+Ca+Ni+Fe", "asumsi; Fe dan Ni mengikat Sn sebagai FeSn2 (4,25 kg Sn/kg Fe) dan "
                        "Ni3Sn4 (2,70 kg Sn/kg Ni), Zn dan Ca tidak. Porsi Fe+Ni dalam 'lain' tidak diukur; rentang 0-2"),
     "s1_cu_sisa": (0.0016, "fraksi massa", "CALPHAD (pycalphad + NIST solder TDB, Kattner 2017): Cu larut di "
@@ -466,7 +469,7 @@ SEBARAN = {
     "m_capex": (0.5, 1.0, 2.0),              # estimasi kelas rendah (-50%/+100%)
     "m_opex": (0.8, 1.0, 1.3),
     "s1_dross_pulih": (0.2, 0.4, 0.7),
-    "s1_terbawa": (0.5, 1.0, 2.0),
+    "s1_terbawa": (0.8, 1.5, 2.8),           # dross Cu industri: US 4.678.507, US 4.033.761
     "s1_sn_per_lain": (0.0, 1.0, 2.0),
     "pay_dross_sn": (0.0, 0.4, 0.6),         # 0 = dross diserahkan ke pengelola B3 tanpa kredit
     "s2_sn_kondensat": (0.0005, 0.0073, 0.011),  # Kong 2012 lab .. industri CN101570827B .. Pu 2018 (§11)
@@ -542,7 +545,7 @@ TORNADO = [  # (label, kunci, rendah, tinggi)
     ("Pengali CAPEX", "m_capex", 0.5, 2.0),
     ("Pengali OPEX tetap", "m_opex", 0.8, 1.3),
     ("Logam dross oksida dipulihkan", "s1_dross_pulih", 0.2, 0.7),
-    ("Lelehan terbawa dross (kg/kg padatan)", "s1_terbawa", 2.0, 0.5),
+    ("Lelehan terbawa dross (kg/kg padatan)", "s1_terbawa", 2.8, 0.8),
     ("Sn terikat Fe/Ni (kg/kg lain)", "s1_sn_per_lain", 2.0, 0.0),
     ("Kredit Sn dross Cu6Sn5 (fraksi LME)", "pay_dross_sn", 0.0, 0.6),
     ("ΔT S2 di atas kesetimbangan MIVM (K)", "s2_dt_industri", 323, 0),

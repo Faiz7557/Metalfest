@@ -56,8 +56,8 @@ p |= dict(s1_cu_ke_cu6sn5=0.966)
 LANGKAH.append(("2. Cu ke Cu6Sn5 96,6% (B3)", dict(p), dict(seb)))
 p |= dict(s1_sn_per_lain=1.0)
 LANGKAH.append(("3. Sn terikat Fe/Ni 1 kg/kg (B3)", dict(p), dict(seb)))
-p |= dict(s1_terbawa=1.0)
-LANGKAH.append(("4. Lelehan terbawa dross 1 kg/kg (B3)", dict(p), dict(seb)))
+p |= dict(s1_terbawa=1.5)
+LANGKAH.append(("4. Lelehan terbawa dross 1,5 kg/kg, median paten (B3)", dict(p), dict(seb)))
 p |= dict(ramp=1)
 LANGKAH.append(("5. Masa naik produksi tahun 1 (B11)", dict(p), dict(seb)))
 p |= dict(eksp_capex=0.6, eksp_operator=0.25)
@@ -74,11 +74,11 @@ LANGKAH.append(("10. MC: CAPEX 0,5-2x, dross 0-0,6, rentang baru lain (B10, B3) 
 TEMUAN = """
 ## Temuan
 
-1. **Lelehan terbawa dross (langkah 4) adalah penurun terbesar.** NPV L2 turun US$0,33 juta, recovery Sn L2 turun 8,6 poin, dan peluang L2 terbaik turun 13 poin. Parameternya (1 kg lelehan per kg padatan) masih asumsi tim tanpa sumber, jadi bagian B rencana (literatur) paling berpengaruh.
-2. **Masa naik produksi (langkah 5) paling menggeser pilihan L1 lawan L2.** Peluang L2 terbaik turun 23 poin walaupun NPV L2 hanya turun US$0,14 juta. Penyebabnya, L2 diberi porsi tahun 1 yang lebih kecil (35%) daripada L1 (50%). Kedua porsi itu diturunkan dari jadwal peta jalan Lampiran L, bukan dari data, dan jadwal itu sendiri masih dikritik di butir B11.
+1. **Lelehan terbawa dross (langkah 4) adalah penurun terbesar.** NPV L2 turun US$0,51 juta, recovery Sn L2 turun 12,9 poin, dan peluang L2 terbaik turun 25 poin. Nilainya 1,5 kg lelehan per kg padatan, median dari paten dross Cu industri (rentang 0,8-2,8). Sumber itu analogi (dross sulfida pada bullion Pb), bukan pengukuran dross Cu6Sn5 di Sn-Pb. Paten Asarco membebaskan lelehan terbawa itu lewat perlakuan natrium sulfida, jadi pemulihan dross (s1_dross_pulih, 40%) adalah tuas perbaikan yang belum dimodelkan.
+2. **Masa naik produksi (langkah 5) paling menggeser pilihan L1 lawan L2.** Peluang L2 terbaik turun 23 poin walaupun NPV L2 hanya turun US$0,12 juta. Penyebabnya, L2 diberi porsi tahun 1 yang lebih kecil (35%) daripada L1 (50%). Kedua porsi itu diturunkan dari jadwal peta jalan Lampiran L, bukan dari data, dan jadwal itu sendiri masih dikritik di butir B11.
 3. **Titik desain Metallo (langkah 1) tidak mengubah NPV.** Efisiensi tungku dikalibrasi ulang ke 600 kWh/t, dan biaya listrik memang kurang dari 1% nilai Sn. Koreksi suhu penting untuk kebenaran termodinamika, tidak untuk keputusan level.
-4. **Skala dan potongan Pb (langkah 6-7) tidak mengubah apa pun pada 7,5 t,** karena keduanya bernilai netral di basis. Skala hanya menggeser titik silang L2-L3 menjauh. Pada varian apa pun titik silang itu ≥36 t solder/bulan, jauh di atas skala brief, sehingga L3 tidak relevan untuk REMIND sekarang.
-5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 10% ke 35%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 35% mencerminkan pilihan sebaran, bukan temuan tentang proses.
+4. **Skala dan potongan Pb (langkah 6-7) tidak mengubah apa pun pada 7,5 t,** karena keduanya bernilai netral di basis. Skala hanya menggeser titik silang L2-L3 menjauh. Pada varian apa pun titik silang itu ≥28 t solder/bulan, jauh di atas skala brief, sehingga L3 tidak relevan untuk REMIND sekarang.
+5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 15% ke 43%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 43% mencerminkan pilihan sebaran, bukan temuan tentang proses.
 6. **Implementasi cocok dengan hitungan juri.** Payable acak bebas memberi 62% (juri 62%). Eksponen CAPEX 0,6 memberi silang L2-L3 36,2 t (juri 36-38 t).
 """
 
@@ -111,7 +111,8 @@ def main():
         assert abs(h0["npv"][lv] - v) / v < 0.005, (lv, h0["npv"][lv])
     assert abs(h0["best"]["L2"] - 0.81) < 0.01 and abs(h0["x12"] - 5.0) < 0.1 and abs(h0["x23"] - 17.6) < 0.1, h0
     akhir = hasil[-1][1]
-    assert abs(akhir["npv"]["L2"] - 881342) < 1 and abs(akhir["best"]["L2"] - 0.21) < 0.01, akhir
+    assert abs(akhir["npv"]["L2"] - m.tea(BASE_BARU(), "L2", 7.5)["npv"]) < 1, akhir
+    assert hasil[-2][1]["npv"] == akhir["npv"], "langkah 9 dan 10 harus berbeda hanya di sebaran MC"
 
     # Cek silang angka juri, keduanya terhadap model lama
     j1 = ukur(LAMA, sebaran_payable_bebas(SEBARAN_LAMA))["best"]
