@@ -40,12 +40,12 @@ ISI = [
           "padahal tiga unsur terakhir dibatasi spesifikasi LME [@lme]."),
     ("p", "Flux menaikkan Sn (+26,1%) dan Pb (+28,3%) hampir setara karena flux hanya melarutkan kulit oksida, sehingga "
           "tetesan solder berkoalesensi dan lebih banyak logam terkutip. Sn dan Pb tetap tercampur karena keduanya "
-          "membentuk larutan cair satu fasa yang mendekati ideal [@kong2012; @gao2018]. Zn (−52,8%) dan Al (−24,7%) turun "
+          "saling larut penuh dalam satu fasa cair [@kong2012; @gao2018]. Zn (−52,8%) dan Al (−24,7%) turun "
           "karena oksida dan kloridanya masuk ke slag. Pemisahan Sn-Pb baru mungkin lewat perbedaan tekanan uap atau "
           "potensial elektrokimia."),
     ("p", "Kajian ini menentukan sampai kemurnian berapa pemurnian layak dan pada skala berapa kesimpulan itu berubah. "
           "Tiga level produk dibandingkan dengan kondisi saat ini (L0: solder dijual pada *payable* p0 = 55%): L1 paduan "
-          "Sn-Pb bersih, L2 *crude tin* ~99% beserta kondensat Pb, dan L3 katoda ≥99,9% Sn sesuai BS EN 610 [@lme]. "
+          "Sn-Pb bersih, L2 *crude tin* ~99% beserta kondensat Pb, dan L3 katoda ≥99,9% Sn yang memenuhi grade 99,85 BS EN 610 [@lme]. "
           "Lingkupnya unit pemurnian di lokasi REMIND dengan basis 7,5 t solder/bulan, umur proyek 10 tahun, dan WACC "
           "12% [@brief]; seluruh asumsi dan sumbernya ada di Lampiran A."),
 
@@ -53,12 +53,12 @@ ISI = [
     ("h2", "2.1 Rute proses"),
     ("p", "Pada S0 (Gambar 1), solder dilelehkan "
           "pada 250–350 °C; Al, Fe, dan sebagian Cu tetap padat dan diangkat sebagai skim. Lelehan lalu didinginkan ke "
-          "~250 °C (S1) agar Cu mengendap sebagai Cu_{6}Sn_{5}, kemudian sulfur dan NaOH mengikat Cu dan Zn sisa. Cu, Ni, Fe, Zn, dan Al harus ≤0,1% sebelum distilasi karena intermetaliknya menyumbat tungku vakum "
+          "~250 °C (S1) agar Cu mengendap sebagai Cu_{6}Sn_{5}, kemudian sulfur dan NaOH mengikat Cu dan Zn sisa. Ni, Fe, Zn, dan Al harus ≤0,1% dan Cu ≤0,45% sebelum distilasi karena intermetaliknya menyumbat tungku vakum "
           "[@us938]. Di S2, Pb diuapkan pada 2 Pa. Tekanan uap Pb ~2.000 kali Sn pada suhu operasi, sehingga Pb "
           "terkumpul sebagai kondensat ~99% Pb dan Sn tertahan sebagai *crude tin* [@gao2018; @cn827]. Distilasi vakum "
           "dipilih karena menurunkan Pb dari 51% ke ~1% dalam satu langkah tanpa reagen, berlangsung tertutup, dan sudah "
-          "dipakai industri untuk paduan Sn-Pb [@cn827; @us709]. Terakhir, S3 melarutkan anoda *crude tin*: Pb mengendap "
-          "sebagai PbSO_{4}, Ag dan Cu masuk slime, dan Sn terdeposit di katoda [@yang2025]."),
+          "dipakai industri untuk paduan Sn-Pb [@cn827; @us709]. Terakhir, S3 melarutkan anoda *crude tin* dalam elektrolit "
+          "sulfat; Pb dan Ag tertahan di lumpur anoda [@gb50919], dan Sn >99,9% terdeposit di katoda [@kim2014]."),
     ("fig", "diagram_alir_kolom.png",
      "Gambar 1. Diagram alir S0–S3 dan neraca massa (kg/bulan) pada 7,5 t solder/bulan; batas produk L1–L3 di kiri."),
     ("h2", "2.2 Model dan data"),
@@ -121,8 +121,8 @@ ISI = [
     ("p", "L2 melampaui L1 pada 5,0 t solder/bulan, dan L3 melampaui L2 pada 17,6 t solder/bulan atau ~700 t board/bulan (Gambar 3). Titik silang L2–L3 tidak bergantung pada p0, tetapi bergeser ke 13,7–30,5 t bila Sn ke katoda "
           "98,5–96,0%. L2 terbaik pada 81% iterasi Monte Carlo di 7,5 t, L3 pada 97% di 30 t (Gambar 4a–b). EVPPI tertinggi "
           "ada pada kadar Ag umpan (US$12 ribu): Ag ikut *crude tin* L2 tanpa dibayar dan baru terpisah ke slime S3, "
-          "sehingga Ag ≥0,085% membuat L3 unggul pada skala sekarang. Base case memakai Ag 0,02% karena pada PCB TV Ag "
-          "sebagian besar ada di komponen, bukan di solder [@adie2017]. Assay ICP-OES Ag, Sb, Bi, dan As menjadi data pertama yang diambil."),
+          "sehingga Ag ≥0,085% membuat L3 unggul pada skala sekarang. Base case memakai Ag 0,02% dari satu lot solder "
+          "elektronik bekas [@ferrell1976], yang belum tentu mewakili solder board TV. Assay ICP-OES Ag, Sb, Bi, dan As menjadi data pertama yang diambil."),
     ("fig", "ketidakpastian.png", "Gambar 4. Ketidakpastian keputusan (Monte Carlo, 20 parameter)."),
     ("p", "Implementasi dibuat bertahap; tiap investasi menunggu gerbang keputusan (Gambar 5, Lampiran L). Utilisasi "
           "tungku S2 hanya 3,2%, sehingga kapasitas sisanya dapat dijual sebagai jasa *toll refining*."),
@@ -142,21 +142,25 @@ PUSTAKA = {
     "brief": "Panitia ECC MetalFest ITB 2027 dan PT Daur Material Indonesia (REMIND), \"Case 02: Memisahkan timah dari "
              "timbal, meningkatkan kemurnian Sn hasil recovery board TV,\" *Case Brief Engineering Case Competition "
              "MetalFest ITB 2027*, Bandung, Indonesia, 2026.",
-    "lme": "London Metal Exchange, \"Tin: chemical composition (BS EN 610),\" London, UK. [Daring]. Tersedia: "
-           "https://www.lme.com/-/media/Files/Physical-services/Brands/Chemical-composition/Chemical-composition-Tin.pdf",
+    "lme": "London Metal Exchange, \"Special contract rules for tin,\" London, UK. [Daring]. Tersedia: "
+           "https://www.lme.com/-/media/Files/Physical-services/Brands/Chemical-composition/Chemical-composition-Tin.pdf "
+           "(diakses 6 Des. 2026).",
     "kong2012": "L. Kong, B. Yang, Y. Li, B. Xu, D. Liu, dan G. Jia, \"Application of MIVM for Pb-Sn system in vacuum "
                 "distillation,\" *Metall. Mater. Trans. B*, vol. 43, no. 6, hlm. 1649–1656, 2012, "
                 "doi: 10.1007/s11663-012-9726-3.",
     "gao2018": "J. Gao, J. Xu, B. Yang, L. Kong, B. Xu, dan Y. You, \"Isobaric (vapour + liquid) equilibria of binary "
                "Pb-Sn and Sb-Sn system at 2 Pa,\" *J. Min. Metall. Sect. B: Metall.*, vol. 54, no. 2, hlm. 243–249, "
                "2018, doi: 10.2298/JMMB180322012G.",
-    "us938": "K. Govaerts, P. Lemmens, K. Mannaerts, dan J. D. A. Goris, \"Solder and method for producing high purity "
+    "us938": "K. Govaerts dkk., \"Solder and method for producing high purity "
              "lead,\" U.S. Patent 11 839 938 B2, 12 Des. 2023.",
-    "cn827": "\"Method for distilling and purifying crude tin alloy in vacuum,\" CN Patent 101570827B, 1 Sep. 2010.",
-    "us709": "B. Yang, B. Su, J. Pan, dan W. Tang, \"Vacuum refining furnace,\" U.S. Patent 9 540 709 B2, 10 Jan. 2017.",
-    "yang2025": "Y. Yang, Z. Wang, X. Wang, W. Xu, H. Yuan, dan Q. Liu, \"Efficient electrolytic refining of crude solder "
-                "assisted by additives in a fluosilicic acid system,\" *Materials*, vol. 18, no. 17, Art. no. 4122, 2025, "
-                "doi: 10.3390/ma18174122.",
+    "cn827": "W. Dai dkk., \"Method for distilling and purifying crude tin alloy in vacuum,\" CN Patent 101570827B, 1 Sep. 2010.",
+    "us709": "B. Yang dkk., \"Vacuum refining furnace,\" U.S. Patent 9 540 709 B2, 10 Jan. 2017.",
+    "gb50919": "*Code for Design of Energy Conservation of Non-ferrous Metals Smelter* (dalam bahasa Mandarin), "
+               "GB 50919-2013, pasal 3.6, 2013.",
+    "kim2014": "M. S. Kim, B. S. Kim, dan B. D. Pandey, \"Recovery of tin from used lead-free solder by electro-refining "
+               "in sulfuric acid solutions,\" Canadian Institute of Mining, Metallurgy and Petroleum, 2014. [Daring]. "
+               "Tersedia: https://onemine.org/documents/recovery-of-tin-from-used-lead-free-solder-by-electro-refining-"
+               "in-sulfuric-acid-solutions",
     "pycalphad": "R. Otis dan Z.-K. Liu, \"pycalphad: CALPHAD-based computational thermodynamics in Python,\" *J. Open "
                  "Res. Softw.*, vol. 5, no. 1, hlm. 1, 2017, doi: 10.5334/jors.140.",
     "nist": "U. R. Kattner, \"NIST solder database (NIST-solder.tdb),\" National Institute of Standards and Technology, "
@@ -172,9 +176,8 @@ PUSTAKA = {
                  "Negara RI Tahun 2014 Nomor 1535.",
     "permenaker5": "Menteri Ketenagakerjaan Republik Indonesia, *Peraturan Menteri Ketenagakerjaan Nomor 5 Tahun 2018 "
                    "tentang Keselamatan dan Kesehatan Kerja Lingkungan Kerja*, Berita Negara RI Tahun 2018 Nomor 567.",
-    "adie2017": "G. U. Adie, L. Sun, X. Zeng, L. Zheng, O. Osibanjo, dan J. Li, \"Examining the evolution of metals "
-                "utilized in printed circuit boards,\" *Environ. Technol.*, vol. 38, no. 13–14, hlm. 1696–1701, 2017, "
-                "doi: 10.1080/09593330.2016.1237552.",
+    "ferrell1976": "E. F. Ferrell, \"Recovering gold from scrap electronic solders by drossing,\" U.S. Bureau of Mines, "
+                   "Report of Investigations 8169, 1976.",
 }
 
 # Lampiran: (kode, judul, sumber). "model:<awalan judul §>" dari model/output_case02.md;
