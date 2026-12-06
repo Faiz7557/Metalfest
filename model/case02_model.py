@@ -73,7 +73,12 @@ ASUMSI = {
     "s1_oksida": (0.01, "fraksi Sn/Pb", "asumsi; Sn dan Pb teroksidasi ke dross"),
     "s1_dross_pulih": (0.40, "fraksi", "asumsi; logam Sn-Pb terjebak di dross OKSIDA yang dipulihkan "
                        "(pressing/sweating 40-70%); Sn di Cu6Sn5 tidak pulih dengan cara ini"),
-    "pay_dross_sn": (0.40, "fraksi LME", "asumsi; kredit Sn dross S1 (Cu6Sn5 ~61% Sn) dijual ke smelter. "
+    "dross_b3": (0, "0/1", "skenario: 1 = dross S1 diserahkan ke pengelola limbah B3 berizin (kredit 0 + biaya_b3), "
+                 "0 = dijual ke smelter berizin dengan kredit pay_dross_sn (base)"),
+    "biaya_b3": (4900, "Rp/kg dross", "pengolahan minimal Rp4.000/kg (Menteri LH, 13 Agu 2026, kemenlh.go.id) + angkut "
+                 "Rp600-1.200/kg (Bisnis.com, Jan 2023); catatan riset tim, perlu penawaran PPLI. Massa dross = logam "
+                 "saja (reagen tidak dihitung), jadi biaya ini batas bawah"),
+    "pay_dross_sn": (0.40, "fraksi LME","asumsi; kredit Sn dross S1 (Cu6Sn5 ~61% Sn) dijual ke smelter. "
                      "Batas bawah harga dealer dross 62-85% Sn (41-77% nilai Sn), karena Cu tinggi"),
     # S2 distilasi vakum 950-1.100 C, 1-20 Pa
     "s2_sn_kondensat": (0.0073, "fraksi massa", "industri CN101570827B tahap 1 (20 t, 0,5 Pa, 1.100-1.150 C): "
@@ -373,7 +378,8 @@ def tea(p, lv, solder_t_bulan, rec=None):
     pay_sn = pay_sn_level(p, lv)
     pend_0 = sn_t * p["p0"] * p["harga_sn"]
     rinci = {"sn": sn_t * rec_sn * pay_sn * p["harga_sn"], "pb": pb_t * rec_pb * L["pay_pb"] * p["harga_pb"],
-             "dross": nb["dross_S1"]["sn"] * 12 / 1000 * p["pay_dross_sn"] * p["harga_sn"],  # dross S1 dijual
+             # dross S1 dijual ke smelter (base) atau diserahkan ke pengelola B3 tanpa kredit (dross_b3 = 1)
+             "dross": 0.0 if p["dross_b3"] else nb["dross_S1"]["sn"] * 12 / 1000 * p["pay_dross_sn"] * p["harga_sn"],
              # Ag hanya terpisah (ke slime) di S3; di L1/L2 Ag ikut produk Sn tanpa dibayar
              "ag": nb["slime_S3"]["ag"] * 12 * p["pay_ag_slime"] * p["harga_ag"] if lv == "L3" else 0.0}
     pend = sum(rinci.values())
@@ -381,7 +387,8 @@ def tea(p, lv, solder_t_bulan, rec=None):
     tahap = {"L1": 1, "L2": 2, "L3": 3}[lv]
     kp = kampanye(p, nb) if tahap >= 2 else kampanye(dict(p, s2_jam_panas=0, s2_kru_bersama=0), nb)
     listrik = (sum(list(energi(p, nb).values())[:tahap]) + kp["kwh_mulai"]) * p["tarif_listrik"] / p["kurs"]
-    opex = opex_tetap(p, lv, solder_t_bulan) + L["var"] * solder_t_bulan * 12 + listrik + kp["lembur"]
+    b3 = p["dross_b3"] * sum(nb["dross_S1"].values()) * 12 * p["biaya_b3"] / p["kurs"]
+    opex = opex_tetap(p, lv, solder_t_bulan) + L["var"] * solder_t_bulan * 12 + listrik + kp["lembur"] + b3
     dcf = pend - pend_0 - opex              # delta EBITDA, sebelum pajak
     a = anuitas(p["wacc"], p["umur"])
     # Setelah pajak: susut garis lurus; rugi fiskal inkremental mengurangi pajak grup REMIND (NPV tetap linear
@@ -637,6 +644,10 @@ def cek():
     d = selisih_pay_impas(p, 7.5)
     pi = dict(p, d_pay_L2=LEVEL["L1"]["pay_sn"] + d - LEVEL["L2"]["pay_sn"])
     assert abs(tea(pi, "L2", 7.5)["npv"] - tea(p, "L1", 7.5)["npv"]) < 1
+    # (k) Skenario dross B3: kredit dross nol dan OPEX naik sebesar massa dross x tarif
+    rb, rj = tea(dict(p, dross_b3=1), "L2", 7.5), tea(p, "L2", 7.5)
+    biaya = sum(nb["dross_S1"].values()) * 12 * p["biaya_b3"] / p["kurs"]
+    assert rb["pend_rinci"]["dross"] == 0 and abs(rb["opex"] - rj["opex"] - biaya) < 1e-6
     # (j) Masa naik produksi hanya menurunkan ΔEBITDA tahun 1
     r0, r1 = tea(dict(p, ramp=0), "L2", 7.5), tea(p, "L2", 7.5)
     assert r1["cf"][2:] == r0["cf"][2:] and r1["cf"][1] < r0["cf"][1]
@@ -890,6 +901,19 @@ def laporan():
              f"{n(p['modal_kerja_bulan'], 0)} bulan pendapatan L0 (keluar tahun 0, pulih tahun {p['umur']}). "
              "Analisis inkremental: rugi fiskal tahun awal dianggap mengurangi pajak grup REMIND. "
              "Semua NPV di §6–§10 adalah NPV setelah pajak.\n")
+    pb3 = dict(p, dross_b3=1)
+    rows = []
+    for lv in LEVEL:
+        a, b = tea(p, lv, s), tea(pb3, lv, s)
+        rows.append((lv, n(a["pend_rinci"]["dross"]), n(b["opex"] - a["opex"]), n(a["npv"] / 1e6, 2),
+                     n(b["npv"] / 1e6, 2), pct(irr(b["cf"]), 0), n(b["payback"], 1)))
+    L.append(f"\n**Skenario dross S1 sebagai limbah B3** (kredit 0, biaya {n(p['biaya_b3'])} Rp/kg dross, "
+             f"{n(sum(nb['dross_S1'].values()))} kg dross/bulan):\n")
+    L.append(tabel(["Level", "Kredit dross base (US$/th)", "Biaya B3 (US$/th)", "NPV base (US$ juta)",
+                    "NPV dross B3 (US$ juta)", "IRR dross B3", "Payback dross B3 (th)"], rows))
+    lv_k, v_k = terbaik(pb3, s)
+    L.append(f"\nLevel optimum skenario dross B3: **{lv_k}**" + (f" (NPV US${n(v_k / 1e6, 2)} juta)." if lv_k != "L0"
+                                                                 else " (tidak ada level layak).") + "\n")
     lv_b, v_b = terbaik(p, s)
     L.append(f"\nLevel optimum base case: **{lv_b}** (NPV US${n(v_b / 1e6, 2)} juta). "
              f"Nilai 10 poin payable Sn ≈ US${n(sn0 * 12 / 1000 * p['harga_sn'] * 0.1)}/tahun.\n")
@@ -921,7 +945,8 @@ def laporan():
     L.append("")
 
     L.append(f"## 6. Ambang p0: payable solder kasar saat ini di mana NPV = 0 ({n(s, 1)} t/bulan)\n")
-    L.append(tabel(["Level", "Ambang p0"], [(lv, pct(ambang_p0(p, lv, s))) for lv in LEVEL]))
+    L.append(tabel(["Level", "Ambang p0 (dross dijual)", "Ambang p0 (dross B3)"],
+                   [(lv, pct(ambang_p0(p, lv, s)), pct(ambang_p0(dict(p, dross_b3=1), lv, s))) for lv in LEVEL]))
     L.append("\nBila REMIND saat ini sudah menerima payable di atas ambang, level itu tidak layak pada skala ini.\n")
     L.append("**Selisih payable impas antarlevel.** Payable Sn 85/93/98% adalah asumsi tanpa kuotasi pembeli. "
              "Keunggulan satu level atas level lain hanya bertahan bila selisih payable-nya minimal sebesar ini:\n")
@@ -992,15 +1017,18 @@ def laporan():
 
     L.append("## 8. Peta keputusan: level optimum per skala × p0\n")
     skala = (2.5, 5, 7.5, 15, 30, 60, 150)
-    rows = []
-    for x0 in (0.40, 0.50, 0.55, 0.65, 0.75, 0.85):
-        row = [pct(x0, 0)]
-        for sk in skala:
-            lv, v = terbaik(dict(p, p0=x0), sk)
-            row.append(f"{lv} ({n(v / 1e6, 1)})" if lv != "L0" else "L0")
-        rows.append(row)
-    L.append(tabel(["p0 \\ t solder/bulan", *[n(sk, 1) for sk in skala]], rows))
-    L.append("\nIsi sel: level dengan NPV tertinggi (NPV US$ juta). L0 = tidak ada level pemurnian yang layak.\n")
+    for judul, pp in (("Dross S1 dijual (base)", p), ("Dross S1 sebagai limbah B3", dict(p, dross_b3=1))):
+        rows = []
+        for x0 in (0.40, 0.50, 0.55, 0.65, 0.75, 0.85):
+            row = [pct(x0, 0)]
+            for sk in skala:
+                lv, v = terbaik(dict(pp, p0=x0), sk)
+                row.append(f"{lv} ({n(v / 1e6, 1)})" if lv != "L0" else "L0")
+            rows.append(row)
+        L.append(f"**{judul}**\n")
+        L.append(tabel(["p0 \\ t solder/bulan", *[n(sk, 1) for sk in skala]], rows))
+        L.append("")
+    L.append("Isi sel: level dengan NPV tertinggi (NPV US$ juta). L0 = tidak ada level pemurnian yang layak.\n")
 
     lv_t = terbaik(p, s)[0]
     sampel = {}

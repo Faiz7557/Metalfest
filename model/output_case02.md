@@ -37,6 +37,8 @@
 | s1_cu_sisa | 0,0016 | fraksi massa | CALPHAD (pycalphad + NIST solder TDB, Kattner 2017): Cu larut di lelehan 52Sn-48Pb setimbang dengan Cu6Sn5 pada 250 C; 0,38% @300 C, 0,86% @350 C (§3c). Tanpa kredit langkah sulfur; Cu sisa ikut crude tin S2 lalu ke slime S3 |
 | s1_oksida | 0,01 | fraksi Sn/Pb | asumsi; Sn dan Pb teroksidasi ke dross |
 | s1_dross_pulih | 0,4 | fraksi | asumsi; logam Sn-Pb terjebak di dross OKSIDA yang dipulihkan (pressing/sweating 40-70%); Sn di Cu6Sn5 tidak pulih dengan cara ini |
+| dross_b3 | 0 | 0/1 | skenario: 1 = dross S1 diserahkan ke pengelola limbah B3 berizin (kredit 0 + biaya_b3), 0 = dijual ke smelter berizin dengan kredit pay_dross_sn (base) |
+| biaya_b3 | 4.900 | Rp/kg dross | pengolahan minimal Rp4.000/kg (Menteri LH, 13 Agu 2026, kemenlh.go.id) + angkut Rp600-1.200/kg (Bisnis.com, Jan 2023); catatan riset tim, perlu penawaran PPLI. Massa dross = logam saja (reagen tidak dihitung), jadi biaya ini batas bawah |
 | pay_dross_sn | 0,4 | fraksi LME | asumsi; kredit Sn dross S1 (Cu6Sn5 ~61% Sn) dijual ke smelter. Batas bawah harga dealer dross 62-85% Sn (41-77% nilai Sn), karena Cu tinggi |
 | s2_sn_kondensat | 0,0073 | fraksi massa | industri CN101570827B tahap 1 (20 t, 0,5 Pa, 1.100-1.150 C): 0,61-0,85% Sn di kondensat Pb; Kong 2012 (lab): 0,052-0,085%; kesetimbangan MIVM ~0,02-0,1% |
 | s2_pb_di_crude | 0,01 | fraksi massa | target; titik industri Metallo (US 11.839.938): crude Sn ~1% Pb pada 982 C dan 1,2 Pa; rentang paten 0,6-10%. MIVM kesetimbangan memberi 0,65% di titik itu |
@@ -218,6 +220,17 @@ Tungku 6 t/hari baru jenuh pada ~282 t solder/bulan. Kapasitas menganggur >90% p
 Setelah pajak: PPh 22%, susut garis lurus 16 tahun (nilai buku sisa dibebankan di tahun 10), modal kerja 1 bulan pendapatan L0 (keluar tahun 0, pulih tahun 10). Analisis inkremental: rugi fiskal tahun awal dianggap mengurangi pajak grup REMIND. Semua NPV di §6–§10 adalah NPV setelah pajak.
 
 
+**Skenario dross S1 sebagai limbah B3** (kredit 0, biaya 4.900 Rp/kg dross, 1.753 kg dross/bulan):
+
+| Level | Kredit dross base (US$/th) | Biaya B3 (US$/th) | NPV base (US$ juta) | NPV dross B3 (US$ juta) | IRR dross B3 | Payback dross B3 (th) |
+|---|---|---|---|---|---|---|
+| L1 | 185.095 | 5.639 | 0,73 | -0,05 | 7% | 9,0 |
+| L2 | 185.095 | 5.639 | 0,73 | -0,02 | 11% | 6,6 |
+| L3 | 185.095 | 5.639 | 0,39 | -0,35 | 0% | 10,0 |
+
+Level optimum skenario dross B3: **L0** (tidak ada level layak).
+
+
 Level optimum base case: **L2** (NPV US$0,73 juta). Nilai 10 poin payable Sn ≈ US$159.378/tahun.
 
 ## 5b. Arus kas inkremental per tahun, level L2 (US$, setelah pajak)
@@ -246,11 +259,11 @@ Level optimum base case: **L2** (NPV US$0,73 juta). Nilai 10 poin payable Sn ≈
 
 ## 6. Ambang p0: payable solder kasar saat ini di mana NPV = 0 (7,5 t/bulan)
 
-| Level | Ambang p0 |
-|---|---|
-| L1 | 66,1% |
-| L2 | 66,5% |
-| L3 | 61,3% |
+| Level | Ambang p0 (dross dijual) | Ambang p0 (dross B3) |
+|---|---|---|
+| L1 | 66,1% | 54,3% |
+| L2 | 66,5% | 54,7% |
+| L3 | 61,3% | 49,5% |
 
 Bila REMIND saat ini sudah menerima payable di atas ambang, level itu tidak layak pada skala ini.
 
@@ -308,6 +321,8 @@ Asumsi konservatif: unsur tidak tersisih di S0–S2 dan 93,3% ke slime di S3 (ba
 
 ## 8. Peta keputusan: level optimum per skala × p0
 
+**Dross S1 dijual (base)**
+
 | p0 \ t solder/bulan | 2,5 | 5,0 | 7,5 | 15,0 | 30,0 | 60,0 | 150,0 |
 |---|---|---|---|---|---|---|---|
 | 40% | L1 (0,4) | L1 (1,0) | L1 (1,7) | L2 (4,0) | L2 (8,5) | L2 (17,8) | L2 (45,6) |
@@ -315,6 +330,17 @@ Asumsi konservatif: unsur tidak tersisih di S0–S2 dan 93,3% ke slime di S3 (ba
 | 55% | L1 (0,1) | L1 (0,4) | L2 (0,7) | L2 (2,0) | L2 (4,7) | L2 (10,1) | L3 (26,8) |
 | 65% | L0 | L0 | L2 (0,1) | L2 (0,8) | L2 (2,1) | L2 (5,0) | L3 (14,2) |
 | 75% | L0 | L0 | L0 | L0 | L0 | L0 | L3 (1,6) |
+| 85% | L0 | L0 | L0 | L0 | L0 | L0 | L0 |
+
+**Dross S1 sebagai limbah B3**
+
+| p0 \ t solder/bulan | 2,5 | 5,0 | 7,5 | 15,0 | 30,0 | 60,0 | 150,0 |
+|---|---|---|---|---|---|---|---|
+| 40% | L1 (0,1) | L1 (0,5) | L2 (0,9) | L2 (2,4) | L2 (5,5) | L2 (11,7) | L3 (30,8) |
+| 50% | L0 | L1 (0,1) | L2 (0,3) | L2 (1,2) | L2 (3,0) | L2 (6,6) | L3 (18,2) |
+| 55% | L0 | L0 | L0 | L2 (0,5) | L2 (1,7) | L2 (4,1) | L3 (12,0) |
+| 65% | L0 | L0 | L0 | L0 | L0 | L0 | L0 |
+| 75% | L0 | L0 | L0 | L0 | L0 | L0 | L0 |
 | 85% | L0 | L0 | L0 | L0 | L0 | L0 | L0 |
 
 Isi sel: level dengan NPV tertinggi (NPV US$ juta). L0 = tidak ada level pemurnian yang layak.
