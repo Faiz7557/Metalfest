@@ -19,13 +19,13 @@ import case02_model as m
 OUT = pathlib.Path(__file__).resolve().parent.parent / "EA" / "lampiran" / "gambar"
 TEKS, TEKS2, GRID = "#191919", "#666666", "#e6e6e6"
 LEVEL_WARNA = {"L0": "#e6e6e6", "L1": "#84b9f3", "L2": "#338ced", "L3": "#1757ac"}  # ordinal, tervalidasi
-plt.rcParams.update({"font.size": 8, "text.color": TEKS, "axes.labelcolor": TEKS,
+plt.rcParams.update({"font.size": 7.5, "text.color": TEKS, "axes.labelcolor": TEKS,
                      "xtick.color": TEKS2, "ytick.color": TEKS2, "axes.edgecolor": TEKS2})
 
 ALIRAN = [  # (no, kunci neraca, nama, tujuan)
     (1, "umpan", "Solder kasar", "dari pembongkaran board REMIND"),
     (2, "skim_S0", "Skim S0 (Al, Fe)", "jual ke peleburan Al / pengolah B3 berizin"),
-    (3, "dross_S1", "Dross S1 (Cu6Sn5 + oksida)", "jual ke smelter Cu/Sn, payable Sn 40%"),
+    (3, "dross_S1", "Dross S1 (Cu6Sn5 + oksida)", "ke pemanfaat limbah B3 berizin"),
     (4, "paduan_S1", "Paduan Sn-Pb bersih", "produk L1, atau umpan S2"),
     (5, "kondensat_S2", "Kondensat Pb", "jual ke smelter Pb sekunder berizin"),
     (6, "crude_S2", "Crude tin", "produk L2, atau anoda S3"),
@@ -41,8 +41,8 @@ def angka(x, fmt=",.0f"):
 def kotak(ax, x, y, w, h, judul, sub):
     ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.01,rounding_size=0.02",
                                 fc="#ffffff", ec=TEKS, lw=1.0))
-    ax.text(x, y + 0.035, judul, ha="center", va="center", fontsize=8, weight="bold")
-    ax.text(x, y - 0.035, sub, ha="center", va="center", fontsize=6.5, color=TEKS2)
+    ax.text(x, y + 0.035, judul, ha="center", va="center", fontsize=7.5, weight="bold")
+    ax.text(x, y - 0.035, sub, ha="center", va="center", fontsize=7, color=TEKS2)
 
 
 def panah(ax, a, b, no=None):
@@ -54,11 +54,11 @@ def panah(ax, a, b, no=None):
 
 def diagram_alir(p, s):
     nb = m.neraca(p, s)
-    fig = plt.figure(figsize=(7.0, 4.6))
+    fig = plt.figure(figsize=(6.1, 4.6))
     ax = fig.add_axes([0, 0.45, 1, 0.55])
     ax.set_xlim(0, 1), ax.set_ylim(0, 1), ax.axis("off")
-    xs, y, w, h = (0.17, 0.39, 0.61, 0.83), 0.6, 0.16, 0.2
-    unit = [("S0 Liquation", "kettle ~250–350 °C"), ("S1 Drossing", "~250 °C, Cu6Sn5 + S"),
+    xs, y, w, h = (0.15, 0.38, 0.61, 0.84), 0.6, 0.18, 0.2
+    unit = [("S0 Liquation", "250–350 °C"), ("S1 Drossing", "+ pemisah dross"),
             ("S2 Distilasi vakum", f"~{angka(m.t_operasi(p) - 273)} °C, {angka(p['s2_p'], 'g')} Pa"),
             ("S3 Elektrorefining", f"sulfat, {angka(p['v_sel'], '.2f')} V")]
     for x, (j, sb) in zip(xs, unit):
@@ -85,16 +85,16 @@ def diagram_alir(p, s):
         rows.append([str(no), nama, angka(tot), angka(a["sn"]), angka(a["pb"]), angka(a["sn"] / tot * 100, ".1f"),
                      tujuan])
     t = tb.table(cellText=rows, colLabels=["No", "Aliran", "Total", "Sn", "Pb", "Sn (%)", "Tujuan"],
-                 colWidths=[0.04, 0.25, 0.08, 0.07, 0.07, 0.07, 0.42], loc="upper center", cellLoc="left")
+                 colWidths=[0.04, 0.3, 0.08, 0.07, 0.07, 0.07, 0.37], loc="upper center", cellLoc="left")
     t.auto_set_font_size(False)
-    t.set_fontsize(6.5)
+    t.set_fontsize(7)
     for (r, c), cell in t.get_celld().items():
         cell.set_edgecolor(GRID)
         cell.set_height(0.1)
         if r == 0:
             cell.set_text_props(weight="bold")
-    fig.text(0.02, 0.01, "Satuan kg/bulan, logam saja (reagen dan oksigen tidak dihitung). Sn katoda 100% adalah "
-                         "artefak model; target spesifikasi ≥99,9%.", fontsize=6, color=TEKS2)
+    fig.text(0.02, 0.01, "Satuan kg/bulan, logam saja (reagen dan oksigen tidak dihitung).\nSn katoda 100% adalah "
+                         "artefak model; target spesifikasi ≥99,9%.", fontsize=7, color=TEKS2)
     fig.savefig(OUT / "diagram_alir_aliran.png", dpi=300)
     plt.close(fig)
     return nb
@@ -108,21 +108,22 @@ def peta_keputusan(p):
     skala = [10 ** (a + i * (b - a) / 59) for i in range(60)]
     p0s = [0.35 + i * 0.55 / 44 for i in range(45)]
     z = [[KODE[m.terbaik(dict(p, p0=q), s)[0]] for s in skala] for q in p0s]
-    fig, ax = plt.subplots(figsize=(3.5, 2.9), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.05, 2.7), layout="constrained")
     ax.pcolormesh(skala, [q * 100 for q in p0s], z, cmap=ListedColormap(list(LEVEL_WARNA.values())),
                   vmin=-0.5, vmax=3.5, shading="nearest", edgecolors="face")
     ax.set_xscale("log")
     ax.set_xlabel("Skala (t solder kasar/bulan)")
-    ax.set_ylabel("p0: payable solder kasar saat ini (%)")
+    ax.set_ylabel("p0: payable solder kasar (%)")
     for lv, c in KODE.items():  # label langsung tiap wilayah: identitas tidak hanya lewat warna
         sel = [(math.log10(skala[j]), p0s[i] * 100) for i, r in enumerate(z) for j, v in enumerate(r) if v == c]
         if sel:
             ly = sum(y for _, y in sel) / len(sel) if lv == "L0" else 40
             ax.text(10 ** (sum(x for x, _ in sel) / len(sel)), ly, lv,
                     ha="center", va="center", fontsize=9, weight="bold", color="#ffffff" if c >= 2 else TEKS)
-    ax.plot(7.5, p["p0"] * 100, "o", ms=6, mfc="#ffffff", mec=TEKS, mew=1.2)
-    ax.annotate("base REMIND\n7,5 t; p0 55%", (7.5, p["p0"] * 100), xytext=(5.3, 63), fontsize=6.5, color="#ffffff",
-                arrowprops=dict(arrowstyle="-", color="#ffffff", lw=0.7))
+    for sk, lab, dy in ((m.S_REAL, f"realistis\n{angka(m.S_REAL, 'g')} t", -9), (7.5, f"brief\n{angka(7.5, 'g')} t", 7)):
+        ax.plot(sk, p["p0"] * 100, "o", ms=5, mfc="#ffffff", mec=TEKS, mew=1.1)
+        ax.text(sk, p["p0"] * 100 + dy, lab, ha="center", va="center", fontsize=7, linespacing=1.0,
+                bbox=dict(boxstyle="round,pad=0.15", fc="#ffffff", ec="none", alpha=0.85))
     ax.set_xticks([2, 5, 10, 20, 50, 100, 200], ["2", "5", "10", "20", "50", "100", "200"])
     fig.savefig(OUT / "peta_keputusan.png", dpi=300)
     plt.close(fig)
@@ -130,45 +131,134 @@ def peta_keputusan(p):
 
 
 def diagram_alir_kolom(p, s, nb):
-    """Versi satu kolom (lebar 7,7 cm) untuk naskah inti: unit bertumpuk, aliran samping berlabel massa."""
-    fig = plt.figure(figsize=(3.05, 4.3))
+    """Gambar 1 naskah (satu kolom, 7,6 cm): unit bertumpuk, unit pemisah dross di S1, aliran berlabel massa."""
+    W, H = 3.05, 4.5
+    fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 1), ax.set_ylim(0, 1), ax.axis("off")
-    x, w, h = 0.36, 0.5, 0.1
-    ys = (0.85, 0.63, 0.41, 0.19)
+    ax.set_xlim(0, W), ax.set_ylim(0, H), ax.axis("off")       # satuan sumbu = inci
+    x, w, h = 1.3, 1.3, 0.42
+    ys = (3.75, 2.7, 1.65, 0.6)
     unit = [("S0 Liquation", "250–350 °C"), ("S1 Drossing", "~250 °C, Cu₆Sn₅ + S"),
-            ("S2 Distilasi vakum", f"~{angka(m.t_operasi(p) - 273)} °C, {angka(p['s2_p'], 'g')} Pa"),
+            ("S2 Distilasi vakum", f"~{angka(m.t_operasi(p) - 273.15)} °C, {angka(p['s2_p'], 'g')} Pa"),
             ("S3 Elektrorefining", f"sulfat, {angka(p['v_sel'], '.2f')} V")]
     for y, (j, sb) in zip(ys, unit):
-        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.005,rounding_size=0.02",
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.05",
                                     fc="#ffffff", ec=TEKS, lw=0.9))
-        ax.text(x, y + 0.018, j, ha="center", va="center", fontsize=7, weight="bold")
-        ax.text(x, y - 0.025, sb, ha="center", va="center", fontsize=5.8, color=TEKS2)
+        ax.text(x, y + 0.08, j, ha="center", va="center", fontsize=7.5, weight="bold")
+        ax.text(x, y - 0.1, sb, ha="center", va="center", fontsize=7, color=TEKS2)
     kg = lambda k: angka(sum(nb[k].values()))
     sn = lambda k: angka(nb[k]["sn"] / sum(nb[k].values()) * 100, ".1f")
 
-    def ar(a, b, no):
-        ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>", color=TEKS, lw=0.9, shrinkA=0, shrinkB=0))
+    def ar(a, b, no=None, **kw):
+        ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>", color=TEKS, lw=0.9, shrinkA=0, shrinkB=0,
+                                                        **kw))
         if no:
-            ax.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, str(no), ha="center", va="center", fontsize=6,
+            ax.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, str(no), ha="center", va="center", fontsize=7,
                     weight="bold", bbox=dict(boxstyle="circle,pad=0.15", fc="#ffffff", ec=TEKS, lw=0.7))
 
-    ar((x, 0.99), (x, ys[0] + h / 2), 1)
-    ax.text(x + 0.04, 0.965, f"solder {kg('umpan')} kg; {sn('umpan')}% Sn", fontsize=5.8, va="center")
-    for (y1, y2), no, k, lv in zip(zip(ys, ys[1:] + (0.0,)), (None, 4, 6, 7), (None, "paduan_S1", "crude_S2", "katoda_S3"),
-                                   (None, "L1", "L2", "L3")):
-        ar((x, y1 - h / 2), (x, (y2 + h / 2) if y2 else 0.03), no)
+    ar((x, H - 0.05), (x, ys[0] + h / 2), 1)
+    ax.text(x + 0.12, H - 0.1, f"solder {kg('umpan')} kg/bulan\n{sn('umpan')}% Sn", fontsize=7, va="top",
+            linespacing=1.1)
+    for (y1, y2), no, k, lv in zip(zip(ys, ys[1:] + (None,)), (None, 4, 6, 7), (None, "paduan_S1", "crude_S2",
+                                                                               "katoda_S3"), (None, "L1", "L2", "L3")):
+        bawah = y2 + h / 2 if y2 else 0.02
+        ar((x, y1 - h / 2), (x, bawah), no)
         if k:
-            ym = (y1 - h / 2 + ((y2 + h / 2) if y2 else 0.03)) / 2
-            ax.plot([0.04, 0.04], [ym - 0.03, ym + 0.03], color=LEVEL_WARNA[lv], lw=3, solid_capstyle="round")
-            mutu = "target ≥99,9" if lv == "L3" else sn(k)  # kadar katoda 100% = artefak neraca
-            ax.text(0.07, ym, f"{lv}\n{kg(k)} kg\n{mutu}% Sn", fontsize=5.6, va="center", linespacing=1.1)
-    for y, no, k, nama in zip(ys, (2, 3, 5, 8), ("skim_S0", "dross_S1", "kondensat_S2", "slime_S3"),
-                              ("skim Al", "dross Cu₆Sn₅", "kondensat Pb", "slime (Ag, PbSO₄)")):
-        ar((x + w / 2, y), (0.97, y), no)
-        ax.text(0.97, y - 0.045, f"{nama}\n{kg(k)} kg", fontsize=5.6, ha="right", va="center", linespacing=1.1)
+            ym = (y1 - h / 2 + bawah) / 2
+            ax.plot([0.06, 0.06], [ym - 0.17, ym + 0.17], color=LEVEL_WARNA[lv], lw=3, solid_capstyle="round")
+            mutu = "≥99,9" if lv == "L3" else sn(k)          # kadar katoda 100% = artefak neraca
+            ax.text(0.13, ym, f"{lv}\n{kg(k)} kg\n{mutu}% Sn", fontsize=7, va="center", linespacing=1.1)
+    # aliran samping S0, S2, S3
+    for y, no, k, nama in ((ys[0], 2, "skim_S0", "skim Al"), (ys[2], 5, "kondensat_S2", "kondensat Pb"),
+                           (ys[3], 8, "slime_S3", "slime Ag, PbSO₄")):
+        ar((x + w / 2, y), (W - 0.03, y), no)
+        ax.text(W - 0.03, y - 0.08, f"{nama}\n{kg(k)} kg", fontsize=7, ha="right", va="top", linespacing=1.1)
+    # S1: dross mentah -> pemisah dross (skenario a) -> logam pulih kembali ke S1, dross ke pemanfaat
+    mentah = m.neraca(dict(p, s1_pulih_a=0.0), s)["dross_S1"]
+    pulih = sum(mentah.values()) - sum(nb["dross_S1"].values())
+    bx, bw, bh = 2.6, 0.8, 0.42
+    ax.add_patch(FancyBboxPatch((bx - bw / 2, ys[1] - bh / 2), bw, bh, boxstyle="round,pad=0,rounding_size=0.05",
+                                fc="#ffffff", ec=TEKS, lw=0.9, ls=(0, (3, 1.5))))
+    ax.text(bx, ys[1] + 0.08, "Pemisah", ha="center", va="center", fontsize=7.5, weight="bold")
+    ax.text(bx, ys[1] - 0.1, "dross", ha="center", va="center", fontsize=7.5, weight="bold")
+    ar((x + w / 2, ys[1] - 0.09), (bx - bw / 2, ys[1] - 0.09))
+    ar((bx - bw / 2, ys[1] + 0.09), (x + w / 2, ys[1] + 0.09))
+    ax.text(bx, ys[1] + bh / 2 + 0.04, f"logam pulih\n{angka(pulih)} kg", fontsize=7,
+            ha="center", va="bottom", linespacing=1.1)
+    ar((bx, ys[1] - bh / 2), (bx, ys[1] - bh / 2 - 0.3), 3)
+    ax.text(W - 0.03, ys[1] - bh / 2 - 0.36, f"dross {kg('dross_S1')} kg\nke pemanfaat", fontsize=7, ha="right",
+            va="top", linespacing=1.1)
     fig.savefig(OUT / "diagram_alir_kolom.png", dpi=300)
     plt.close(fig)
+    return pulih
+
+
+def ambang_maks(p, s):
+    """Ambang p0 untuk berinvestasi: p0 di bawah ambang level mana pun berarti ada level dengan NPV > 0."""
+    return max(m.ambang_p0(p, lv, s) for lv in m.LEVEL)
+
+
+def pohon_keputusan(p):
+    """Gambar 2 naskah (satu kolom): aturan keputusan berangka p0 -> status dross -> skala -> selisih payable."""
+    b3 = dict(p, dross_b3=1)
+    amb = {s: (ambang_maks(p, s), ambang_maks(b3, s)) for s in (7.5, m.S_REAL)}
+    x12, x23 = m.silang_skala(p, "L1", "L2"), m.silang_skala(p, "L2", "L3")
+    impas = m.selisih_pay_impas(p, 7.5)
+    asumsi = m.pay_sn_level(p, "L2") - m.pay_sn_level(p, "L1")
+    W, H = 3.05, 3.55
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W), ax.set_ylim(0, H), ax.axis("off")
+
+    def node(x, y, w, h, baris, fc="#ffffff", ec=TEKS, warna=TEKS):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.05",
+                                    fc=fc, ec=ec, lw=0.9))
+        lh = 0.125                                                     # tinggi baris 7 pt, inci
+        for i, t in enumerate(baris):                                  # baris pertama tebal
+            ax.text(x, y + ((len(baris) - 1) / 2 - i) * lh, t, ha="center", va="center", fontsize=7,
+                    color=warna, weight="bold" if i == 0 else "normal")
+        return (x, y, w, h)
+
+    def daun(x, y, lv, ket, w=0.82):
+        putih = lv in ("L2", "L3")
+        return node(x, y, w, 0.42, [lv, *ket], fc=LEVEL_WARNA[lv], ec=LEVEL_WARNA[lv],
+                    warna="#ffffff" if putih else TEKS)
+
+    def sisi(a, b, label=None, dx=0.0):
+        (xa, ya, _, ha), (xb, yb, _, hb) = a, b
+        p1, p2 = (xa + dx, ya - ha / 2), (xb, yb + hb / 2)
+        ax.annotate("", xy=p2, xytext=p1, arrowprops=dict(arrowstyle="-|>", color=TEKS, lw=0.8, shrinkA=0,
+                                                          shrinkB=0))
+        if label:
+            ax.text((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, label, ha="center", va="center", fontsize=7,
+                    bbox=dict(boxstyle="round,pad=0.12", fc="#ffffff", ec="none"))
+
+    pc = lambda v: angka(v * 100, ".1f") + "%"
+    akar = node(W / 2, 3.15, 2.95, 0.66, [
+        "p0 (payable solder kasar) di bawah ambang?",
+        "ambang (dross dijual / dross limbah B3):",
+        f"{angka(7.5, 'g')} t: {pc(amb[7.5][0])} / {pc(amb[7.5][1])};  "
+        f"{angka(m.S_REAL, 'g')} t: {pc(amb[m.S_REAL][0])} / {pc(amb[m.S_REAL][1])}"])
+    l0 = daun(2.45, 2.32, "L0", ["jual solder kasar"], w=1.0)
+    skala = node(0.95, 2.32, 1.55, 0.36, ["Skala solder (t/bulan)?"])
+    sisi(akar, l0, "tidak", dx=0.92)
+    sisi(akar, skala, "ya", dx=-0.57)
+    l1a = daun(0.45, 1.38, "L1", ["kettle +", "pemisah dross"])
+    sel = node(1.55, 1.38, 1.2, 0.5, [f"Selisih payable", f"L2−L1 ≥{angka(impas * 100, '.1f')} poin?"])
+    l3 = daun(2.6, 1.38, "L3", ["+ elektro-", "refining"])
+    sisi(skala, l1a, f"<{angka(x12, '.1f')}", dx=-0.45)
+    sisi(skala, sel, f"{angka(x12, '.1f')}–{angka(x23, '.0f')}", dx=0.1)
+    sisi(skala, l3, f"≥{angka(x23, '.0f')}", dx=0.6)
+    l2 = daun(2.05, 0.5, "L2", ["+ distilasi", "vakum"])
+    l1b = daun(1.05, 0.5, "L1", ["kettle +", "pemisah dross"])
+    sisi(sel, l1b, "tidak", dx=-0.3)
+    sisi(sel, l2, "ya", dx=0.3)
+    ax.text(0.45, 1.38 - 0.3, f"REMIND ~{angka(m.S_REAL, 'g')} t", ha="center", va="top", fontsize=7)
+    ax.text(2.05, 0.5 - 0.3, f"brief {angka(7.5, 'g')} t (asumsi {angka(asumsi * 100, '.0f')} poin)",
+            ha="center", va="top", fontsize=7)
+    fig.savefig(OUT / "pohon_keputusan.png", dpi=300)
+    plt.close(fig)
+    return amb, x12, x23, impas
 
 
 ABU, ABU2 = "#9a9a9a", "#cfcfcf"
@@ -182,98 +272,59 @@ def _gaya(ax, judul, koma=""):
     ax.text(0.015, 1.0, judul, transform=tr, fontsize=7, weight="bold", va="bottom")
     for k in ("top", "right"):
         ax.spines[k].set_visible(False)
-    ax.tick_params(labelsize=6, length=2)
-    fmt = FuncFormatter(lambda v, _: angka(v, "g"))
+    ax.tick_params(labelsize=7, length=2)
+    fmt = FuncFormatter(lambda v, _: angka(v, "g").replace("-", "−"))
     for a in koma:
         (ax.xaxis if a == "x" else ax.yaxis).set_major_formatter(fmt)
 
 
-def kinerja_level(p, s, nb):
-    """Gambar 3 naskah (satu kolom): (a) nasib Sn umpan, (b) arus kas kumulatif, (c) waterfall arus kas L2 tahun 1."""
-    fig = plt.figure(figsize=(3.05, 6.3), layout="constrained")
-    a1, a2, a3 = (f.subplots() for f in fig.subfigures(3, 1, height_ratios=[0.9, 1.2, 1.3]))
-    # (a) ke mana Sn umpan pergi
-    sn0 = nb["umpan"]["sn"]
-    rute = {"L1": ("paduan_S1", ["skim_S0"]), "L2": ("crude_S2", ["skim_S0", "kondensat_S2"]),
-            "L3": ("katoda_S3", ["skim_S0", "kondensat_S2", "slime_S3"])}
-    segs = {}
-    for y, (lv, (prod, lain)) in zip((2, 1, 0), rute.items()):
-        seg = [nb[prod]["sn"] / sn0, nb["dross_S1"]["sn"] / sn0, sum(nb[k]["sn"] for k in lain) / sn0]
-        assert abs(sum(seg) - 1) < 1e-9, lv          # neraca Sn tertutup per level
-        segs[lv] = seg
-        kiri = 0
-        for v, c in zip(seg, (LEVEL_WARNA[lv], ABU, ABU2)):
-            a1.barh(y, v * 100, left=kiri, color=c, height=0.62, edgecolor="#ffffff", lw=0.8)
-            kiri += v * 100
-        a1.text(seg[0] * 50, y, f"{angka(seg[0] * 100, '.1f')}%", ha="center", va="center", fontsize=6.5,
-                weight="bold", color="#ffffff" if lv != "L1" else TEKS)
-        a1.text(seg[0] * 100 + seg[1] * 50, y, angka(seg[1] * 100, ".1f"), ha="center", va="center", fontsize=5.5,
-                color="#ffffff")
-        a1.text(101.5, y, f"{angka(seg[2] * 100, '.1f')}%", ha="left", va="center", fontsize=5.5, color=TEKS2)
-    a1.set_yticks([2, 1, 0], ["L1 paduan", "L2 crude tin", "L3 katoda"])
-    a1.set_xlim(0, 112), a1.set_xticks([0, 25, 50, 75, 100])
-    a1.legend(handles=[plt.Rectangle((0, 0), 1, 1, fc=ABU), plt.Rectangle((0, 0), 1, 1, fc=ABU2)],
-              labels=["dross S1 (Cu₆Sn₅, dijual)", "skim, kondensat, slime"], fontsize=5.5, ncol=2,
-              frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.18), handlelength=1, columnspacing=0.8)
-    _gaya(a1, "(a) Distribusi Sn umpan (% Sn umpan)")
+SKENARIO = ((0, "tanpa pemulihan"), (1, "a: pemisahan\nsolder–dross"), (2, "b: natrium\nsulfida"))
+DIJUAL, B3 = LEVEL_WARNA["L2"], ABU
 
-    # (b) arus kas kumulatif setelah pajak
-    hasil = {lv: m.tea(p, lv, s) for lv in ("L1", "L2", "L3")}
-    ujung = {}
-    for lv, t in hasil.items():
-        kum, c = [], 0.0
-        for x in t["cf"]:
-            c += x
-            kum.append(c / 1e6)
-        pb = t["payback"]
-        assert kum[math.floor(pb)] < 0 <= kum[math.ceil(pb)], (lv, pb)   # payback = titik balik kumulatif
-        a2.plot(range(len(kum)), kum, color=LEVEL_WARNA[lv], lw=1.6, solid_capstyle="round")
-        a2.plot(pb, 0, "o", ms=3.5, mfc="#ffffff", mec=LEVEL_WARNA[lv], mew=1.1, zorder=5)
-        ujung[lv] = kum[-1]
-    a2.axhline(0, color=TEKS2, lw=0.6)
-    ys = sorted(ujung, key=ujung.get)
-    pos = {}
-    for i, lv in enumerate(ys):                                   # label ujung tanpa tumpang tindih
-        pos[lv] = max(ujung[lv], pos[ys[i - 1]] + 0.28) if i else ujung[lv]
-    for lv, y in pos.items():
-        a2.text(10.25, y, f"{lv}  {angka(ujung[lv], '.2f')}", fontsize=6, va="center", color=TEKS)
-    a2.text(0.3, max(ujung.values()) * 0.93, "payback (○): " + "; ".join(
-        f"{lv} {angka(t['payback'], '.1f')}" for lv, t in hasil.items()) + " th", fontsize=5.8, color=TEKS2)
-    a2.set_xlim(0, 12.2), a2.set_xticks(range(0, 11, 2))
-    a2.set_xlabel("Tahun", fontsize=6), a2.set_ylabel("US$ juta", fontsize=6)
-    a2.grid(axis="y", color=GRID, lw=0.5)
-    _gaya(a2, "(b) Arus kas kumulatif setelah pajak", koma="y")
 
-    # (c) waterfall arus kas L2 tahun 1 (US$ ribu)
-    t = hasil["L2"]
-    r = t["pend_rinci"]
-    langkah = [("Sn\n(vs L0)", r["sn"] - t["pend_0"]), ("kondensat\nPb", r["pb"]), ("kredit\ndross", r["dross"]),
-               ("OPEX", -t["opex"]), ("pajak", -(t["dcf"] - t["cf"][1]))]
-    assert r["ag"] == 0 and abs(sum(v for _, v in langkah) - t["cf"][1]) < 1e-6   # waterfall menutup ke cf[1]
-    c = 0.0
-    for i, (nama, v) in enumerate(langkah):
-        a3.bar(i, v / 1e3, bottom=c / 1e3, color=LEVEL_WARNA["L2"] if v > 0 else ABU, width=0.66,
-               edgecolor="#ffffff", lw=0.6)
-        a3.text(i, (c + max(v, 0)) / 1e3 + 12, f"{'+' if v > 0 else '−'}{angka(abs(v) / 1e3)}", ha="center",
-                fontsize=6, color=TEKS)
-        a3.plot([i + 0.33, i + 0.67], [(c + v) / 1e3] * 2, color=TEKS2, lw=0.5)
-        c += v
-    a3.bar(len(langkah), c / 1e3, color=TEKS, width=0.66)
-    a3.text(len(langkah), c / 1e3 + 12, angka(c / 1e3), ha="center", fontsize=6, weight="bold")
-    a3.set_xticks(range(len(langkah) + 1), [n for n, _ in langkah] + ["arus kas\nbersih"], fontsize=5.6)
-    a3.set_ylabel("US$ ribu/tahun", fontsize=6)
-    a3.set_ylim(0, max((sum(v for _, v in langkah[:k + 1]) for k in range(len(langkah)))) / 1e3 * 1.15)
-    a3.grid(axis="y", color=GRID, lw=0.5), a3.set_axisbelow(True)
-    _gaya(a3, "(c) Arus kas L2 tahun pertama")
-    fig.savefig(OUT / "kinerja_level.png", dpi=300)
+def pemulihan_dross(p):
+    """Gambar 3 naskah (satu kolom): pengaruh pemulihan dross pada recovery Sn L2 dan NPV, dross dijual vs B3."""
+    rec = {sk: m.recovery(m.neraca(dict(p, s1_pulih_skenario=sk), 7.5))["L2"][0] for sk, _ in SKENARIO}
+    npv = {(sk, s, lv, d): m.tea(dict(p, s1_pulih_skenario=sk, dross_b3=d), lv, s)["npv"] / 1e6
+           for sk, _ in SKENARIO for s, lv in ((7.5, "L2"), (m.S_REAL, "L1")) for d in (0, 1)}
+    fig = plt.figure(figsize=(3.05, 4.6), layout="constrained")
+    a1, a2, a3 = (f.subplots() for f in fig.subfigures(3, 1, height_ratios=[0.8, 1.1, 1.1]))
+    ys = [2, 1, 0]
+    label = [lab for _, lab in SKENARIO]
+    for y, (sk, _) in zip(ys, SKENARIO):
+        a1.barh(y, rec[sk] * 100, color=DIJUAL if sk == 1 else ABU2, height=0.62)
+        a1.text(rec[sk] * 100 + 1, y, angka(rec[sk] * 100, ".1f") + "%", va="center", fontsize=7)
+    a1.set_yticks(ys, label, fontsize=7)
+    a1.set_xlim(0, 100), a1.set_xticks([0, 25, 50, 75, 100])
+    a1.set_xlabel("% Sn umpan ke crude tin", fontsize=7)
+    _gaya(a1, "(a) Recovery Sn L2")
+    for ax, (s, lv), judul in ((a2, (7.5, "L2"), f"(b) NPV L2, skala brief {angka(7.5, 'g')} t/bulan"),
+                               (a3, (m.S_REAL, "L1"), f"(c) NPV L1, skala realistis {angka(m.S_REAL, 'g')} t/bulan")):
+        for y, (sk, _) in zip(ys, SKENARIO):
+            for d, dy, c in ((0, 0.17, DIJUAL), (1, -0.17, B3)):
+                v = npv[(sk, s, lv, d)]
+                ax.barh(y + dy, v, color=c, height=0.32, edgecolor="#ffffff", lw=0.5)
+                ax.text(v + (0.02 if v >= 0 else -0.02), y + dy, angka(v, ".2f").replace("-", "−"), va="center", fontsize=7,
+                        ha="left" if v >= 0 else "right")
+        ax.axvline(0, color=TEKS2, lw=0.6)
+        ax.set_yticks(ys, label, fontsize=7)
+        ax.set_xlim(-0.4, 1.0)
+        ax.set_xlabel("NPV setelah pajak (US$ juta)", fontsize=7)
+        ax.grid(axis="x", color=GRID, lw=0.5), ax.set_axisbelow(True)
+        _gaya(ax, judul, koma="x")
+    a3.legend(handles=[plt.Rectangle((0, 0), 1, 1, fc=DIJUAL), plt.Rectangle((0, 0), 1, 1, fc=B3)],
+              labels=["dross dijual ke pemanfaat", "dross limbah B3"], fontsize=7, frameon=False, ncol=2,
+              loc="upper center", bbox_to_anchor=(0.35, -0.3), handlelength=1, columnspacing=0.8)
+    fig.savefig(OUT / "pemulihan_dross.png", dpi=300)
     plt.close(fig)
-    return segs, c
+    return rec, npv
 
 
 PENDEK = {"p0": "p0 solder kasar 40–77%", "harga_sn": "harga Sn 36–49 rb US$/t",
-          "d_pay": "payable produk −5/+3 poin", "s1_dross_pulih": "logam dross pulih 20–70%",
-          "pay_dross_sn": "kredit Sn dross 0–60%", "w_v1": "komposisi umpan Y2/V1",
-          "m_capex": "CAPEX ×0,7–1,6", "m_opex": "OPEX tetap ×0,8–1,3"}
+          "d_pay": "payable produk −5/+3 poin", "m_capex": "CAPEX ×0,5–2", "m_opex": "OPEX tetap ×0,8–1,3",
+          "s1_dross_pulih": "oksida dross pulih 20–70%", "s1_terbawa": "lelehan terbawa 0,8–2,8",
+          "s1_sn_per_lain": "Sn terikat Fe/Ni 0–2", "pay_dross_sn": "kredit Sn dross 0–40%",
+          "s2_dt_industri": "ΔT S2 0–323 K", "w_v1": "komposisi umpan Y2/V1"}
 
 
 def ketidakpastian(p):
@@ -296,10 +347,12 @@ def ketidakpastian(p):
                     color="#ffffff" if lv in ("L2", "L3") else TEKS)
         bawah = [b + v for b, v in zip(bawah, y)]
     a1.axvline(7.5, color=TEKS, lw=0.7, ls=(0, (3, 2)))
-    a1.text(7.9, 4, f"REMIND 7,5 t:\nL2 {angka(best75['L2'] * 100)}%", fontsize=5.8, color="#ffffff", va="bottom")
+    pel = [f"{lv} {angka(v * 100)}%" for lv, v in best75.items()]
+    a1.text(7.9, 96, f"brief 7,5 t:\n{pel[0]}, {pel[1]},\n{pel[2]}, {pel[3]}",
+            fontsize=7, color=TEKS, va="top", bbox=dict(boxstyle="round,pad=0.15", fc="#ffffff", ec="none"))
     a1.set_xscale("log"), a1.set_xlim(2, 100), a1.set_ylim(0, 100)
     a1.set_xticks([2, 5, 10, 20, 50, 100], ["2", "5", "10", "20", "50", "100"])
-    a1.set_xlabel("Skala (t solder kasar/bulan)", fontsize=6), a1.set_ylabel("% iterasi", fontsize=6)
+    a1.set_xlabel("Skala (t solder kasar/bulan)", fontsize=7), a1.set_ylabel("% iterasi", fontsize=7)
     _gaya(a1, "(a) Peluang tiap level menjadi terbaik (Monte Carlo)")
 
     # (b) sebaran NPV pada 7,5 t
@@ -318,12 +371,12 @@ def ketidakpastian(p):
         a2.fill_between(xs, i, [i + v for v in h], color=LEVEL_WARNA[lv], lw=0)
         med = statistics.median(npv[lv]) / 1e6
         a2.plot([med, med], [i, i + 0.85], color="#ffffff" if lv != "L1" else TEKS, lw=0.9)
-        a2.text(hi + 0.05, i + 0.3, f"{lv}  P50 {angka(med, '.2f')}\nterbaik {angka(best75[lv] * 100)}%",
-                fontsize=5.6, va="center", linespacing=1.1)
+        a2.text(hi + 0.05, i + 0.3, f"{lv}  P50 {angka(med, '.2f').replace('-', '−')}\nterbaik {angka(best75[lv] * 100)}%",
+                fontsize=7, va="center", linespacing=1.1)
     a2.axvline(0, color=TEKS2, lw=0.6, ls=(0, (3, 2)))
     a2.set_yticks([]), a2.spines["left"].set_visible(False)
     a2.set_xlim(lo, hi + 1.15), a2.set_ylim(-0.05, 3)
-    a2.set_xlabel("NPV setelah pajak (US$ juta), 7,5 t/bulan", fontsize=6)
+    a2.set_xlabel("NPV setelah pajak (US$ juta), 7,5 t/bulan", fontsize=7)
     _gaya(a2, "(b) Sebaran NPV Monte Carlo (garis = median)", koma="x")
 
     # (c) tornado NPV L2: 6 parameter teratas
@@ -334,10 +387,10 @@ def ketidakpastian(p):
         mn, mx = sorted((a / 1e6, b / 1e6))
         a3.barh(i, base - mn, left=mn, color=ABU, height=0.6, edgecolor="#ffffff", lw=0.6)
         a3.barh(i, mx - base, left=base, color=LEVEL_WARNA["L2"], height=0.6, edgecolor="#ffffff", lw=0.6)
-        a3.text(mx + 0.04, i, angka(mx - mn, ".2f"), va="center", fontsize=5.6, color=TEKS2)
+        a3.text(mx + 0.04, i, angka(mx - mn, ".2f"), va="center", fontsize=7, color=TEKS2)
     a3.axvline(base, color=TEKS, lw=0.7)
-    a3.set_yticks(range(len(rows)), [PENDEK.get(kunci[r[0]], r[0]) for r in reversed(rows)], fontsize=5.6)
-    a3.set_xlabel(f"NPV L2 (US$ juta); garis = base {angka(base, '.2f')}", fontsize=6)
+    a3.set_yticks(range(len(rows)), [PENDEK.get(kunci[r[0]], r[0]) for r in reversed(rows)], fontsize=7)
+    a3.set_xlabel(f"NPV L2 (US$ juta); garis = base {angka(base, '.2f')}", fontsize=7)
     _gaya(a3, "(c) Tornado NPV L2 (angka = rentang, US$ juta)", koma="x")
     fig.savefig(OUT / "ketidakpastian.png", dpi=300)
     plt.close(fig)
@@ -348,14 +401,14 @@ def peta_jalan(p):
     """Gambar 5 naskah: Gantt implementasi bertahap + gerbang keputusan (sumber: Lampiran L, tabel L.1 dan L.3)."""
     ambang = m.ambang_p0(p, "L2", 7.5)
     s23 = m.silang_skala(p, "L2", "L3")
-    gerbang = [(3, "G0", f"p0 <{angka(ambang * 100, '.1f')}% dan izin terbit"), (6, "G1", "skala ≥5,0 t/bulan"),
-               (15, "G2", f"skala ≥{angka(s23, '.1f')} t atau Ag ≥0,085%")]
+    gerbang = [(3, "G0", f"p0 <{angka(ambang * 100, '.1f')}% dan izin terbit"), (6, "G1", f"skala ≥{angka(m.silang_skala(p, 'L1', 'L2'), '.1f')} t/bulan"),
+               (15, "G2", f"skala ≥{angka(s23, '.1f')} t atau Ag ≥{angka(m.ambang_ag(p, 7.5) * 100, '.3f')}%")]
     # (label, mulai bangun, selesai bangun, akhir operasi, warna, CAPEX kumulatif, posisi label CAPEX)
     baris = [("Assay, izin", 0, 3, None, ABU, None, None),
              ("L1 kettle S0–S1", 0, 6, 21, LEVEL_WARNA["L1"], m.LEVEL["L1"]["capex"], (6.3, -0.33)),
              ("L2 tungku S2", 3, 9, 21, LEVEL_WARNA["L2"], m.LEVEL["L2"]["capex"], (9.3, -0.33)),
              ("Pilot sel S3", 9, 15, None, ABU2, None, None),
-             ("L3 sel S3", 15, 21, None, LEVEL_WARNA["L3"], m.LEVEL["L3"]["capex"], (15.2, 0.33))]
+             ("L3 sel S3", 15, 21, None, LEVEL_WARNA["L3"], m.LEVEL["L3"]["capex"], (11.0, 0.33))]
     fig, ax = plt.subplots(figsize=(3.05, 3.6), layout="constrained")
     for i, (lab, a, b, op, c, capex, pos) in enumerate(baris):
         y = len(baris) - 1 - i
@@ -364,21 +417,21 @@ def peta_jalan(p):
                 hatch="////" if bersyarat else None, lw=0.8)
         if op:
             ax.barh(y, op - b, left=b, height=0.22, color=c, alpha=0.45, lw=0)
-            ax.text(op, y + 0.17, "operasi", fontsize=5, color=TEKS2, ha="right", va="bottom")
+            ax.text(op, y + 0.17, "operasi", fontsize=7, color=TEKS2, ha="right", va="bottom")
         if capex:
-            ax.text(pos[0], y + pos[1], f"CAPEX US${angka(capex / 1e3)} rb", fontsize=5.3, color=TEKS,
+            ax.text(pos[0], y + pos[1], f"CAPEX US${angka(capex / 1e3)} rb", fontsize=7, color=TEKS,
                     va="bottom" if pos[1] > 0 else "center")
     for x, g, _ in gerbang:
         ax.axvline(x, color=TEKS, lw=0.6, ls=(0, (2, 2)), zorder=0)
-        ax.text(x, len(baris) - 0.45, g, ha="center", va="bottom", fontsize=6, weight="bold",
+        ax.text(x, len(baris) - 0.45, g, ha="center", va="bottom", fontsize=7, weight="bold",
                 bbox=dict(boxstyle="round,pad=0.12", fc="#ffffff", ec=TEKS, lw=0.6))
-    ax.text(0.2, -0.05, chr(10).join(f"{g}: {syarat}" for _, g, syarat in gerbang), fontsize=5.3, color=TEKS,
+    ax.text(0.2, -1.1, chr(10).join(f"{g}: {syarat}" for _, g, syarat in gerbang), fontsize=7, color=TEKS,
             va="center", linespacing=1.25, zorder=3,
             bbox=dict(boxstyle="round,pad=0.3", fc="#ffffff", ec=ABU2, lw=0.6))
-    ax.set_yticks(range(len(baris)), [r[0] for r in reversed(baris)], fontsize=5.8)
-    ax.set_xlim(0, 21), ax.set_ylim(-0.6, len(baris) + 0.05)
+    ax.set_yticks(range(len(baris)), [r[0] for r in reversed(baris)], fontsize=7)
+    ax.set_xlim(0, 21), ax.set_ylim(-1.75, len(baris) + 0.05)
     ax.set_xticks([0, 3, 6, 9, 12, 15, 18, 21])
-    ax.set_xlabel("Bulan sejak keputusan investasi", fontsize=6)
+    ax.set_xlabel("Bulan sejak keputusan investasi", fontsize=7)
     _gaya(ax, "Peta jalan bertahap dan gerbang keputusan")
     ax.spines["left"].set_visible(False), ax.tick_params(axis="y", length=0)
     fig.savefig(OUT / "peta_jalan.png", dpi=300)
@@ -388,16 +441,28 @@ def peta_jalan(p):
 
 
 if __name__ == "__main__":
+    import json
     OUT.mkdir(parents=True, exist_ok=True)
+    js = json.loads(pathlib.Path(__file__).with_name("angka_naskah.json").read_text(encoding="utf-8"))
     p = m.base()
     nb = diagram_alir(p, 7.5)
     diagram_alir_kolom(p, 7.5, nb)
-    segs, cf1 = kinerja_level(p, 7.5, nb)
-    assert abs(segs["L2"][0] - m.recovery(nb)["L2"][0]) < 1e-9    # sama dengan recovery model
+    # angka di gambar = angka naskah (angka_naskah.json), dengan pembulatan yang sama
+    amb, x12, x23, impas = pohon_keputusan(p)
+    assert angka(x12, ".1f") == js["x12"] and angka(x23, ".0f") == js["x23"]
+    assert angka(impas * 100, ".1f") == js["impas_pay"]
+    assert angka(amb[m.S_REAL][0] * 100, ".1f") + "%" == js["ambang_real_l1"]
+    assert angka(amb[7.5][0] * 100, ".1f") + "%" == js["ambang_l2"]
+    rec, npv = pemulihan_dross(p)
+    assert angka(rec[1] * 100, ".1f") + "%" == js["rec_l2"] and angka(rec[0] * 100, ".1f") + "%" == js["rec_l2_tanpa"]
+    assert angka(rec[2] * 100, ".1f") + "%" == js["rec_l2_b"]
+    assert angka(npv[(1, 7.5, "L2", 0)], ".2f") == js["npv_l2"] and angka(npv[(0, 7.5, "L2", 0)], ".2f") == js["npv_tanpa_l2"]
+    assert angka(npv[(1, 7.5, "L2", 1)], ".2f") == js["npv_b3_l2"]
+    assert angka(npv[(1, m.S_REAL, "L1", 0)], ".2f") == js["npv_real_l1"]
     best75 = ketidakpastian(p)
+    assert all(angka(v * 100) + "%" == js["mc_" + k.lower()] for k, v in best75.items())
     ambang, s23 = peta_jalan(p)
-    assert round(ambang * 100, 1) == 76.5 and round(s23, 1) == 17.6   # sama dengan teks naskah
-    assert max(best75, key=best75.get) == "L2"
+    assert angka(ambang * 100, ".1f") + "%" == js["ambang_l2"] and angka(s23, ".0f") == js["x23"]
     z, skala, p0s = peta_keputusan(p)
     # self-check: neraca tertutup; sel peta di dekat base sama dengan terbaik() langsung
     keluar = sum(sum(nb[k].values()) for k in ("skim_S0", "dross_S1", "kondensat_S2", "katoda_S3", "slime_S3"))
@@ -405,5 +470,7 @@ if __name__ == "__main__":
     j = min(range(len(skala)), key=lambda k: abs(skala[k] - 7.5))
     i = min(range(len(p0s)), key=lambda k: abs(p0s[k] - p["p0"]))
     assert z[i][j] == KODE[m.terbaik(dict(p, p0=p0s[i]), skala[j])[0]]
-    assert m.terbaik(p, 7.5)[0] == "L2"
+    assert m.terbaik(p, 7.5)[0] == js["terbaik"] and m.terbaik(p, m.S_REAL)[0] == js["terbaik_real"]
+    for f in OUT.glob("kinerja_level.png"):
+        f.unlink()                                   # digantikan pemulihan_dross.png
     print("OK:", *sorted(f.name for f in OUT.glob("*.png")))
