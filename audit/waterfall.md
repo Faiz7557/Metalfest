@@ -15,8 +15,8 @@
 | 7b. Kredit dross dikalibrasi ke harga lapak US$2,4/kg (riset) | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 34% | 24% | 3% | 39% |
 | 8. MC: payable acak bebas per level (A3) | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 33% | 27% | 3% | 37% |
 | 9. MC: p0 40-90% (A5) | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 24% | 20% | 2% | 53% |
-| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3) = model sekarang | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 26% | 13% | 3% | 59% |
-| 11a. Alternatif dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) | 78,5% | 0,61 | 0,67 | 0,35 | L2 | 65,4% | 6,3 | 76,8 | 33% | 24% | 6% | 37% |
+| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3); tanpa unit pemulihan dross | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 26% | 13% | 3% | 59% |
+| 11a. Dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) = rute usulan = model sekarang | 78,5% | 0,61 | 0,67 | 0,35 | L2 | 65,4% | 6,3 | 76,8 | 33% | 24% | 6% | 37% |
 | 11b. Alternatif dari 10: pemulihan dross skenario b (natrium sulfida) | 81,1% | 0,70 | 0,77 | 0,45 | L2 | 67,0% | 6,1 | 72,5 | 34% | 26% | 8% | 33% |
 
 ## Kontribusi tiap langkah terhadap NPV L2
@@ -33,8 +33,8 @@
 | 7b. Kredit dross dikalibrasi ke harga lapak US$2,4/kg (riset) | -0,53 | -4 | 23 |
 | 8. MC: payable acak bebas per level (A3) | 0,00 | 3 | -2 |
 | 9. MC: p0 40-90% (A5) | 0,00 | -7 | 16 |
-| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3) = model sekarang | 0,00 | -8 | 5 |
-| 11a. Alternatif dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) | 0,47 | 11 | -22 |
+| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3); tanpa unit pemulihan dross | 0,00 | -8 | 5 |
+| 11a. Dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) = rute usulan = model sekarang | 0,47 | 11 | -22 |
 | 11b. Alternatif dari 10: pemulihan dross skenario b (natrium sulfida) | 0,56 | 14 | -26 |
 
 ## Cek silang terhadap hitungan juri (model lama)
@@ -48,10 +48,10 @@
 
 | Varian | Silang L1-L2 (t) | Silang L2-L3 (t) | NPV L1 | NPV L2 |
 |---|---|---|---|---|
-| Model sekarang | 7,0 | 93,9 | 0,18 | 0,20 |
-| Operator tetap (eksp_operator 0) | 7,0 | 88,7 | 0,18 | 0,20 |
-| Tanpa masa naik produksi | 6,3 | 61,1 | 0,21 | 0,26 |
-| Tanpa masa naik produksi, operator tetap | 6,3 | 57,5 | 0,21 | 0,26 |
+| Model sekarang | 6,3 | 76,8 | 0,61 | 0,67 |
+| Operator tetap (eksp_operator 0) | 6,3 | 72,6 | 0,61 | 0,67 |
+| Tanpa masa naik produksi | 5,5 | 46,2 | 0,68 | 0,78 |
+| Tanpa masa naik produksi, operator tetap | 5,6 | 43,7 | 0,68 | 0,78 |
 
 ## Temuan
 

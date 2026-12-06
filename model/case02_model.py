@@ -78,8 +78,9 @@ ASUMSI = {
     "biaya_b3": (4900, "Rp/kg dross", "pengolahan minimal Rp4.000/kg (Menteri LH, 13 Agu 2026, kemenlh.go.id) + angkut "
                  "Rp600-1.200/kg (Bisnis.com, Jan 2023); catatan riset tim, perlu penawaran PPLI. Massa dross = logam "
                  "saja (reagen tidak dihitung), jadi biaya ini batas bawah"),
-    "s1_pulih_skenario": (0, "0/1/2", "pemulihan logam dari dross S1: 0 = base (s1_dross_pulih); 1 = skenario a, "
-                          "pemisahan solder-dross yang lebih baik; 2 = skenario b, perlakuan natrium sulfida (Asarco)"),
+    "s1_pulih_skenario": (1, "0/1/2", "pemulihan logam dari dross S1: 0 = tanpa unit pemulihan (s1_dross_pulih); "
+                          "1 = skenario a, pemisahan solder-dross (rute usulan); 2 = skenario b, perlakuan natrium "
+                          "sulfida (Asarco, opsi lanjutan)"),
     "s1_pulih_a": (0.80, "fraksi", "skenario a: US 6.666.370 (Speedline 2003), 'solder recovery rates of 80-90%' dari "
                    "campuran solder-dross; dipakai batas bawah. Berlaku untuk lelehan terbawa dan logam di dross oksida"),
     "capex_pulih_a": (12.5e3, "US$", "skenario a: listing mesin pemulih dross solder US$4.980 (Alibaba, cuplikan "
@@ -620,7 +621,7 @@ def asumsi_lama(p):
             LEVEL[lv]["pay_pb"] = 0.85
         yield dict(p, pajak=0.0, modal_kerja_bulan=0.0, x_ag=0.0, p0=0.60, bpjs=0.0, pay_dross_sn=0.0,
                    s2_jam_panas=0, s2_kru_bersama=0, ramp=0, s2_dt_industri=255, s2_p=2.0,
-                   eta_vdf=0.33, v_sel=0.30, ce_er=0.92)
+                   eta_vdf=0.33, v_sel=0.30, ce_er=0.92, s1_pulih_skenario=0, eksp_capex=0.0, eksp_operator=0.0)
     finally:
         for lv, v in simpan.items():
             LEVEL[lv]["pay_pb"] = v
@@ -628,7 +629,9 @@ def asumsi_lama(p):
 
 def cek():
     mivm.cek()
-    p = base()
+    # Rute usulan memakai pemulihan dross skenario a; uji (a)-(m) ditulis untuk rute tanpa pemulihan (0).
+    assert base()["s1_pulih_skenario"] == 1
+    p = dict(base(), s1_pulih_skenario=0)
     # (a) Neraca menutup per unsur untuk rute penuh S0-S3
     nb = neraca(p, 7.5)
     keluar = ("skim_S0", "dross_S1", "kondensat_S2", "katoda_S3", "slime_S3")
@@ -775,14 +778,16 @@ def laporan():
          pct(nb["paduan_S1"]["sn"] / sum(nb["paduan_S1"].values()))),
         ("S2 distilasi vakum", pct(rec["L2"][0]), "crude tin", pct(crude["sn"] / sum(crude.values()), 2)),
         ("S3 elektrorefining", pct(rec["L3"][0]), "katoda Sn", "target ≥99,90 (Pb ≤0,050)")]))
-    nb0 = neraca(dict(p, s1_dross_pulih=0.0), s)
+    nb0 = neraca(dict(p, s1_dross_pulih=0.0, s1_pulih_skenario=0), s)
     L.append(f"\nSpesifikasi LME (BS EN 610): Sn ≥{n(LME_SPEC['sn_min'], 2)}%, Pb ≤{n(LME_SPEC['pb_maks'], 3)}%, "
              f"Cu ≤{n(LME_SPEC['cu_maks'], 3)}%. Crude tin S2 ({pct(crude['pb'] / sum(crude.values()), 1)} Pb) "
              f"belum memenuhi; hanya L3 yang menargetkan spesifikasi ini.\n\n"
              f"Kehilangan Sn terbesar ada di dross S1: tanpa pemulihan dross, Cu6Sn5, intermetalik Fe/Ni, oksida, dan "
              f"lelehan terbawa mengunci "
              f"{n(nb0['dross_S1']['sn'])} kg Sn/bulan ({pct(nb0['dross_S1']['sn'] / sn0)} Sn umpan). "
-             f"Dengan pemulihan {pct(p['s1_dross_pulih'], 0)}, sisa {n(nb['dross_S1']['sn'])} kg.\n")
+             f"Tanpa unit pemulihan (pengepresan {pct(p['s1_dross_pulih'], 0)}) sisa "
+             f"{n(neraca(dict(p, s1_pulih_skenario=0), s)['dross_S1']['sn'])} kg; dengan pemisahan solder-dross "
+             f"rute usulan ({pct(p['s1_pulih_a'], 0)}) sisa {n(nb['dross_S1']['sn'])} kg.\n")
 
     L.append("## 3b. Termodinamika distilasi vakum S2 (MIVM)\n")
     L.append("Koefisien aktivitas Pb-Sn dari MIVM dengan parameter Gao dkk. 2018 (JMM 54B, Tabel 5), tekanan uap dari "
@@ -963,10 +968,10 @@ def laporan():
     lv_k, v_k = terbaik(pb3, s)
     L.append(f"\nLevel optimum skenario dross B3: **{lv_k}**" + (f" (NPV US${n(v_k / 1e6, 2)} juta)." if lv_k != "L0"
                                                                  else " (tidak ada level layak).") + "\n")
-    L.append("\n**Skenario pemulihan logam dari dross S1** (kebaruan; base = pemulihan "
-             f"{pct(p['s1_dross_pulih'], 0)}):\n")
+    L.append("\n**Skenario pemulihan logam dari dross S1** (kebaruan; rute usulan = a; tanpa unit pemulihan = "
+             f"pengepresan {pct(p['s1_dross_pulih'], 0)}):\n")
     rows = []
-    nama = {0: "Base", 1: f"a. Pemisahan solder-dross ({pct(p['s1_pulih_a'], 0)})",
+    nama = {0: "Tanpa unit pemulihan", 1: f"a. Pemisahan solder-dross ({pct(p['s1_pulih_a'], 0)}), usulan",
             2: f"b. Natrium sulfida ({pct(p['s1_pulih_b'], 0)} lelehan terbawa)"}
     for sk in (0, 1, 2):
         for b3 in (0, 1):
@@ -1226,8 +1231,82 @@ def laporan():
     return "\n".join(L) + "\n"
 
 
+# ---------------------------------------------------------------------------
+# 8. ANGKA NASKAH (dibaca paper/script/content.py; naskah tidak mengetik angka model dengan tangan)
+# ---------------------------------------------------------------------------
+S_REAL = 4.4   # t solder/bulan: ~175 t e-waste/bulan REMIND (semua jenis) x yield 2,5%, batas atas
+
+
+def angka_naskah(mc=True):
+    """Angka yang dikutip naskah, sudah diformat gaya Indonesia. Kunci = nama placeholder di content.py."""
+    p = base()
+    s = p["solder_t_bulan"]
+    nb = neraca(p, s)
+    rec = recovery(nb)
+    sn0 = nb["umpan"]["sn"]
+    crude = nb["crude_S2"]
+    t = {lv: tea(p, lv, s) for lv in LEVEL}
+    p0s, pb3 = dict(p, s1_pulih_skenario=0), dict(p, dross_b3=1)
+    kp = kampanye(p, nb)
+    en = energi(p, nb)
+    e2 = (en["S2 distilasi vakum"] + kp["kwh_mulai"]) / (sum(nb["paduan_S1"].values()) * 12 / 1000)
+    em = emisi(p, nb, "L2")
+    a = {
+        "skala": n(s, 1), "skala_real": n(S_REAL, 1),
+        "rec_s0": pct((sn0 - nb["skim_S0"]["sn"]) / sn0), "rec_l1": pct(rec["L1"][0]), "rec_l2": pct(rec["L2"][0]),
+        "rec_l3": pct(rec["L3"][0]), "rec_l2_tanpa": pct(recovery(neraca(p0s, s))["L2"][0]),
+        "rec_l2_b": pct(recovery(neraca(dict(p, s1_pulih_skenario=2), s))["L2"][0]),
+        "sn_l1": n(nb["paduan_S1"]["sn"] / sum(nb["paduan_S1"].values()) * 100, 1),
+        "sn_crude": n(crude["sn"] / sum(crude.values()) * 100, 1),
+        "pb_crude": n(crude["pb"] / sum(crude.values()) * 100, 1),
+        "cu_crude": n(crude["cu"] / sum(crude.values()) * 100, 2),
+        "cu_sisa_250": n(p["s1_cu_sisa"] * 100, 2), "cu_sisa_350": n(CALPHAD_S1[4][2] * 100, 2),
+        "dross_sn_kg": n(nb["dross_S1"]["sn"]), "dross_sn_pct": pct(nb["dross_S1"]["sn"] / sn0),
+        "dross_sn_kg_tanpa": n(neraca(p0s, s)["dross_S1"]["sn"]),
+        "pulih_a": pct(p["s1_pulih_a"], 0), "pulih_base": pct(p["s1_dross_pulih"], 0),
+        "t_s2": n(t_operasi(p) - 273.15), "p_s2": n(p["s2_p"], 1),
+        "pb_mivm_metallo": n(mivm.w_residu(1255.15, 1.2) * 100, 2),
+        "e_s2": n(e2), "kwh_t_sn": n(em["kwh_per_t_sn"]), "tco2_t_sn": n(em["tco2_per_t_sn"], 2),
+        "logam_jual": pct(em["logam_jual"], 0),
+        "listrik_pct": pct(em["kwh"] * p["tarif_listrik"] / p["kurs"] / (sn0 * 12 / 1000 * p["harga_sn"]), 1),
+        "kredit_dross_kg": n(t["L2"]["pend_rinci"]["dross"] / 12 / sum(nb["dross_S1"].values()), 1),
+        "pay_l1": pct(LEVEL["L1"]["pay_sn"], 0), "pay_l2": pct(LEVEL["L2"]["pay_sn"], 0),
+        "pay_l3": pct(LEVEL["L3"]["pay_sn"], 0), "p0": pct(p["p0"], 0),
+        "impas_pay": n(selisih_pay_impas(p, s) * 100, 1),
+        "x12": n(silang_skala(p, "L1", "L2"), 1), "x23": n(silang_skala(p, "L2", "L3"), 0),
+        "ag_ambang": pct(ambang_ag(p, s) or 0, 3),
+    }
+    for lv in LEVEL:
+        r, k = t[lv], lv.lower()
+        a |= {f"capex_{k}": n(r["capex"] / 1e3), f"npv_{k}": n(r["npv"] / 1e6, 2), f"irr_{k}": pct(irr(r["cf"]), 0),
+              f"pb_{k}": n(r["payback"], 1) if r["payback"] else "–", f"dpend_{k}": n((r["pend"] - r["pend_0"]) / 1e3),
+              f"opex_{k}": n(r["opex"] / 1e3), f"opex_tetap_{k}": n(opex_tetap(p, lv, s) / 1e3),
+              f"opex_var_{k}": n((r["opex"] - opex_tetap(p, lv, s)) / 1e3),
+              f"kg_{k}": n(r["opex_per_kg"], 2), f"lev_{k}": n(r["biaya_level_per_kg"], 2),
+              f"ambang_{k}": pct(ambang_p0(p, lv, s)), f"ambang_b3_{k}": pct(ambang_p0(pb3, lv, s)),
+              f"npv_b3_{k}": n(tea(pb3, lv, s)["npv"] / 1e6, 2),
+              f"npv_tanpa_{k}": n(tea(p0s, lv, s)["npv"] / 1e6, 2),
+              f"npv_real_{k}": n(tea(p, lv, S_REAL)["npv"] / 1e6, 2),
+              f"ambang_real_{k}": pct(ambang_p0(p, lv, S_REAL)),
+              f"ambang_real_b3_{k}": pct(ambang_p0(pb3, lv, S_REAL))}
+    a["dnpv_12"] = n((t["L2"]["npv"] - t["L1"]["npv"]) / 1e6, 2)
+    a["dnpv_23"] = n((t["L3"]["npv"] - t["L2"]["npv"]) / 1e6, 2)
+    a["terbaik"], a["terbaik_real"] = terbaik(p, s)[0], terbaik(p, S_REAL)[0]
+    if mc:
+        _, best, _, _ = monte_carlo(s)
+        a |= {f"mc_{k.lower()}": pct(v, 0) for k, v in best.items()}
+    return a
+
+
 if __name__ == "__main__":
     cek()
     out = Path(__file__).with_name("output_case02.md")
     out.write_text(laporan(), encoding="utf-8")
+    import json
+    a = angka_naskah()
+    # Uji: angka JSON = fungsi model (sampel kunci penentu keputusan)
+    p, s = base(), base()["solder_t_bulan"]
+    assert a["npv_l2"] == n(tea(p, "L2", s)["npv"] / 1e6, 2) and a["ambang_l2"] == pct(ambang_p0(p, "L2", s))
+    assert a["x12"] == n(silang_skala(p, "L1", "L2"), 1) and a["rec_l2"] == pct(recovery(neraca(p, s))["L2"][0])
+    out.with_name("angka_naskah.json").write_text(json.dumps(a, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK: self-check lolos, hasil ditulis ke {out}")

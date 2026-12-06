@@ -12,7 +12,7 @@ SEBARAN_BARU = dict(m.SEBARAN)
 
 # Parameter model lama (commit c14cef4) yang berbeda dari base sekarang.
 LAMA = dict(s2_p=2.0, s2_dt_industri=255, eta_vdf=0.29, s1_cu_ke_cu6sn5=0.80, s1_terbawa=0.0,
-            s1_sn_per_lain=0.0, ramp=0, eksp_capex=0.0, eksp_operator=0.0, pen_pb=0.0, pay_dross_sn=0.40)
+            s1_sn_per_lain=0.0, ramp=0, eksp_capex=0.0, eksp_operator=0.0, pen_pb=0.0, pay_dross_sn=0.40, s1_pulih_skenario=0)
 # Sebaran Monte Carlo lama, urutan kunci sama (menentukan urutan bilangan acak, seed 42).
 SEBARAN_LAMA = {
     "harga_sn": (36000, 40825, 49000), "harga_pb": (1600, 1786, 2100), "p0": (0.40, 0.55, 0.77),
@@ -71,9 +71,9 @@ seb = sebaran_payable_bebas(seb)
 LANGKAH.append(("8. MC: payable acak bebas per level (A3)", dict(p), dict(seb)))
 seb = ganti(seb, p0=(0.40, 0.55, 0.90))
 LANGKAH.append(("9. MC: p0 40-90% (A5)", dict(p), dict(seb)))
-LANGKAH.append(("10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3) = model sekarang", {}, SEBARAN_BARU))
-LANGKAH.append(("11a. Alternatif dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%)",
-                dict(s1_pulih_skenario=1), SEBARAN_BARU))
+LANGKAH.append(("10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3); tanpa unit pemulihan dross", dict(s1_pulih_skenario=0), SEBARAN_BARU))
+LANGKAH.append(("11a. Dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) = rute usulan = model sekarang",
+                {}, SEBARAN_BARU))
 LANGKAH.append(("11b. Alternatif dari 10: pemulihan dross skenario b (natrium sulfida)",
                 dict(s1_pulih_skenario=2), SEBARAN_BARU))
 
@@ -121,7 +121,7 @@ def main():
     assert abs(h0["best"]["L2"] - 0.81) < 0.01 and abs(h0["x12"] - 5.0) < 0.1 and abs(h0["x23"] - 17.6) < 0.1, h0
     i10 = next(i for i, (lab, _) in enumerate(hasil) if lab.startswith("10."))
     akhir = hasil[i10][1]
-    assert abs(akhir["npv"]["L2"] - m.tea(BASE_BARU(), "L2", 7.5)["npv"]) < 1, akhir
+    assert abs(hasil[i10 + 1][1]["npv"]["L2"] - m.tea(BASE_BARU(), "L2", 7.5)["npv"]) < 1, hasil[i10 + 1]
     assert hasil[i10 - 1][1]["npv"] == akhir["npv"], "langkah 9 dan 10 harus berbeda hanya di sebaran MC"
 
     # Cek silang angka juri, keduanya terhadap model lama
