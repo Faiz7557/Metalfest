@@ -1,0 +1,376 @@
+"""Bangun Extended Abstract: content.py + output model -> DOCX (python-docx) -> PDF (Word via docx2pdf) -> pratinjau PNG.
+
+Jalankan: python paper/script/build.py   (dari root proyek atau di mana saja)
+Opsi --cepat: lewati regenerasi gambar model.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from docx import Document
+from docx.enum.section import WD_SECTION
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt
+
+sys.path.insert(0, str(Path(__file__).parent))
+import content as C  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+GBR = ROOT / "EA" / "lampiran" / "gambar"
+OUT = ROOT / "paper" / "output"
+MODEL_MD = ROOT / "model" / "output_case02.md"
+FONT = "Times New Roman"
+KOLOM_CM = 7.6
+BATAS_KATA = 1470          # aturan 500-1.500; hitungan ketat di halaman isi, sisakan margin 30
+BATAS_HAL = 4
+
+# § di output model -> kode lampiran
+SEKSI_KE_LAMPIRAN = {"1": "A", "2": "B", "3": "B", "3b": "C", "3c": "D", "4": "E", "4b": "E", "5": "F", "5b": "F",
+                     "6": "G", "7": "G", "8": "G", "7b": "H", "9": "I", "10": "I", "11": "J", "12": "J"}
+LEBAR_TABEL = {"Tabel 1": [1.1, 1.75, 1.15, 1.15, 2.45], "Tabel 2": [3.4, 1.4, 1.4, 1.4]}  # cm, total 7,6
+CAPTION_LAMPIRAN = {
+    "diagram_alir_aliran.png": "Diagram alir S0–S3 dengan nomor aliran, batas produk L1–L3, dan tabel aliran (kg/bulan).",
+    "peta_keputusan.png": "Peta keputusan: level dengan NPV tertinggi per skala dan p0.",
+}
+
+# ---------- sitasi ----------
+SITASI = re.compile(r"\[@([^\]]+)\]")
+
+
+def nomori_sitasi():
+    """Nomor IEEE menurut urutan kemunculan pertama di abstrak lalu isi."""
+    teks = [C.ABSTRAK]
+    for b in C.ISI:
+        teks += [x if isinstance(x, str) else " ".join(map(str, x)) for x in b[1:]]
+    nomor = {}
+    for m in SITASI.finditer(" ".join(teks)):
+        for k in m.group(1).split(";"):
+            k = k.strip().lstrip("@")
+            assert k in C.PUSTAKA, f"kunci sitasi tidak ada di PUSTAKA: {k}"
+            nomor.setdefault(k, len(nomor) + 1)
+    return nomor
+
+
+def ganti_sitasi(s, nomor):
+    def f(m):
+        ns = sorted(nomor[k.strip().lstrip("@")] for k in m.group(1).split(";"))
+        return ", ".join(f"[{n}]" for n in ns)
+    return SITASI.sub(f, s)
+
+
+# ---------- teks inline ----------
+INLINE = re.compile(r"\*\*(.+?)\*\*|(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])|_\{(.+?)\}|\^\{(.+?)\}|`([^`]+)`")
+
+
+def tulis(par, s, size=None, bold=False, italic=False):
+    pos = 0
+    for m in INLINE.finditer(s):
+        if m.start() > pos:
+            _run(par, s[pos:m.start()], size, bold, italic)
+        tb, it, sub, sup, kode = m.groups()
+        if tb is not None:
+            tulis(par, tb, size, True, italic)
+        elif it is not None:
+            tulis(par, it, size, bold, True)
+        elif sub is not None:
+            _run(par, sub, size, bold, italic).font.subscript = True
+        elif sup is not None:
+            _run(par, sup, size, bold, italic).font.superscript = True
+        else:
+            _run(par, kode, size, bold, italic)
+        pos = m.end()
+    if pos < len(s):
+        _run(par, s[pos:], size, bold, italic)
+
+
+def _run(par, s, size, bold, italic):
+    r = par.add_run(s)
+    r.bold, r.italic = bold or None, italic or None
+    if size:
+        r.font.size = Pt(size)
+    return r
+
+
+def teks_polos(s):
+    return INLINE.sub(lambda m: next(g for g in m.groups() if g is not None), s)
+
+
+# ---------- format ----------
+def atur_dokumen(doc):
+    st = doc.styles["Normal"]
+    st.font.name, st.font.size = FONT, Pt(12)
+    st.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
+    pf = st.paragraph_format
+    pf.line_spacing, pf.space_before, pf.space_after = 1.15, Pt(0), Pt(0)
+    s = doc.sections[0]
+    s.page_width, s.page_height = Cm(21.0), Cm(29.7)
+    s.left_margin = s.right_margin = Cm(2.5)
+    s.top_margin = s.bottom_margin = Cm(2.0)
+
+
+def kolom(section, n, jarak_cm=0.8):
+    cols = section._sectPr.find(qn("w:cols"))
+    if cols is None:
+        cols = OxmlElement("w:cols")
+        section._sectPr.append(cols)
+    cols.set(qn("w:num"), str(n))
+    cols.set(qn("w:space"), str(int(jarak_cm * 567)))
+
+
+def par(doc, s="", align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=None, bold=False, italic=False, indent=0.0):
+    p = doc.add_paragraph()
+    p.alignment = align
+    if indent:
+        p.paragraph_format.first_line_indent = Cm(indent)
+    tulis(p, s, size, bold, italic)
+    return p
+
+
+def tabel(doc, header, rows, size=9, lebar=None, satu_blok=False):
+    t = doc.add_table(rows=1, cols=len(header))
+    t.style = "Table Grid"
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    if lebar:
+        t.autofit = False
+        for j, w in enumerate(lebar):
+            t.columns[j].width = Cm(w)
+        mar = OxmlElement("w:tblCellMar")
+        for sisi in ("left", "right"):
+            e = OxmlElement(f"w:{sisi}")
+            e.set(qn("w:w"), "57")  # 0,1 cm
+            e.set(qn("w:type"), "dxa")
+            mar.append(e)
+        t._tbl.tblPr.append(mar)
+    for row, cells in [(t.rows[0], header)] + [(t.add_row(), r) for r in rows]:
+        for j, (c, s) in enumerate(zip(row.cells, cells)):
+            if lebar:
+                c.width = Cm(lebar[j])
+            p = c.paragraphs[0]
+            p.paragraph_format.line_spacing = 1.0
+            p.paragraph_format.keep_with_next = satu_blok
+            tulis(p, str(s), size, bold=(row is t.rows[0]))
+    return t
+
+
+def gambar(doc, path, lebar_cm):
+    assert path.exists(), path
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.add_run().add_picture(str(path), width=Cm(lebar_cm))
+    return p
+
+
+# ---------- naskah inti ----------
+def bangun_inti(doc, nomor):
+    par(doc, C.JUDUL, WD_ALIGN_PARAGRAPH.CENTER, 14, bold=True)
+    par(doc)
+    par(doc, C.PENULIS, WD_ALIGN_PARAGRAPH.CENTER)
+    for a in C.AFILIASI:
+        par(doc, a, WD_ALIGN_PARAGRAPH.CENTER, 11)
+    par(doc)
+    par(doc, "ABSTRAK", WD_ALIGN_PARAGRAPH.CENTER, bold=True)
+    par(doc, ganti_sitasi(C.ABSTRAK, nomor))
+    par(doc)
+
+    sec = doc.add_section(WD_SECTION.CONTINUOUS)
+    kolom(sec, 2)
+    for i, b in enumerate(C.ISI):
+        jenis = b[0]
+        if jenis == "h1":
+            if i:
+                par(doc)
+            par(doc, b[1], WD_ALIGN_PARAGRAPH.LEFT, bold=True)
+        elif jenis == "h2":
+            par(doc, b[1], WD_ALIGN_PARAGRAPH.LEFT, bold=True, italic=True)
+        elif jenis == "p":
+            par(doc, ganti_sitasi(b[1], nomor), indent=0.75)
+        elif jenis == "fig":
+            gambar(doc, GBR / b[1], KOLOM_CM).paragraph_format.keep_with_next = True
+            par(doc, ganti_sitasi(b[2], nomor), WD_ALIGN_PARAGRAPH.CENTER, 10)
+        elif jenis == "tab":
+            _, cap, header, rows, catatan = b
+            par(doc, cap, WD_ALIGN_PARAGRAPH.CENTER, 10).paragraph_format.keep_with_next = True
+            tabel(doc, header, rows, 9, LEBAR_TABEL[cap.split(".")[0]], satu_blok=True)
+            par(doc, ganti_sitasi(catatan, nomor), WD_ALIGN_PARAGRAPH.LEFT, 9)
+    par(doc)
+    p = par(doc, "", WD_ALIGN_PARAGRAPH.LEFT)
+    tulis(p, "Kata Kunci: ", bold=True)
+    tulis(p, "; ".join(C.KATA_KUNCI))
+
+
+def bangun_pustaka(doc, nomor):
+    sec = doc.add_section(WD_SECTION.NEW_PAGE)
+    kolom(sec, 1)
+    par(doc, "DAFTAR PUSTAKA", WD_ALIGN_PARAGRAPH.CENTER, bold=True)
+    for k, n in sorted(nomor.items(), key=lambda x: x[1]):
+        p = par(doc, f"[{n}]\t{C.PUSTAKA[k]}", WD_ALIGN_PARAGRAPH.LEFT)
+        pf = p.paragraph_format
+        pf.left_indent, pf.first_line_indent = Cm(1.0), Cm(-1.0)
+        pf.tab_stops.add_tab_stop(Cm(1.0))
+
+
+# ---------- lampiran dari markdown ----------
+def seksi_model():
+    seksi, judul = {}, None
+    for baris in MODEL_MD.read_text(encoding="utf-8").splitlines():
+        if baris.startswith("## "):
+            judul = baris[3:].strip()
+            seksi[judul] = []
+        elif judul:
+            seksi[judul].append(baris)
+    return seksi
+
+
+def ganti_rujukan_seksi(s):
+    def f(m):
+        k = m.group(1)
+        return "Lampiran " + SEKSI_KE_LAMPIRAN.get(k, SEKSI_KE_LAMPIRAN.get(k.split(".")[0], "?"))
+    return re.sub(r"§(\d+[a-z]?(?:\.\d)?)", f, s)
+
+
+def md_ke_docx(doc, baris_list):
+    # catatan riset internal tim tidak ikut ke naskah
+    baris_list = [re.sub(r"\| [\w-]+\.md \|", "| catatan riset tim (Des 2026) |", x) for x in baris_list
+                  if not x.startswith("Sumber lengkap (URL)")] + [""]
+    i = 0
+    while i < len(baris_list):
+        b = ganti_rujukan_seksi(baris_list[i].rstrip())
+        if b.startswith("|"):
+            blok = []
+            while i < len(baris_list) and baris_list[i].startswith("|"):
+                sel = [ganti_rujukan_seksi(x.strip()) for x in baris_list[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r":?-{3,}:?", x) for x in sel):
+                    blok.append(sel)
+                i += 1
+            tabel(doc, blok[0], blok[1:], 8.5)
+            par(doc)
+            continue
+        if b.startswith("### "):
+            judul(doc, b[4:], italic=True)
+        elif b.startswith("## "):
+            judul(doc, b[3:])
+        elif b.startswith("- "):
+            p = par(doc, "•\t" + b[2:], WD_ALIGN_PARAGRAPH.LEFT)
+            p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(0.6), Cm(-0.6)
+        elif re.match(r"\d+\. ", b):
+            p = par(doc, b)
+            p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(0.6), Cm(-0.6)
+        elif b.startswith("> "):
+            par(doc, b[2:], italic=True)
+        elif b:
+            par(doc, b)
+        i += 1
+
+
+def judul(doc, s, italic=False):
+    """Judul lampiran: tidak boleh tertinggal sendirian di dasar halaman."""
+    p = par(doc, s, WD_ALIGN_PARAGRAPH.LEFT, bold=True, italic=italic)
+    p.paragraph_format.keep_with_next = True
+    return p
+
+
+def bangun_lampiran(doc):
+    sec = doc.add_section(WD_SECTION.NEW_PAGE)
+    kolom(sec, 1)
+    par(doc, "LAMPIRAN", WD_ALIGN_PARAGRAPH.CENTER, bold=True)
+    seksi = seksi_model()
+    for kode, nama, sumber in C.LAMPIRAN:
+        par(doc).paragraph_format.keep_with_next = True
+        judul(doc, f"Lampiran {kode}. {nama}")
+        n_sub = n_fig = 0
+        for s in sumber:
+            jenis, arg = s.split(":", 1)
+            if jenis == "fig":
+                n_fig += 1
+                gambar(doc, GBR / arg, 15.5).paragraph_format.keep_with_next = True
+                par(doc, f"Gambar {kode}.{n_fig}. {CAPTION_LAMPIRAN[arg]}", WD_ALIGN_PARAGRAPH.CENTER, 10)
+                par(doc)
+            elif jenis == "model":
+                cocok = [j for j in seksi if j.startswith(arg)]
+                assert len(cocok) == 1, (arg, cocok)
+                n_sub += 1
+                j = re.sub(r"^[\d.]+[a-z]?\.?\s+", "", cocok[0]).replace(" (untuk Lampiran)", "")
+                judul(doc, f"{kode}.{n_sub} {j[0].upper()}{j[1:]}")
+                md_ke_docx(doc, seksi[cocok[0]])
+            else:
+                baris = (ROOT / arg).read_text(encoding="utf-8").splitlines()
+                assert baris[0].startswith("# Lampiran " + kode), arg
+                md_ke_docx(doc, baris[1:])
+
+
+# ---------- cek ----------
+def hitung_kata(nomor):
+    teks = [C.ABSTRAK]
+    for b in C.ISI:
+        if b[0] in ("h1", "h2", "p"):
+            teks.append(b[1])
+        elif b[0] == "fig":
+            teks.append(b[2])
+        else:
+            teks += [b[1], b[4]] + [" ".join(map(str, r)) for r in [b[2]] + b[3]]
+    return len(teks_polos(ganti_sitasi(" ".join(teks), nomor)).split())
+
+
+def cek_isi(nomor):
+    semua = " ".join([C.JUDUL, C.ABSTRAK] + [str(x) for b in C.ISI for x in b[1:]] + list(C.PUSTAKA.values()))
+    lamp = " ".join((ROOT / s[3:]).read_text(encoding="utf-8") for _, _, src in C.LAMPIRAN for s in src if s.startswith("md:"))
+    lamp += " ".join(" ".join(v) for v in seksi_model().values())
+    assert "—" not in semua + lamp, "ada em dash"
+    assert C.KATA_KUNCI == sorted(C.KATA_KUNCI, key=lambda k: teks_polos(k).lower()), "kata kunci tidak alfabetis"
+    assert len(C.KATA_KUNCI) == 5
+    tak_dipakai = set(C.PUSTAKA) - set(nomor)
+    assert not tak_dipakai, f"pustaka tidak disitasi: {tak_dipakai}"
+    n = hitung_kata(nomor)
+    assert 500 <= n <= BATAS_KATA, f"jumlah kata {n}"
+    return n
+
+
+def cek_pdf(pdf):
+    import pymupdf
+    d = pymupdf.open(pdf)
+    hal_pustaka = next(i for i, pg in enumerate(d) if "DAFTAR PUSTAKA" in pg.get_text())
+    prev = OUT / "pratinjau"
+    prev.mkdir(exist_ok=True)
+    for f in prev.glob("*.png"):
+        f.unlink()
+    for i, pg in enumerate(d):
+        pg.get_pixmap(dpi=70).save(prev / f"hal_{i + 1:02d}.png")
+    fonts = {f[3] for pg in d for f in pg.get_fonts()}
+    assert hal_pustaka <= BATAS_HAL, f"isi {hal_pustaka} halaman > {BATAS_HAL}"
+    # hitung kata gaya Word: semua teks halaman isi (judul, identitas, caption, tabel, kata kunci)
+    n_pdf = sum(len(d[i].get_text().split()) for i in range(hal_pustaka))
+    assert n_pdf <= BATAS_KATA, f"kata di halaman isi {n_pdf} > {BATAS_KATA}"
+    return hal_pustaka, len(d), fonts, n_pdf
+
+
+def main():
+    if "--cepat" not in sys.argv:
+        subprocess.run([sys.executable, "gambar.py"], cwd=ROOT / "model", check=True)
+    nomor = nomori_sitasi()
+    n_kata = cek_isi(nomor)
+    doc = Document()
+    atur_dokumen(doc)
+    bangun_inti(doc, nomor)
+    bangun_pustaka(doc, nomor)
+    bangun_lampiran(doc)
+    OUT.mkdir(parents=True, exist_ok=True)
+    nama = f"{C.JUDUL_FILE}_{C.TIM}_Extended Abstract_Engineering Case Competition"
+    docx_path, pdf_path = OUT / f"{nama}.docx", OUT / f"{nama}.pdf"
+    doc.save(docx_path)
+    from docx2pdf import convert
+    try:
+        convert(str(docx_path), str(pdf_path))
+    except Exception as e:  # docx2pdf kadang gagal di Word.Quit setelah PDF selesai ditulis; dicek di bawah
+        print("peringatan docx2pdf:", type(e).__name__)
+    assert pdf_path.exists() and pdf_path.stat().st_mtime >= docx_path.stat().st_mtime, "PDF gagal dibuat"
+    hal, total, fonts, n_pdf = cek_pdf(pdf_path)
+    print(f"OK: {n_kata} kata naskah, {n_pdf} kata halaman isi, isi {hal} halaman (total {total}), {len(nomor)} pustaka, font {sorted(fonts)}")
+    print(pdf_path)
+
+
+if __name__ == "__main__":
+    main()

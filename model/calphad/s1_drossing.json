@@ -1,0 +1,40 @@
+{
+ "components": [
+  "CU",
+  "PB",
+  "SN",
+  "VA"
+ ],
+ "phases": [
+  "LIQUID",
+  "BCT_A5",
+  "BCC_A2",
+  "CU6SN5",
+  "CU6SN5_L",
+  "CU3SN",
+  "CU41SN11",
+  "CU10SN3",
+  "DO3"
+ ],
+ "composition_basis": "mole_fraction",
+ "dependent_component": "SN",
+ "independent_mole_fractions": {
+  "CU": 0.099412,
+  "PB": 0.311515
+ },
+ "temperatures_k": [
+  523.15,
+  548.15,
+  573.15,
+  598.15,
+  623.15,
+  648.15,
+  673.15
+ ],
+ "pressure_pa": 101325.0,
+ "database_temperature_range_k": null,
+ "pdens": 500,
+ "mass_balance_tolerance": 1e-07,
+ "phase_fraction_tolerance": 1e-05,
+ "gibbs_energy_tolerance_j_per_mol": 0.05
+}
