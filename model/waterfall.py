@@ -12,7 +12,7 @@ SEBARAN_BARU = dict(m.SEBARAN)
 
 # Parameter model lama (commit c14cef4) yang berbeda dari base sekarang.
 LAMA = dict(s2_p=2.0, s2_dt_industri=255, eta_vdf=0.29, s1_cu_ke_cu6sn5=0.80, s1_terbawa=0.0,
-            s1_sn_per_lain=0.0, ramp=0, eksp_capex=0.0, eksp_operator=0.0, pen_pb=0.0)
+            s1_sn_per_lain=0.0, ramp=0, eksp_capex=0.0, eksp_operator=0.0, pen_pb=0.0, pay_dross_sn=0.40)
 # Sebaran Monte Carlo lama, urutan kunci sama (menentukan urutan bilangan acak, seed 42).
 SEBARAN_LAMA = {
     "harga_sn": (36000, 40825, 49000), "harga_pb": (1600, 1786, 2100), "p0": (0.40, 0.55, 0.77),
@@ -64,11 +64,14 @@ p |= dict(eksp_capex=0.6, eksp_operator=0.25)
 LANGKAH.append(("6. CAPEX dan operator ikut skala (A4)", dict(p), dict(seb)))
 p |= dict(pen_pb=1.0)
 LANGKAH.append(("7. Potongan Pb crude tin (A3)", dict(p), dict(seb)))
+p |= dict(pay_dross_sn=0.11)
+seb = ganti(seb, pay_dross_sn=(0.0, 0.11, 0.40))
+LANGKAH.append(("7b. Kredit dross dikalibrasi ke harga lapak US$2,4/kg (riset)", dict(p), dict(seb)))
 seb = sebaran_payable_bebas(seb)
 LANGKAH.append(("8. MC: payable acak bebas per level (A3)", dict(p), dict(seb)))
 seb = ganti(seb, p0=(0.40, 0.55, 0.90))
 LANGKAH.append(("9. MC: p0 40-90% (A5)", dict(p), dict(seb)))
-LANGKAH.append(("10. MC: CAPEX 0,5-2x, dross 0-0,6, rentang baru lain (B10, B3) = model sekarang", {}, SEBARAN_BARU))
+LANGKAH.append(("10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3) = model sekarang", {}, SEBARAN_BARU))
 
 
 TEMUAN = """
@@ -77,8 +80,9 @@ TEMUAN = """
 1. **Lelehan terbawa dross (langkah 4) adalah penurun terbesar.** NPV L2 turun US$0,51 juta, recovery Sn L2 turun 12,9 poin, dan peluang L2 terbaik turun 25 poin. Nilainya 1,5 kg lelehan per kg padatan, median dari paten dross Cu industri (rentang 0,8-2,8). Sumber itu analogi (dross sulfida pada bullion Pb), bukan pengukuran dross Cu6Sn5 di Sn-Pb. Paten Asarco membebaskan lelehan terbawa itu lewat perlakuan natrium sulfida, jadi pemulihan dross (s1_dross_pulih, 40%) adalah tuas perbaikan yang belum dimodelkan.
 2. **Masa naik produksi (langkah 5) paling menggeser pilihan L1 lawan L2.** Peluang L2 terbaik turun 23 poin walaupun NPV L2 hanya turun US$0,12 juta. Penyebabnya, L2 diberi porsi tahun 1 yang lebih kecil (35%) daripada L1 (50%). Kedua porsi itu diturunkan dari jadwal peta jalan Lampiran L, bukan dari data, dan jadwal itu sendiri masih dikritik di butir B11.
 3. **Titik desain Metallo (langkah 1) tidak mengubah NPV.** Efisiensi tungku dikalibrasi ulang ke 600 kWh/t, dan biaya listrik memang kurang dari 1% nilai Sn. Koreksi suhu penting untuk kebenaran termodinamika, tidak untuk keputusan level.
+3b. **Kalibrasi kredit dross ke harga lapak (langkah 7b) adalah penurun terbesar kedua.** Dari 40% ke 11% nilai Sn dross (US$8,8 menjadi US$2,4 per kg dross), NPV L2 turun US$0,53 juta ke US$0,20 juta, dan ambang p0 L2 turun dari 66,5% ke 58,2%. Base p0 55% kini hanya 3 poin di bawah ambang, jadi kelayakan sangat peka terhadap p0 dan harga dross. Pembanding lapak adalah dross oksida di AS, bukan dross Cu6Sn5 di Indonesia.
 4. **Skala dan potongan Pb (langkah 6-7) tidak mengubah apa pun pada 7,5 t,** karena keduanya bernilai netral di basis. Skala hanya menggeser titik silang L2-L3 menjauh. Pada varian apa pun titik silang itu ≥28 t solder/bulan, jauh di atas skala brief, sehingga L3 tidak relevan untuk REMIND sekarang.
-5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 15% ke 43%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 43% mencerminkan pilihan sebaran, bukan temuan tentang proses.
+5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 37% ke 59%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 59% mencerminkan pilihan sebaran, bukan temuan tentang proses.
 6. **Implementasi cocok dengan hitungan juri.** Payable acak bebas memberi 62% (juri 62%). Eksponen CAPEX 0,6 memberi silang L2-L3 36,2 t (juri 36-38 t).
 """
 

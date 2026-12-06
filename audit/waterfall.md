@@ -12,9 +12,10 @@
 | 5. Masa naik produksi tahun 1 (B11) | 69,5% | 0,73 | 0,73 | 0,39 | L2 | 66,5% | 7,3 | 28,1 | 52% | 28% | 3% | 17% |
 | 6. CAPEX dan operator ikut skala (A4) | 69,5% | 0,73 | 0,73 | 0,39 | L2 | 66,5% | 7,3 | 110,5 | 52% | 28% | 3% | 17% |
 | 7. Potongan Pb crude tin (A3) | 69,5% | 0,73 | 0,73 | 0,39 | L2 | 66,5% | 7,3 | 110,5 | 52% | 28% | 3% | 17% |
-| 8. MC: payable acak bebas per level (A3) | 69,5% | 0,73 | 0,73 | 0,39 | L2 | 66,5% | 7,3 | 110,5 | 47% | 35% | 3% | 15% |
-| 9. MC: p0 40-90% (A5) | 69,5% | 0,73 | 0,73 | 0,39 | L2 | 66,5% | 7,3 | 110,5 | 37% | 28% | 3% | 32% |
-| 10. MC: CAPEX 0,5-2x, dross 0-0,6, rentang baru lain (B10, B3) = model sekarang | 69,5% | 0,73 | 0,73 | 0,39 | L2 | 66,5% | 7,3 | 110,5 | 37% | 16% | 3% | 43% |
+| 7b. Kredit dross dikalibrasi ke harga lapak US$2,4/kg (riset) | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 34% | 24% | 3% | 39% |
+| 8. MC: payable acak bebas per level (A3) | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 33% | 27% | 3% | 37% |
+| 9. MC: p0 40-90% (A5) | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 24% | 20% | 2% | 53% |
+| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3) = model sekarang | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 26% | 13% | 3% | 59% |
 
 ## Kontribusi tiap langkah terhadap NPV L2
 
@@ -27,9 +28,10 @@
 | 5. Masa naik produksi tahun 1 (B11) | -0,12 | -23 | 1 |
 | 6. CAPEX dan operator ikut skala (A4) | 0,00 | 0 | 0 |
 | 7. Potongan Pb crude tin (A3) | 0,00 | 0 | 0 |
-| 8. MC: payable acak bebas per level (A3) | 0,00 | 7 | -2 |
-| 9. MC: p0 40-90% (A5) | 0,00 | -7 | 17 |
-| 10. MC: CAPEX 0,5-2x, dross 0-0,6, rentang baru lain (B10, B3) = model sekarang | 0,00 | -12 | 11 |
+| 7b. Kredit dross dikalibrasi ke harga lapak US$2,4/kg (riset) | -0,53 | -4 | 23 |
+| 8. MC: payable acak bebas per level (A3) | 0,00 | 3 | -2 |
+| 9. MC: p0 40-90% (A5) | 0,00 | -7 | 16 |
+| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3) = model sekarang | 0,00 | -8 | 5 |
 
 ## Cek silang terhadap hitungan juri (model lama)
 
@@ -42,17 +44,18 @@
 
 | Varian | Silang L1-L2 (t) | Silang L2-L3 (t) | NPV L1 | NPV L2 |
 |---|---|---|---|---|
-| Model sekarang | 7,3 | 110,5 | 0,73 | 0,73 |
-| Operator tetap (eksp_operator 0) | 7,3 | 104,3 | 0,73 | 0,73 |
-| Tanpa masa naik produksi | 6,3 | 61,1 | 0,80 | 0,85 |
-| Tanpa masa naik produksi, operator tetap | 6,3 | 57,5 | 0,80 | 0,85 |
+| Model sekarang | 7,0 | 93,9 | 0,18 | 0,20 |
+| Operator tetap (eksp_operator 0) | 7,0 | 88,7 | 0,18 | 0,20 |
+| Tanpa masa naik produksi | 6,3 | 61,1 | 0,21 | 0,26 |
+| Tanpa masa naik produksi, operator tetap | 6,3 | 57,5 | 0,21 | 0,26 |
 
 ## Temuan
 
 1. **Lelehan terbawa dross (langkah 4) adalah penurun terbesar.** NPV L2 turun US$0,51 juta, recovery Sn L2 turun 12,9 poin, dan peluang L2 terbaik turun 25 poin. Nilainya 1,5 kg lelehan per kg padatan, median dari paten dross Cu industri (rentang 0,8-2,8). Sumber itu analogi (dross sulfida pada bullion Pb), bukan pengukuran dross Cu6Sn5 di Sn-Pb. Paten Asarco membebaskan lelehan terbawa itu lewat perlakuan natrium sulfida, jadi pemulihan dross (s1_dross_pulih, 40%) adalah tuas perbaikan yang belum dimodelkan.
 2. **Masa naik produksi (langkah 5) paling menggeser pilihan L1 lawan L2.** Peluang L2 terbaik turun 23 poin walaupun NPV L2 hanya turun US$0,12 juta. Penyebabnya, L2 diberi porsi tahun 1 yang lebih kecil (35%) daripada L1 (50%). Kedua porsi itu diturunkan dari jadwal peta jalan Lampiran L, bukan dari data, dan jadwal itu sendiri masih dikritik di butir B11.
 3. **Titik desain Metallo (langkah 1) tidak mengubah NPV.** Efisiensi tungku dikalibrasi ulang ke 600 kWh/t, dan biaya listrik memang kurang dari 1% nilai Sn. Koreksi suhu penting untuk kebenaran termodinamika, tidak untuk keputusan level.
+3b. **Kalibrasi kredit dross ke harga lapak (langkah 7b) adalah penurun terbesar kedua.** Dari 40% ke 11% nilai Sn dross (US$8,8 menjadi US$2,4 per kg dross), NPV L2 turun US$0,53 juta ke US$0,20 juta, dan ambang p0 L2 turun dari 66,5% ke 58,2%. Base p0 55% kini hanya 3 poin di bawah ambang, jadi kelayakan sangat peka terhadap p0 dan harga dross. Pembanding lapak adalah dross oksida di AS, bukan dross Cu6Sn5 di Indonesia.
 4. **Skala dan potongan Pb (langkah 6-7) tidak mengubah apa pun pada 7,5 t,** karena keduanya bernilai netral di basis. Skala hanya menggeser titik silang L2-L3 menjauh. Pada varian apa pun titik silang itu ≥28 t solder/bulan, jauh di atas skala brief, sehingga L3 tidak relevan untuk REMIND sekarang.
-5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 15% ke 43%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 43% mencerminkan pilihan sebaran, bukan temuan tentang proses.
+5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 37% ke 59%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 59% mencerminkan pilihan sebaran, bukan temuan tentang proses.
 6. **Implementasi cocok dengan hitungan juri.** Payable acak bebas memberi 62% (juri 62%). Eksponen CAPEX 0,6 memberi silang L2-L3 36,2 t (juri 36-38 t).
 

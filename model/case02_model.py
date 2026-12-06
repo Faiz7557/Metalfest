@@ -78,8 +78,10 @@ ASUMSI = {
     "biaya_b3": (4900, "Rp/kg dross", "pengolahan minimal Rp4.000/kg (Menteri LH, 13 Agu 2026, kemenlh.go.id) + angkut "
                  "Rp600-1.200/kg (Bisnis.com, Jan 2023); catatan riset tim, perlu penawaran PPLI. Massa dross = logam "
                  "saja (reagen tidak dihitung), jadi biaya ini batas bawah"),
-    "pay_dross_sn": (0.40, "fraksi LME","asumsi; kredit Sn dross S1 (Cu6Sn5 ~61% Sn) dijual ke smelter. "
-                     "Batas bawah harga dealer dross 62-85% Sn (41-77% nilai Sn), karena Cu tinggi"),
+    "pay_dross_sn": (0.11, "fraksi LME", "dikalibrasi ke harga lapak dross solder US$1,10/lb = US$2,43/kg "
+                     "(Rockaway Recycling, NJ, AS, 6 Des 2026): pada base, kredit per kg dross S1 = US$2,4. Dross "
+                     "diserahkan ke pemanfaat limbah B3 berizin (PP 22/2021 Pasal 297). Pembanding tidak setara: "
+                     "dross lapak berupa oksida, dross S1 kaya Cu6Sn5. Rentang 0-40% di Monte Carlo"),
     # S2 distilasi vakum 950-1.100 C, 1-20 Pa
     "s2_sn_kondensat": (0.0073, "fraksi massa", "industri CN101570827B tahap 1 (20 t, 0,5 Pa, 1.100-1.150 C): "
                         "0,61-0,85% Sn di kondensat Pb; Kong 2012 (lab): 0,052-0,085%; kesetimbangan MIVM ~0,02-0,1%"),
@@ -478,7 +480,7 @@ SEBARAN = {
     "s1_dross_pulih": (0.2, 0.4, 0.7),
     "s1_terbawa": (0.8, 1.5, 2.8),           # dross Cu industri: US 4.678.507, US 4.033.761
     "s1_sn_per_lain": (0.0, 1.0, 2.0),
-    "pay_dross_sn": (0.0, 0.4, 0.6),         # 0 = dross diserahkan ke pengelola B3 tanpa kredit
+    "pay_dross_sn": (0.0, 0.11, 0.40),       # 0 = tanpa kredit; 0,11 = harga lapak; 0,40 = asumsi lama
     "s2_sn_kondensat": (0.0005, 0.0073, 0.011),  # Kong 2012 lab .. industri CN101570827B .. Pu 2018 (§11)
     "s2_dt_industri": (0, 29, 323),              # kesetimbangan .. titik Metallo .. koreksi paten CN (§3b)
     "s2_pb_di_crude": (0.006, 0.01, 0.03),       # rentang Metallo 0,6-10%, dipotong 3% (potongan pen_pb)
@@ -554,7 +556,7 @@ TORNADO = [  # (label, kunci, rendah, tinggi)
     ("Logam dross oksida dipulihkan", "s1_dross_pulih", 0.2, 0.7),
     ("Lelehan terbawa dross (kg/kg padatan)", "s1_terbawa", 2.8, 0.8),
     ("Sn terikat Fe/Ni (kg/kg lain)", "s1_sn_per_lain", 2.0, 0.0),
-    ("Kredit Sn dross Cu6Sn5 (fraksi LME)", "pay_dross_sn", 0.0, 0.6),
+    ("Kredit Sn dross Cu6Sn5 (fraksi LME)", "pay_dross_sn", 0.0, 0.40),
     ("ΔT S2 di atas kesetimbangan MIVM (K)", "s2_dt_industri", 323, 0),
     ("Variasi umpan (0=Y2, 1=V1)", "w_v1", 1.0, 0.0),
     ("Sn di kondensat S2 (fraksi massa)", "s2_sn_kondensat", 0.011, 0.0005),
