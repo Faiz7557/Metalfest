@@ -31,34 +31,41 @@
 | s0_lain_keluar | 0,5 | fraksi | asumsi |
 | s0_snpb_ke_skim | 0,03 | fraksi | asumsi; logam basah terbawa skim |
 | s0_sweating | 0,7 | fraksi | asumsi; logam skim yang dipulihkan lewat sweating |
-| s1_cu_ke_cu6sn5 | 0,8 | fraksi Cu | asumsi; sisanya ke Cu2S (US 11.839.938) |
+| s1_cu_ke_cu6sn5 | 0,966 | fraksi Cu | CALPHAD §3c (96,6% Cu mengendap sebagai Cu6Sn5); sisanya ke Cu2S |
+| s1_terbawa | 1 | kg lelehan/kg padatan dross | asumsi; lelehan Sn-Pb yang terbawa padatan dross (Cu6Sn5, Al, intermetalik Fe/Ni) sebelum pressing, lalu ikut dipulihkan sebesar s1_dross_pulih. Belum ada sumber literatur drossing; rentang 0,5-2 di Monte Carlo |
+| s1_sn_per_lain | 1 | kg Sn/kg Zn+Ca+Ni+Fe | asumsi; Fe dan Ni mengikat Sn sebagai FeSn2 (4,25 kg Sn/kg Fe) dan Ni3Sn4 (2,70 kg Sn/kg Ni), Zn dan Ca tidak. Porsi Fe+Ni dalam 'lain' tidak diukur; rentang 0-2 |
 | s1_cu_sisa | 0,0016 | fraksi massa | CALPHAD (pycalphad + NIST solder TDB, Kattner 2017): Cu larut di lelehan 52Sn-48Pb setimbang dengan Cu6Sn5 pada 250 C; 0,38% @300 C, 0,86% @350 C (§3c). Tanpa kredit langkah sulfur; Cu sisa ikut crude tin S2 lalu ke slime S3 |
 | s1_oksida | 0,01 | fraksi Sn/Pb | asumsi; Sn dan Pb teroksidasi ke dross |
 | s1_dross_pulih | 0,4 | fraksi | asumsi; logam Sn-Pb terjebak di dross OKSIDA yang dipulihkan (pressing/sweating 40-70%); Sn di Cu6Sn5 tidak pulih dengan cara ini |
 | pay_dross_sn | 0,4 | fraksi LME | asumsi; kredit Sn dross S1 (Cu6Sn5 ~61% Sn) dijual ke smelter. Batas bawah harga dealer dross 62-85% Sn (41-77% nilai Sn), karena Cu tinggi |
 | s2_sn_kondensat | 0,0073 | fraksi massa | industri CN101570827B tahap 1 (20 t, 0,5 Pa, 1.100-1.150 C): 0,61-0,85% Sn di kondensat Pb; Kong 2012 (lab): 0,052-0,085%; kesetimbangan MIVM ~0,02-0,1% |
-| s2_pb_di_crude | 0,01 | fraksi massa | target; MIVM: tercapai pada ~990 C di 2 Pa (lihat §3b); US 11.839.938: 0,6-10% |
-| s2_dt_industri | 255 | K | koreksi empiris: suhu pabrik CN101570827B (2 tahap, 20 t) dikurangi suhu kesetimbangan MIVM untuk Pb crude yang sama = 185-323 K (lihat §3b) |
-| s2_p | 2 | Pa | asumsi desain; tungku industri <=10 Pa (US 9.540.709) |
+| s2_pb_di_crude | 0,01 | fraksi massa | target; titik industri Metallo (US 11.839.938): crude Sn ~1% Pb pada 982 C dan 1,2 Pa; rentang paten 0,6-10%. MIVM kesetimbangan memberi 0,65% di titik itu |
+| s2_dt_industri | 29 | K | titik desain = titik industri Metallo 982 C, 1,2 Pa (US 11.839.938), yaitu suhu kesetimbangan MIVM untuk 1% Pb (953 C) + 29 K. Koreksi 185-323 K dari CN101570827B (paduan ber-Sb 6-13%) hanya dipakai sebagai batas atas Monte Carlo (§3b) |
+| s2_p | 1,2 | Pa | titik industri Metallo (US 11.839.938); tungku industri Tiongkok 0,1-0,5 Pa (CN101570827B, Jia dkk. 2013). Listing CHMM (10-30 Pa) tidak mencapai ini, karena itu rentang CAPEX dilebarkan |
 | s3_sn_ke_katoda | 0,975 | fraksi | asumsi setelah anode scrap didaur ulang |
 | t_leleh | 623 | K | suhu kettle S0-S1 (350 C, batas atas liquation) |
 | eta_kettle | 0,25 | fraksi | asumsi; efisiensi termal kettle terbuka |
-| eta_vdf | 0,29 | fraksi | dikalibrasi ke uji industri Pb-Sn ~600 kWh/t pada ~1.200 C, 8 t/hari (Chin. J. Nonferrous Met. 2013, cuplikan); rentang 480 (vendor) - 950 (spes. CHMM) di Monte Carlo |
+| eta_vdf | 0,275 | fraksi | dikalibrasi ke ~600 kWh/t, konsumsi rata-rata tungku vakum Pb-Sn industri >10 t/hari (Jia, Yang, Liu, Trans. Nonferrous Met. Soc. China 23(6), 2013), pada suhu desain S2; rentang 480 (vendor) - 950 (spes. CHMM) di Monte Carlo |
 | v_sel | 0,35 | V | GB50919-2013: 0,2-0,4 V, umumnya 0,35 V (praktik pabrik Sn Tiongkok, cuplikan) |
 | ce_er | 0,85 | fraksi | GB50919-2013: CE 80-85% di pabrik Tiongkok; desain Mysteel 96% |
 | eta_rect | 0,95 | fraksi | asumsi; efisiensi rectifier |
-| ef_grid | 0,87 | t CO2/MWh | combined margin JAMALI (Kepmen ESDM 163.K/2021, sekunder) |
-| ef_sn_primer | 6,632 | t CO2e/t Sn | rata-rata global ITA 2020 |
-| ef_sn_sekunder | 2,559 | t CO2e/t Sn | Aurubis EFD Tin 2025 (basis tidak identik) |
-| p0 | 0,55 | fraksi LME | tidak ada skedul publik; dealer Tiongkok/India: 41-77% nilai Sn terkandung (dross 62-85% Sn, 2026); umpan REMIND lebih kotor (Al 10%, Cu 4,6%) -> base 55%, rentang 40-77% |
-| d_pay | 0 | poin | geser payable semua level (Monte Carlo/tornado) |
-| m_capex | 1 | x | pengali CAPEX (Monte Carlo/tornado) |
+| ef_grid | 0,87 | t CO2/MWh | combined margin JAMALI (Kepmen ESDM 163.K/2021, sekunder; belum terverifikasi ke dokumen resmi) |
+| p0 | 0,55 | fraksi LME | asumsi, belum ada kuotasi pembeli untuk REMIND. Blog dealer solder Shenzhen: dross 85% Sn dibayar ~80% nilai Sn; umpan REMIND lebih kotor (Al 10%, Cu 4,6%) -> base 55%. Rentang 40-90% di Monte Carlo agar mencakup kemungkinan REMIND sudah menerima di atas ambang kelayakan |
+| d_pay | 0 | poin | geser payable Sn semua level bersama (tornado) |
+| d_pay_L1 | 0 | poin | geser payable Sn L1 saja (Monte Carlo, acak bebas per level) |
+| d_pay_L2 | 0 | poin | geser payable Sn L2 saja (Monte Carlo, acak bebas per level) |
+| d_pay_L3 | 0 | poin | geser payable Sn L3 saja (Monte Carlo, acak bebas per level) |
+| pen_pb | 1 | poin payable / 1% Pb | asumsi; potongan payable Sn crude tin L2 per 1% Pb di atas 1%, tanpa kuotasi pembeli |
+| m_capex | 1 | x | pengali CAPEX (Monte Carlo/tornado); estimasi kelas rendah, rentang 0,5-2 |
+| eksp_capex | 0,6 | - | aturan six-tenths untuk CAPEX S0-S1 dan S3 terhadap skala (basis 7,5 t solder/bulan). CAPEX tungku S2 tetap: satu tungku baru jenuh di ~236 t solder/bulan (§4b) |
+| eksp_operator | 0,25 | - | asumsi; jumlah operator sebanding skala^0,25 (basis 7,5 t solder/bulan) |
+| ramp | 1 | 0/1 | 1 = tahun 1 memakai masa naik produksi per level (LEVEL ramp1), 0 = penuh sejak tahun 1 |
 | m_opex | 1 | x | pengali OPEX tetap (Monte Carlo/tornado) |
 | rawat | 0,05 | fraksi CAPEX/tahun | asumsi buku teks |
 | pajak | 0,22 | fraksi | PPh badan, UU 7/2021 (HPP) |
 | susut_tahun | 16 | tahun | garis lurus; PMK 72/2023 Pasal 2 & 4: harta tidak tercantum di Lampiran = Kelompok 3 (16 th). Lampiran (scan) belum dicek per jenis mesin; Kelompok 2 (8 th) di tornado |
 | modal_kerja_bulan | 1 | bulan | asumsi; Sn dalam proses ditahan 1 bulan, dinilai pada payable L0 |
-| s2_kapasitas | 6 | t paduan/hari | listing CHMM tungku vakum Pb-Sn 6 t/hari = unit produksi terkecil; unit 5-100 kg/batch hanya untuk lab (Henan Dming) |
+| s2_kapasitas | 6 | t paduan/hari | satu listing penjual (CHMM, Alibaba); penjual lain menawarkan unit 5-100 kg/batch (Henan Dming) dan 5-10 t/hari (situs CHMM) |
 | s2_daya_kw | 100 | kW | spesifikasi CHMM unit Pb-Sn 5-10 t/hari |
 | s2_jam_panas | 6 | jam | asumsi; pemanasan dari dingin ke suhu operasi pada daya penuh (rentang 4-10 jam) |
 | s2_kru_bersama | 0 | 0/1 | skenario: 1 = S2 dijalankan operator L1 dengan lembur, tanpa 2 operator tetap |
@@ -79,27 +86,27 @@ Sumber level: payable Sn: inferensi tangga harga SMM; TC konsentrat Sn Tiongkok 
 |---|---|---|---|---|---|---|---|---|
 | umpan | 7.500 | 3.253 | 3.003 | 739 | 343 | 160 | 1,5 | 43,38% |
 | skim_S0 | 890 | 29 | 27 | 702 | 51 | 80 | 0,0 | 3,29% |
-| dross_S1 | 786 | 370 | 18 | 37 | 281 | 80 | 0,0 | 47,03% |
-| paduan_S1 | 5.824 | 2.854 | 2.958 | 0 | 10 | 0 | 1,5 | 49,01% |
-| kondensat_S2 | 2.951 | 22 | 2.929 | 0 | 0 | 0 | 0,0 | 0,73% |
-| crude_S2 | 2.873 | 2.833 | 29 | 0 | 10 | 0 | 1,5 | 98,61% |
-| katoda_S3 | 2.762 | 2.762 | 0 | 0 | 0 | 0 | 0,0 | 100,00% |
-| slime_S3 | 111 | 71 | 29 | 0 | 10 | 0 | 1,5 | 63,89% |
+| dross_S1 | 1.482 | 804 | 277 | 37 | 283 | 80 | 0,1 | 54,25% |
+| paduan_S1 | 5.128 | 2.420 | 2.698 | 0 | 8 | 0 | 1,3 | 47,19% |
+| kondensat_S2 | 2.694 | 20 | 2.674 | 0 | 0 | 0 | 0,0 | 0,73% |
+| crude_S2 | 2.434 | 2.400 | 24 | 0 | 8 | 0 | 1,3 | 98,61% |
+| katoda_S3 | 2.340 | 2.340 | 0 | 0 | 0 | 0 | 0,0 | 100,00% |
+| slime_S3 | 94 | 60 | 24 | 0 | 8 | 0 | 1,3 | 63,97% |
 
-Penutupan neraca rute penuh: masuk 7.500 kg, keluar 7.500 kg. Slime S3: Pb sebagai PbSO4 ≈ 42 kg + Sn 71 kg (slime + bleed elektrolit). Reagen (NaOH, S, O) tidak dihitung. Pengotor katoda tidak dimodelkan (kadar 100% di tabel hanya artefak); targetnya ≥99,9% Sn.
+Penutupan neraca rute penuh: masuk 7.500 kg, keluar 7.500 kg. Slime S3: Pb sebagai PbSO4 ≈ 35 kg + Sn 60 kg (slime + bleed elektrolit). Reagen (NaOH, S, O) tidak dihitung. Pengotor katoda tidak dimodelkan (kadar 100% di tabel hanya artefak); targetnya ≥99,9% Sn.
 
 ## 3. Recovery dan kemurnian per tahap
 
 | Tahap | Recovery Sn kumulatif | Produk | Kadar Sn produk |
 |---|---|---|---|
 | S0 liquation | 99,1% | lelehan bebas Al | – |
-| S1 drossing | 87,7% | paduan Sn-Pb bersih | 49,0% |
-| S2 distilasi vakum | 87,1% | crude tin | 98,61% |
-| S3 elektrorefining | 84,9% | katoda Sn | target ≥99,90 (Pb ≤0,050) |
+| S1 drossing | 74,4% | paduan Sn-Pb bersih | 47,2% |
+| S2 distilasi vakum | 73,8% | crude tin | 98,61% |
+| S3 elektrorefining | 71,9% | katoda Sn | target ≥99,90 (Pb ≤0,050) |
 
 Spesifikasi LME (BS EN 610): Sn ≥99,85%, Pb ≤0,050%, Cu ≤0,050%. Crude tin S2 (1,0% Pb) belum memenuhi; hanya L3 yang menargetkan spesifikasi ini.
 
-Kehilangan Sn terbesar ada di dross S1: tanpa pemulihan dross, Cu6Sn5 + oksida mengunci 383 kg Sn/bulan (11,8% Sn umpan). Dengan pemulihan 40%, sisa 370 kg.
+Kehilangan Sn terbesar ada di dross S1: tanpa pemulihan dross, Cu6Sn5, intermetalik Fe/Ni, oksida, dan lelehan terbawa mengunci 1.004 kg Sn/bulan (30,9% Sn umpan). Dengan pemulihan 40%, sisa 804 kg.
 
 ## 3b. Termodinamika distilasi vakum S2 (MIVM)
 
@@ -107,11 +114,11 @@ Koefisien aktivitas Pb-Sn dari MIVM dengan parameter Gao dkk. 2018 (JMM 54B, Tab
 
 | Suhu | γ_Pb | γ_Sn | β_Pb (umpan S2) | Pb residu @2 Pa | @5 Pa | @10 Pa |
 |---|---|---|---|---|---|---|
-| 1173 K (900 °C) | 1,662 | 1,080 | 4,64e+04 | 3,76% | 9,38% | 18,76% |
-| 1223 K (950 °C) | 1,644 | 1,083 | 2,86e+04 | 1,74% | 4,35% | 8,70% |
-| 1273 K (1000 °C) | 1,626 | 1,084 | 1,82e+04 | 0,85% | 2,14% | 4,29% |
-| 1323 K (1050 °C) | 1,609 | 1,086 | 1,20e+04 | 0,44% | 1,11% | 2,23% |
-| 1373 K (1100 °C) | 1,592 | 1,087 | 8,15e+03 | 0,23% | 0,60% | 1,22% |
+| 1173 K (900 °C) | 1,636 | 1,091 | 4,52e+04 | 3,76% | 9,38% | 18,76% |
+| 1223 K (950 °C) | 1,618 | 1,093 | 2,79e+04 | 1,74% | 4,35% | 8,70% |
+| 1273 K (1000 °C) | 1,600 | 1,095 | 1,78e+04 | 0,85% | 2,14% | 4,29% |
+| 1323 K (1050 °C) | 1,583 | 1,097 | 1,17e+04 | 0,44% | 1,11% | 2,23% |
+| 1373 K (1100 °C) | 1,567 | 1,098 | 7,94e+03 | 0,23% | 0,60% | 1,22% |
 
 β_Pb = γ_Pb·p*_Pb / (γ_Sn·p*_Sn) ≫ 1: Pb terkonsentrasi di uap, Sn di residu. Pb residu = komposisi kesetimbangan (garis gelembung) pada suhu dan tekanan itu.
 
@@ -122,9 +129,9 @@ Koefisien aktivitas Pb-Sn dari MIVM dengan parameter Gao dkk. 2018 (JMM 54B, Tab
 | 5 Pa | 1214 K (941 °C) | 1331 K (1058 °C) | 1517 K (1244 °C) | 1555 K (1282 °C) |
 | 10 Pa | 1262 K (989 °C) | 1390 K (1117 °C) | 1581 K (1308 °C) | 1615 K (1342 °C) |
 
-Suhu minimum agar residu mencapai target Pb. Pembanding industri: 982 °C, 1,2 Pa menghasilkan crude Sn 0,6–10% Pb (US 11.839.938). Model memprediksi <1% Pb pada kondisi itu, setara batas bawah rentang paten; residu nyata lebih tinggi karena kesetimbangan tidak tercapai penuh dalam waktu tinggal. Pada 2,0 Pa, Sn murni mendidih pada 1542 K, sehingga Pb 0,05% hanya tercapai dekat suhu itu (penguapan Sn tinggi). Inilah dasar termodinamika mengapa spesifikasi LME butuh S3 (elektrorefining), bukan distilasi satu tahap.
+Suhu minimum agar residu mencapai target Pb. Pembanding industri: 982 °C, 1,2 Pa menghasilkan crude Sn 0,6–10% Pb (US 11.839.938). Model memprediksi <1% Pb pada kondisi itu, setara batas bawah rentang paten; residu nyata lebih tinggi karena kesetimbangan tidak tercapai penuh dalam waktu tinggal. Pada 1,2 Pa, Sn murni mendidih pada 1508 K, sehingga Pb 0,05% hanya tercapai dekat suhu itu (penguapan Sn tinggi). Inilah dasar termodinamika mengapa spesifikasi LME butuh S3 (elektrorefining), bukan distilasi satu tahap.
 
-Batas termodinamika S2: **2,0 Pa, ≥1262 K (989 °C)** untuk crude Sn 1,0% Pb. Distilasi batch kesetimbangan (Rayleigh) pada suhu ini menahan 99,983% Sn di residu dengan kondensat 0,017% Sn. Catatan: suhu gelembung terhitung 40–175 K di bawah suhu munculnya uap pada eksperimen Gao 2018, jadi suhu di tabel adalah batas bawah.
+Batas termodinamika S2: **1,2 Pa, ≥1226 K (953 °C)** untuk crude Sn 1,0% Pb. Distilasi batch kesetimbangan (Rayleigh) pada suhu ini menahan 99,987% Sn di residu dengan kondensat 0,012% Sn. Catatan: suhu gelembung terhitung 40–175 K di bawah suhu munculnya uap pada eksperimen Gao 2018, jadi suhu di tabel adalah batas bawah.
 
 **Uji MIVM terhadap data industri (CN101570827B, umpan 20 t, waktu tinggal 15–20 menit)**
 
@@ -133,7 +140,7 @@ Batas termodinamika S2: **2,0 Pa, ≥1262 K (989 °C)** untuk crude Sn 1,0% Pb. 
 | Tahap 1 | 0,5 Pa, 1.100–1.150 °C | 2,940%–3,300% | 0,015%–0,047% | 266–323 K |
 | Tahap 2 | 0,1 Pa, 1.200–1.250 °C | 0,028%–0,035% | <0,001% | 185–248 K |
 
-Pabrik menyisakan Pb 10–100× di atas kesetimbangan: waktu tinggal pendek dan perpindahan massa di permukaan lelehan membatasi penguapan. Model memakai koreksi empiris ΔT = 255 K (rentang 185–323 K di Monte Carlo), sehingga **suhu operasi S2 realistis ≈ 1.244 °C** pada 2,0 Pa. Suhu ini dipakai di neraca energi §4. Uji industri Pb-Sn 2013 juga berjalan pada ~1.200 °C. Sn di kondensat memakai data industri tahap 1 (0,73%, rentang 0,61–0,85%), bukan kesetimbangan (0,017%) atau Kong 2012 (0,052–0,085%, skala lab), karena percikan dan entrainment pada throughput industri.
+Pabrik CN101570827B menyisakan Pb 10–100× di atas kesetimbangan, tetapi umpannya paduan ber-Sb (Sb 6–13%), sehingga koreksi 185–323 K itu tidak dipakai sebagai titik desain. Titik desain mengikuti titik industri Metallo untuk paduan Sn-Pb (US 11.839.938: 982 °C, 1,2 Pa, crude Sn ~1% Pb), yaitu ΔT = 29 K di atas kesetimbangan MIVM; MIVM memberi 0,65% Pb pada titik itu. **Suhu operasi S2 ≈ 982 °C** pada 1,2 Pa dipakai di neraca energi §4; Monte Carlo merentang ΔT 0–323 K (kesetimbangan sampai koreksi paten CN sebagai batas atas). Satu lintasan industri tidak selalu mencapai 1% Pb: uji kontinu Jia dkk. 2013 pada 950 °C menurunkan Pb 77,99% menjadi 8%; risiko ini diuji lewat Pb crude 0,6–3% dengan potongan payable (pen_pb). Sn di kondensat memakai data industri tahap 1 (0,73%, rentang 0,61–0,85%), bukan kesetimbangan (0,012%) atau Kong 2012 (0,052–0,085%, skala lab), karena percikan dan entrainment pada throughput industri.
 
 ## 3c. Kelarutan Cu di lelehan S1 (CALPHAD)
 
@@ -148,38 +155,38 @@ Cu sisa di lelehan setelah intermetalik Cu-Sn mengendap, komposisi lelehan setel
 | 350 °C | Cu3Sn | 0,86 | 54 |
 | 400 °C | Cu3Sn | 1,50 | 94 |
 
-Validasi: biner Cu-Sn dengan database yang sama memberi Cu cair 0,89% pada 227 °C, sesuai eutektik Sn-0,9Cu. Implikasi: drossing Cu6Sn5 dijalankan dekat liquidus (~250 °C), bukan pada suhu liquation 350 °C; pada 350 °C Cu sisa 5× lebih besar. Cu sisa tidak menguap di S2, terbawa ke crude tin (0,35% Cu) lalu ke slime S3. Kredit langkah sulfur (Cu2S) untuk menurunkan Cu lebih jauh belum dihitung (rentang 0,05–0,86% di Monte Carlo).
+Validasi: biner Cu-Sn dengan database yang sama memberi Cu cair 0,89% pada 227 °C, sesuai eutektik Sn-0,9Cu. Implikasi: drossing Cu6Sn5 dijalankan dekat liquidus (~250 °C), bukan pada suhu liquation 350 °C; pada 350 °C Cu sisa 5× lebih besar. Cu sisa tidak menguap di S2, terbawa ke crude tin (0,34% Cu) lalu ke slime S3. Kredit langkah sulfur (Cu2S) untuk menurunkan Cu lebih jauh belum dihitung (rentang 0,05–0,86% di Monte Carlo).
 
 ## 4. Energi dan emisi (per tahun)
 
 | Tahap | Basis | Teoretis (kWh/t) | Efisiensi | Model (kWh/t) | Pembanding (kWh/t) | kWh/tahun | Biaya listrik (US$/tahun) |
 |---|---|---|---|---|---|---|---|
 | S0-S1 pelelehan | t umpan | 34,2 | 25% | 137 | – | 12.316 | 751 |
-| S2 distilasi vakum | t paduan S1 | 173,1 | 29% | 597 | ~600 (uji industri Pb-Sn 8 t/hari, 2013); 480 vendor; ≤950 spes. CHMM; 792–850 dua tahap (CN101570827B) | 41.710 | 2.544 |
-| S3 elektrorefining | t katoda | 158,0 | 81% | 196 | 180–220 DC (desain Mysteel, elektrolit asam); 151 (OneMine) | 6.487 | 396 |
+| S2 distilasi vakum | t paduan S1 | 164,7 | 28% | 599 | ~600 (tungku industri >10 t/hari, Jia dkk. 2013); 480 vendor; ≤950 spes. CHMM; 792–850 dua tahap (CN101570827B) | 36.859 | 2.248 |
+| S3 elektrorefining | t katoda | 158,0 | 81% | 196 | 180–220 DC (desain Mysteel, elektrolit asam); 151 (OneMine) | 5.497 | 335 |
 
-Teoretis: S0-S1 = panas sensibel + lebur umpan 25 → 350 °C; S2 = panas paduan 350 → 1244 °C (suhu operasi realistis §3b = MIVM + ΔT industri) + penguapan kondensat (ΔH_uap Pb 181,5 kJ/mol dari persamaan tekanan uap); S3 = 451,6 Ah/kg Sn × 0,35 V. Selisih terhadap pembanding: S2 -1% terhadap uji industri 600 (η_vdf dikalibrasi ke sana), S3 -2% terhadap titik tengah 200. Biaya listrik total US$41,0/t umpan (L3), dihitung langsung di OPEX (bukan lagi bagian OPEX variabel tetap), sehingga ketidakpastian η_vdf, V_sel, dan CE ikut ke NPV. Bila kettle S0-S1 berbahan bakar LPG (Rp46.190/kg, ~US$58/MMBtu) alih-alih listrik, biaya S0-S1 naik ~3×, tetapi hanya ~US$1.686/th. Bila lelehan datang panas dari tungku pembongkaran board (ST1), energi S0-S1 (12.316 kWh/th) dapat dihemat sebagian besar.
+Teoretis: S0-S1 = panas sensibel + lebur umpan 25 → 350 °C; S2 = panas paduan 350 → 982 °C (suhu operasi realistis §3b = MIVM + ΔT industri) + penguapan kondensat (ΔH_uap Pb 183,6 kJ/mol dari persamaan tekanan uap); S3 = 451,6 Ah/kg Sn × 0,35 V. Selisih terhadap pembanding: S2 ≈0% terhadap uji industri 600 (η_vdf dikalibrasi ke sana), S3 -2% terhadap titik tengah 200. Biaya listrik total US$37,1/t umpan (L3), dihitung langsung di OPEX (bukan lagi bagian OPEX variabel tetap), sehingga ketidakpastian η_vdf, V_sel, dan CE ikut ke NPV. Bila kettle S0-S1 berbahan bakar LPG (Rp46.190/kg, ~US$58/MMBtu) alih-alih listrik, biaya S0-S1 naik ~3×, tetapi hanya ~US$1.686/th. Bila lelehan datang panas dari tungku pembongkaran board (ST1), energi S0-S1 (12.316 kWh/th) dapat dihemat sebagian besar.
 
 
-| Level | Listrik (kWh/th) | Emisi proses (t CO2/th) | Emisi Sn primer terhindar (t CO2e/th) | Bersih (t CO2e/th) |
-|---|---|---|---|---|
-| L1 | 12.316 | 10,7 | 139,5 | 128,8 |
-| L2 | 75.626 | 65,8 | 138,5 | 72,7 |
-| L3 | 82.112 | 71,4 | 135,0 | 63,6 |
+| Level | Listrik (kWh/th) | Emisi proses tambahan (t CO2/th) | Intensitas (kWh/t Sn jual) | Intensitas (t CO2/t Sn jual) | Sn+Pb umpan ke produk jual |
+|---|---|---|---|---|---|
+| L1 | 12.316 | 10,7 | 424 | 0,37 | 81,8% |
+| L2 | 70.775 | 61,6 | 2.457 | 2,14 | 81,1% |
+| L3 | 76.272 | 66,4 | 2.716 | 2,36 | 80,2% |
 
-Emisi terhindar = Sn ke pasar × (EF Sn primer − EF Sn sekunder). Basis kedua EF tidak identik; pakai sebagai indikasi, bukan klaim LCA. Listrik L2/L3 sudah termasuk start-up kampanye §4b.
+Emisi dihitung tambahan terhadap L0 dan hanya dari listrik (EF jaringan 0,87 t CO2/MWh, belum terverifikasi ke dokumen resmi). Tidak ada klaim emisi Sn primer terhindar: pada L0 solder kasar juga didaur ulang oleh pembelinya, sehingga penggantian Sn primer bukan dampak proyek ini. Kolom terakhir adalah indikator sirkularitas: porsi Sn+Pb umpan yang keluar sebagai produk jual, bukan residu B3. Listrik L2/L3 sudah termasuk start-up kampanye §4b.
 
 ## 4b. Operasi kampanye tungku vakum S2 (7,5 t solder/bulan)
 
 | Besaran | Nilai |
 |---|---|
-| Paduan S1 ke S2 | 5,82 t/bulan (192 kg/hari) |
-| Kapasitas tungku terkecil skala produksi | 6 t/hari, 100 kW |
-| Utilisasi tungku | 3,2% |
+| Paduan S1 ke S2 | 5,13 t/bulan (169 kg/hari) |
+| Kapasitas tungku (satu listing penjual) | 6 t/hari, 100 kW |
+| Utilisasi tungku | 2,8% |
 | Kampanye optimum (EOQ) | 3 kali/bulan, tungku dipanaskan dari dingin tiap kampanye |
-| Durasi per kampanye | 6 jam pemanasan + 7,8 jam distilasi + pendinginan |
-| Energi start-up | 21.600 kWh/th (52% dari energi distilasi) |
-| Energi S2 efektif (distilasi + start-up) | 906 kWh/t paduan (pembanding: 792–850 paten, ≤950 spes. CHMM) |
+| Durasi per kampanye | 6 jam pemanasan + 6,8 jam distilasi + pendinginan |
+| Energi start-up | 21.600 kWh/th (59% dari energi distilasi) |
+| Energi S2 efektif (distilasi + start-up) | 950 kWh/t paduan (pembanding: 792–850 paten, ≤950 spes. CHMM) |
 | Stok paduan menunggu kampanye | 5,1 hari rata-rata, modal kerja +US$12.175 |
 | Biaya kampanye (start-up + modal stok) | US$2.779/th |
 
@@ -189,101 +196,113 @@ Menahan tungku tetap panas di antara kampanye lebih boros: daya tahan ~30% × 10
 |---|---|---|---|---|---|---|
 | Biaya (US$/th) | 4.822 | 3.070 | 2.779 | 2.852 | 3.073 | 3.366 |
 
-Kurva datar di sekitar optimum: 2–4 kampanye/bulan berbeda ≤ US$291/th, jadi jadwal bisa mengikuti shift kerja. Skenario kru bersama: S2 dijalankan operator L1 dengan lembur (2 kampanye/bulan, lembur US$2.894/th) alih-alih 2 operator tetap. NPV L2 US$1,53 → 1,55 juta, L3 US$1,25 → 1,27 juta. Base case tetap memakai 2 operator tetap S2 karena tungku vakum bersuhu ~1.240 °C dan uap Pb butuh operator terlatih K3.
+Kurva datar di sekitar optimum: 2–4 kampanye/bulan berbeda ≤ US$291/th, jadi jadwal bisa mengikuti shift kerja. Skenario kru bersama: S2 dijalankan operator L1 dengan lembur (2 kampanye/bulan, lembur US$2.665/th) alih-alih 2 operator tetap. NPV L2 US$0,88 → 0,90 juta, L3 US$0,55 → 0,57 juta. Base case tetap memakai 2 operator tetap S2 karena tungku vakum bersuhu ~1.240 °C dan uap Pb butuh operator terlatih K3.
 
 | t solder/bulan | Utilisasi tungku | Kampanye/bulan | Jam distilasi/kampanye |
 |---|---|---|---|
-| 7,5 | 3,2% | 3 | 7,8 |
-| 15,0 | 6,4% | 4 | 11,6 |
-| 30,0 | 12,8% | 6 | 15,5 |
-| 60,0 | 25,5% | 9 | 20,7 |
+| 7,5 | 2,8% | 3 | 6,8 |
+| 15,0 | 5,6% | 4 | 10,3 |
+| 30,0 | 11,2% | 6 | 13,7 |
+| 60,0 | 22,5% | 9 | 18,2 |
 
-Tungku 6 t/hari baru jenuh pada ~235 t solder/bulan. Kapasitas menganggur >90% pada skala REMIND adalah peluang: jasa toll refining solder/dross untuk recycler dan pabrik solder lain tanpa CAPEX tambahan untuk S2 (belum dihitung sebagai pendapatan).
+Tungku 6 t/hari baru jenuh pada ~267 t solder/bulan. Kapasitas menganggur >90% pada skala REMIND adalah peluang: jasa toll refining solder/dross untuk recycler dan pabrik solder lain tanpa CAPEX tambahan untuk S2 (belum dihitung sebagai pendapatan).
 
 ## 5. Tekno-ekonomi base case (7,5 t solder/bulan, p0 = 55%)
 
 | Level | Recovery Sn | CAPEX (US$) | Modal kerja (US$) | ΔPendapatan (US$/th) | OPEX (US$/th) | ΔEBITDA (US$/th) | NPV₁₀ sebelum pajak (US$) | NPV₁₀ setelah pajak (US$) | IRR setelah pajak | Payback (th) | OPEX/kg Sn (US$) | Biaya terlevelisasi/kg Sn (US$) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| L1 | 87,7% | 120.000 | 73.048 | 422.478 | 73.331 | 349.147 | 1.852.759 | 1.381.734 | 142% | 0,7 | 2,14 | 2,76 |
-| L2 | 87,1% | 320.000 | 85.223 | 530.439 | 105.050 | 425.389 | 2.083.544 | 1.530.342 | 83% | 1,2 | 3,09 | 4,76 |
-| L3 | 84,9% | 620.000 | 85.223 | 585.767 | 163.922 | 421.846 | 1.763.522 | 1.246.001 | 47% | 2,1 | 4,95 | 8,26 |
+| L1 | 74,4% | 120.000 | 73.048 | 323.414 | 73.331 | 250.083 | 1.293.024 | 858.058 | 79% | 1,5 | 2,53 | 3,26 |
+| L2 | 73,8% | 320.000 | 85.223 | 414.722 | 104.754 | 309.967 | 1.431.385 | 881.342 | 47% | 2,3 | 3,64 | 5,60 |
+| L3 | 71,9% | 620.000 | 85.223 | 462.898 | 163.565 | 299.333 | 1.071.298 | 549.718 | 26% | 3,6 | 5,82 | 9,73 |
 
 Setelah pajak: PPh 22%, susut garis lurus 16 tahun (nilai buku sisa dibebankan di tahun 10), modal kerja 1 bulan pendapatan L0 (keluar tahun 0, pulih tahun 10). Analisis inkremental: rugi fiskal tahun awal dianggap mengurangi pajak grup REMIND. Semua NPV di §6–§10 adalah NPV setelah pajak.
 
 
-Level optimum base case: **L2** (NPV US$1,53 juta). Nilai 10 poin payable Sn ≈ US$159.378/tahun.
+Level optimum base case: **L2** (NPV US$0,88 juta). Nilai 10 poin payable Sn ≈ US$159.378/tahun.
 
 ## 5b. Arus kas inkremental per tahun, level L2 (US$, setelah pajak)
 
 | Tahun | CAPEX | Modal kerja | ΔEBITDA | Susut | Pajak | Arus kas | Kumulatif | Nilai kini @12% |
 |---|---|---|---|---|---|---|---|---|
 | 0 | -320.000 | -85.223 | 0 | 0 | – | -405.223 | -405.223 | -405.223 |
-| 1 | – | – | 425.389 | 20.000 | -89.186 | 336.204 | -69.019 | 300.182 |
-| 2 | – | – | 425.389 | 20.000 | -89.186 | 336.204 | 267.184 | 268.019 |
-| 3 | – | – | 425.389 | 20.000 | -89.186 | 336.204 | 603.388 | 239.303 |
-| 4 | – | – | 425.389 | 20.000 | -89.186 | 336.204 | 939.592 | 213.663 |
-| 5 | – | – | 425.389 | 20.000 | -89.186 | 336.204 | 1.275.795 | 190.771 |
-| 6 | – | – | 425.389 | 20.000 | -89.186 | 336.204 | 1.611.999 | 170.331 |
-| 7 | – | – | 425.389 | 20.000 | -89.186 | 336.204 | 1.948.202 | 152.081 |
-| 8 | – | – | 425.389 | 20.000 | -89.186 | 336.204 | 2.284.406 | 135.787 |
-| 9 | – | – | 425.389 | 20.000 | -89.186 | 336.204 | 2.620.610 | 121.238 |
-| 10 | – | 85.223 | 425.389 | 140.000 | -62.786 | 447.827 | 3.068.436 | 144.188 |
+| 1 | – | – | 108.489 | 20.000 | -19.467 | 89.021 | -316.202 | 79.483 |
+| 2 | – | – | 309.967 | 20.000 | -63.793 | 246.175 | -70.027 | 196.249 |
+| 3 | – | – | 309.967 | 20.000 | -63.793 | 246.175 | 176.147 | 175.222 |
+| 4 | – | – | 309.967 | 20.000 | -63.793 | 246.175 | 422.322 | 156.448 |
+| 5 | – | – | 309.967 | 20.000 | -63.793 | 246.175 | 668.496 | 139.686 |
+| 6 | – | – | 309.967 | 20.000 | -63.793 | 246.175 | 914.671 | 124.720 |
+| 7 | – | – | 309.967 | 20.000 | -63.793 | 246.175 | 1.160.845 | 111.357 |
+| 8 | – | – | 309.967 | 20.000 | -63.793 | 246.175 | 1.407.020 | 99.426 |
+| 9 | – | – | 309.967 | 20.000 | -63.793 | 246.175 | 1.653.195 | 88.773 |
+| 10 | – | 85.223 | 309.967 | 140.000 | -37.393 | 357.797 | 2.010.992 | 115.201 |
 
-ΔEBITDA = ΔPendapatan − OPEX = US$530.439 − US$105.050 per tahun (harga dan volume datar, tanpa eskalasi dan tanpa masa ramp-up). Pajak bertanda negatif = arus kas keluar; pajak tahun 10 lebih kecil karena nilai buku sisa dibebankan. Jumlah nilai kini = NPV US$1.530.342.
+ΔEBITDA = ΔPendapatan − OPEX = US$414.722 − US$104.754 per tahun (harga dan volume datar, tanpa eskalasi). Tahun 1 hanya 35% karena masa naik produksi (L1 50%, L2 35%, L3 25%; peta jalan Lampiran L). Pajak bertanda negatif = arus kas keluar; pajak tahun 10 lebih kecil karena nilai buku sisa dibebankan. Jumlah nilai kini = NPV US$881.342.
 
 | Level (US$ rb) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| L1 | -193 | 274 | 274 | 274 | 274 | 274 | 274 | 274 | 274 | 274 | 357 |
-| L2 | -405 | 336 | 336 | 336 | 336 | 336 | 336 | 336 | 336 | 336 | 448 |
-| L3 | -705 | 338 | 338 | 338 | 338 | 338 | 338 | 338 | 338 | 338 | 474 |
+| L1 | -193 | 99 | 197 | 197 | 197 | 197 | 197 | 197 | 197 | 197 | 280 |
+| L2 | -405 | 89 | 246 | 246 | 246 | 246 | 246 | 246 | 246 | 246 | 358 |
+| L3 | -705 | 67 | 242 | 242 | 242 | 242 | 242 | 242 | 242 | 242 | 378 |
 
 ## 6. Ambang p0: payable solder kasar saat ini di mana NPV = 0 (7,5 t/bulan)
 
 | Level | Ambang p0 |
 |---|---|
-| L1 | 74,4% |
-| L2 | 76,5% |
-| L3 | 72,5% |
+| L1 | 68,1% |
+| L2 | 68,8% |
+| L3 | 63,8% |
 
 Bila REMIND saat ini sudah menerima payable di atas ambang, level itu tidak layak pada skala ini.
 
+**Selisih payable impas antarlevel.** Payable Sn 85/93/98% adalah asumsi tanpa kuotasi pembeli. Keunggulan satu level atas level lain hanya bertahan bila selisih payable-nya minimal sebesar ini:
+
+| Pasangan | Selisih asumsi | Impas @5 t | Impas @7,5 t | Impas @15 t | Impas @30 t |
+|---|---|---|---|---|---|
+| L2 vs L1 | 8,0 poin | 10,4 poin | 7,5 poin | 4,6 poin | 3,1 poin |
+| L3 vs L2 | 5,0 poin | 6,5 poin | 6,5 poin | 6,5 poin | 6,5 poin |
+
+Aturan keputusan: bangun tungku S2 hanya bila kuotasi tertulis pembeli untuk crude tin dan paduan L1 berselisih minimal sebesar angka impas pada skala operasi.
+
 ## 7. Titik silang skala (p0 base)
 
-| Kondisi | Skala (t solder/bulan) | Setara board (t/bulan, yield 2,5%) |
-|---|---|---|
-| L2 melampaui L1 | 5,0 | 199 |
-| L3 melampaui L2 | 17,6 | 702 |
-| L3 melampaui L1 | 9,1 | 362 |
+| Kondisi | Skala (t solder/bulan) | Rentang (eksponen CAPEX 0,5–0,7) | Setara board (t/bulan, yield 2,5%) |
+|---|---|---|---|
+| L2 melampaui L1 | 6,9 | 6,9–6,9 | 276 |
+| L3 melampaui L2 | 96,9 | 64,5–191,7 | 3.878 |
+| L3 melampaui L1 | 16,6 | 15,7–18,0 | 665 |
 
-Titik silang L2–L3 tidak bergantung p0 (p0 saling meniadakan), tetapi sangat peka terhadap selisih recovery Sn L2 vs L3 (kini 2,2 poin):
+CAPEX S0–S1 dan S3 serta jumlah operator ikut skala (§1: eksp_capex, eksp_operator); tungku S2 tidak. Skala 7,5 t adalah skenario brief (300 t board/bulan). REMIND melaporkan ~175 t e-waste/bulan semua jenis (§12), sehingga tonase board TV sebenarnya kemungkinan di bawah 300 t; pada skala di bawah titik silang L1–L2, model memilih L1.
 
-- Sn ke katoda 98,5%: L3 melampaui L2 di 13,7 t solder/bulan.
-- Sn ke katoda 97,5%: L3 melampaui L2 di 17,6 t solder/bulan.
-- Sn ke katoda 96,0%: L3 melampaui L2 di 30,5 t solder/bulan.
+
+Titik silang L2–L3 tidak bergantung p0 (p0 saling meniadakan), tetapi sangat peka terhadap selisih recovery Sn L2 vs L3 (kini 1,8 poin):
+
+- Sn ke katoda 98,5%: L3 melampaui L2 di 51,1 t solder/bulan.
+- Sn ke katoda 97,5%: L3 melampaui L2 di 96,9 t solder/bulan.
+- Sn ke katoda 96,0%: L3 melampaui L2 di >500 t solder/bulan.
 
 ## 7b. Unsur minor yang tidak diukur brief (Ag, Sb, Bi, As)
 
 | Ag di umpan | Kredit Ag slime L3 (US$/th) | NPV L3 @7,5 t (US$ juta) | Level terbaik @7,5 t | L3 melampaui L2 (t solder/bulan) |
 |---|---|---|---|---|
-| 0,00% | 0 | 1,16 | L2 | 30,0 |
-| 0,02% | 19.940 | 1,25 | L2 | 17,6 |
-| 0,05% | 49.834 | 1,38 | L2 | 10,8 |
-| 0,15% | 149.353 | 1,81 | L3 | 4,8 |
-| 0,30% | 298.259 | 2,47 | L3 | 2,6 |
+| 0,00% | 0 | 0,48 | L2 | <0,5 |
+| 0,02% | 18.189 | 0,55 | L2 | 96,9 |
+| 0,05% | 45.461 | 0,66 | L2 | 27,3 |
+| 0,15% | 136.263 | 1,01 | L3 | 4,9 |
+| 0,30% | 272.166 | 1,53 | L3 | 1,7 |
 
 Ag tidak menguap di S2 sehingga tetap di crude tin (L2, tidak dibayar) dan baru terpisah ke slime di S3. Harga Ag US$1.607/kg, payable slime 70%. Kadar Ag menggeser titik silang L2–L3, jadi assay Ag adalah informasi yang menentukan keputusan, bukan sekadar pelengkap. Base 0,02% adalah inferensi: Sn/Pb umpan 1,08 (di bawah Sn63Pb37 = 1,70) berarti umpan hampir seluruhnya solder Sn-Pb tanpa Ag; solder 60/40 bekas mengandung 179 ppm Ag (USBM RI 8169) dan PCB TV CRT 215 g/t Ag total (Adie dkk. 2017, sebagian besar di komponen). Ag 0,3% butuh ≥10% solder SAC305, tidak konsisten dengan rasio Sn/Pb terukur.
 
 | Skala (t solder/bulan) | 2,5 | 5,0 | 7,5 | 15,0 | 30,0 |
 |---|---|---|---|---|---|
-| Ag minimum agar L3 > L2 | 0,312% | 0,141% | 0,085% | 0,028% | 0,000% |
+| Ag minimum agar L3 > L2 | 0,233% | 0,148% | 0,114% | 0,074% | 0,047% |
 
 Aturan keputusan: assay Ag pada solder; bila kadarnya di atas ambang pada skala operasi, bangun S3 (L3); bila di bawah, berhenti di L2. Ambang dihitung pada p0 base (titik silang L2–L3 tidak bergantung p0).
 
 | Unsur | Batas LME (BS EN 610) | Kadar maks. di umpan solder agar katoda L3 lolos | Terukur di solder 60/40 bekas (USBM RI 8169, 1976) |
 |---|---|---|---|
-| Sb | 0,050% | 0,27% | 0,125% (2 lot) |
-| Bi | 0,030% | 0,16% | <0,002–0,02% |
-| As | 0,030% | 0,16% | tidak diukur |
+| Sb | 0,050% | 0,23% | 0,125% (2 lot) |
+| Bi | 0,030% | 0,14% | <0,002–0,02% |
+| As | 0,030% | 0,14% | tidak diukur |
 
 Asumsi konservatif: unsur tidak tersisih di S0–S2 dan 93,3% ke slime di S3 (batas bawah Yang dkk. 2025, elektrorefining fluosilikat; partisi sulfat belum terverifikasi). Penguapan parsial Sb/As/Bi di S2 dan drossing S1 akan melonggarkan batas ini. Di atas batas, katoda perlu elektrorefining dua tahap atau dijual di bawah spesifikasi LME. Rekomendasi: assay ICP-OES Ag, Sb, Bi, As pada tiga sampel solder.
 
@@ -291,12 +310,12 @@ Asumsi konservatif: unsur tidak tersisih di S0–S2 dan 93,3% ke slime di S3 (ba
 
 | p0 \ t solder/bulan | 2,5 | 5,0 | 7,5 | 15,0 | 30,0 | 60,0 | 150,0 |
 |---|---|---|---|---|---|---|---|
-| 40% | L1 (0,5) | L2 (1,5) | L2 (2,6) | L2 (5,9) | L3 (12,9) | L3 (26,9) | L3 (69,1) |
-| 50% | L1 (0,3) | L2 (1,0) | L2 (1,9) | L2 (4,5) | L3 (10,0) | L3 (21,2) | L3 (54,9) |
-| 55% | L1 (0,2) | L2 (0,8) | L2 (1,5) | L2 (3,8) | L3 (8,6) | L3 (18,4) | L3 (47,8) |
-| 65% | L0 | L2 (0,3) | L2 (0,8) | L2 (2,3) | L3 (5,7) | L3 (12,7) | L3 (33,5) |
-| 75% | L0 | L0 | L2 (0,1) | L2 (0,9) | L3 (2,9) | L3 (7,0) | L3 (19,3) |
-| 85% | L0 | L0 | L0 | L0 | L3 (0,0) | L3 (1,3) | L3 (5,1) |
+| 40% | L1 (0,4) | L1 (1,1) | L2 (1,8) | L2 (4,3) | L2 (9,1) | L2 (19,0) | L3 (48,8) |
+| 50% | L1 (0,2) | L1 (0,7) | L2 (1,2) | L2 (3,0) | L2 (6,6) | L2 (13,9) | L3 (36,2) |
+| 55% | L1 (0,1) | L1 (0,5) | L2 (0,9) | L2 (2,3) | L2 (5,3) | L2 (11,3) | L3 (29,9) |
+| 65% | L0 | L1 (0,0) | L2 (0,2) | L2 (1,1) | L2 (2,7) | L2 (6,2) | L3 (17,3) |
+| 75% | L0 | L0 | L0 | L0 | L2 (0,2) | L2 (1,1) | L3 (4,8) |
+| 85% | L0 | L0 | L0 | L0 | L0 | L0 | L0 |
 
 Isi sel: level dengan NPV tertinggi (NPV US$ juta). L0 = tidak ada level pemurnian yang layak.
 
@@ -304,68 +323,76 @@ Isi sel: level dengan NPV tertinggi (NPV US$ juta). L0 = tidak ada level pemurni
 
 | Level | NPV P10 (US$ juta) | P50 | P90 | Peluang NPV > 0 | Peluang jadi level terbaik |
 |---|---|---|---|---|---|
-| L1 | 0,37 | 1,14 | 1,83 | 98% | 2% |
-| L2 | 0,47 | 1,25 | 1,96 | 99% | 81% |
-| L3 | 0,25 | 1,06 | 1,82 | 96% | 16% |
+| L1 | -0,81 | 0,26 | 1,09 | 63% | 39% |
+| L2 | -0,83 | 0,21 | 1,04 | 60% | 21% |
+| L3 | -1,08 | -0,03 | 0,84 | 48% | 5% |
 
-Peluang tidak ada level layak (L0 terbaik): 1%. Sebaran input: distribusi segitiga, saling bebas.
+Peluang tidak ada level layak (L0 terbaik): 35%. Sebaran input: distribusi segitiga, saling bebas.
 
 ## 9.2 Monte Carlo (30,0 t solder/bulan, 10.000 iterasi)
 
 | Level | NPV P10 (US$ juta) | P50 | P90 | Peluang NPV > 0 | Peluang jadi level terbaik |
 |---|---|---|---|---|---|
-| L1 | 2,77 | 5,84 | 8,62 | 100% | 0% |
-| L2 | 4,15 | 7,22 | 10,08 | 100% | 3% |
-| L3 | 4,92 | 8,09 | 11,08 | 100% | 97% |
+| L1 | -2,22 | 2,05 | 5,36 | 74% | 1% |
+| L2 | -1,36 | 2,79 | 6,08 | 81% | 37% |
+| L3 | -1,23 | 2,86 | 6,24 | 81% | 45% |
 
-Peluang tidak ada level layak (L0 terbaik): 0%. Sebaran input: distribusi segitiga, saling bebas.
+Peluang tidak ada level layak (L0 terbaik): 17%. Sebaran input: distribusi segitiga, saling bebas.
 
 ## 9.3 Sensitivitas global (Sobol) dan nilai informasi (EVPI/EVPPI)
 
 | Parameter | S1 NPV L2 @7,5 t | S1 ΔNPV L3−L2 @30 t | EVPPI @7,5 t (US$) | EVPPI @30 t (US$) |
 |---|---|---|---|---|
-| p0 | 0,86 | 0,00 | 0 | 0 |
-| harga_sn | 0,05 | 0,01 | 0 | 0 |
-| d_pay | 0,03 | 0,01 | 0 | 0 |
-| w_v1 | 0,02 | 0,00 | 0 | 0 |
-| pay_dross_sn | 0,02 | 0,00 | 0 | 0 |
-| m_capex | 0,02 | 0,01 | 0 | 0 |
-| m_opex | 0,01 | 0,00 | 0 | 0 |
+| p0 | 0,83 | 0,01 | 194.752 | 236.133 |
+| pay_dross_sn | 0,07 | 0,00 | 21.758 | 0 |
+| m_capex | 0,02 | 0,12 | 11.540 | 59.445 |
+| s1_terbawa | 0,02 | 0,00 | 0 | 0 |
+| s1_dross_pulih | 0,01 | 0,00 | 0 | 0 |
+| d_pay_L2 | 0,01 | 0,18 | 13.171 | 72.019 |
+| w_v1 | 0,01 | 0,00 | 0 | 0 |
+| s1_sn_per_lain | 0,01 | 0,00 | 0 | 0 |
+| harga_sn | 0,00 | 0,00 | 0 | 0 |
+| m_opex | 0,00 | 0,00 | 0 | 0 |
+| s2_pb_di_crude | 0,00 | 0,02 | 0 | 4.125 |
+| d_pay_L3 | 0,00 | 0,15 | 0 | 66.792 |
+| eta_vdf | 0,00 | 0,00 | 0 | 0 |
+| x_ag | 0,00 | 0,46 | 0 | 139.452 |
+| s2_jam_panas | 0,00 | 0,00 | 0 | 0 |
+| s1_cu_sisa | 0,00 | 0,00 | 0 | 0 |
+| pay_ag_slime | 0,00 | 0,02 | 0 | 8.464 |
+| ce_er | 0,00 | 0,00 | 0 | 0 |
+| s2_dt_industri | 0,00 | 0,00 | 0 | 0 |
+| harga_pb | 0,00 | 0,00 | 0 | 0 |
 | v_sel | 0,00 | 0,00 | 0 | 0 |
 | s2_sn_kondensat | 0,00 | 0,00 | 0 | 0 |
-| s1_cu_sisa | 0,00 | 0,00 | 0 | 0 |
-| s3_sn_ke_katoda | 0,00 | 0,04 | 0 | 0 |
-| harga_pb | 0,00 | 0,00 | 0 | 0 |
-| eta_vdf | 0,00 | 0,00 | 0 | 0 |
-| x_ag | 0,00 | 0,87 | 11.899 | 0 |
-| harga_ag | 0,00 | 0,02 | 0 | 0 |
-| ce_er | 0,00 | 0,00 | 0 | 0 |
-| pay_ag_slime | 0,00 | 0,03 | 0 | 0 |
-| s2_jam_panas | 0,00 | 0,00 | 0 | 0 |
-| s2_dt_industri | 0,00 | 0,00 | 0 | 0 |
-| s1_dross_pulih | 0,00 | 0,00 | 0 | 0 |
+| harga_ag | 0,00 | 0,01 | 0 | 3.126 |
+| s3_sn_ke_katoda | 0,00 | 0,02 | 0 | 8.640 |
+| d_pay_L1 | 0,00 | 0,00 | 15.787 | 0 |
 
-S1 = indeks Sobol orde-1, porsi varians output yang dijelaskan parameter itu sendiri. EVPPI = kenaikan harapan NPV bila nilai parameter itu diketahui pasti sebelum memilih level (L0–L3). EVPI semua parameter: US$18.897 @7,5 t, US$3.552 @30 t. Estimasi binning 20 bin dari sampel §9.1–9.2; parameter acak (dummy) memberi EVPPI 0 pada kedua skala, jadi nilai > 0 bukan noise. Bila EVPPI kecil sementara S1 besar, parameter itu menentukan besar NPV tetapi tidak mengubah keputusan level.
+S1 = indeks Sobol orde-1, porsi varians output yang dijelaskan parameter itu sendiri. EVPPI = kenaikan harapan NPV bila nilai parameter itu diketahui pasti sebelum memilih level (L0–L3). EVPI semua parameter: US$234.468 @7,5 t, US$484.603 @30 t. Estimasi binning 20 bin dari sampel §9.1–9.2; parameter acak (dummy) memberi EVPPI 0 pada kedua skala, jadi nilai > 0 bukan noise. Bila EVPPI kecil sementara S1 besar, parameter itu menentukan besar NPV tetapi tidak mengubah keputusan level.
 
 ## 10. Tornado NPV L2 (7,5 t solder/bulan)
 
 | Parameter | Rendah | Tinggi | NPV rendah (US$ juta) | NPV tinggi (US$ juta) | Rentang |
 |---|---|---|---|---|---|
-| Payable solder kasar saat ini p0 | 0,4 | 0,77 | 2,60 | -0,04 | 2,64 |
-| Harga Sn (US$/t) | 36.000 | 49.000 | 1,28 | 1,95 | 0,66 |
-| Geser payable produk (poin) | -0,05 | 0,03 | 1,22 | 1,71 | 0,49 |
-| Kredit Sn dross Cu6Sn5 (fraksi LME) | 0 | 0,6 | 1,21 | 1,69 | 0,48 |
-| Variasi umpan (0=Y2, 1=V1) | 1 | 0 | 1,13 | 1,53 | 0,40 |
-| Pengali CAPEX | 0,7 | 1,6 | 1,64 | 1,32 | 0,32 |
-| Pengali OPEX tetap | 0,8 | 1,3 | 1,60 | 1,43 | 0,17 |
-| Sn di kondensat S2 (fraksi massa) | 0,011 | 0,0005 | 1,51 | 1,57 | 0,06 |
-| Logam dross oksida dipulihkan | 0,2 | 0,7 | 1,52 | 1,54 | 0,02 |
-| Masa susut pajak (tahun) | 16 | 8 | 1,53 | 1,54 | 0,01 |
-| Efisiensi termal VDF (950 .. 480 kWh/t) | 0,18 | 0,36 | 1,52 | 1,53 | 0,01 |
-| Jam pemanasan tungku per kampanye | 10 | 4 | 1,53 | 1,53 | 0,01 |
-| Ag di umpan (fraksi massa) | 0 | 0,0015 | 1,53 | 1,53 | 0,00 |
-| Pb di crude tin S2 (fraksi massa) | 0,03 | 0,005 | 1,53 | 1,53 | 0,00 |
-| Tegangan sel S3 (V) | 0,4 | 0,25 | 1,53 | 1,53 | 0,00 |
+| Payable solder kasar saat ini p0 | 0,4 | 0,77 | 1,84 | -0,53 | 2,37 |
+| Kredit Sn dross Cu6Sn5 (fraksi LME) | 0 | 0,6 | 0,26 | 1,19 | 0,93 |
+| Pengali CAPEX | 0,5 | 2 | 1,06 | 0,53 | 0,52 |
+| Harga Sn (US$/t) | 36.000 | 49.000 | 0,71 | 1,17 | 0,45 |
+| Lelehan terbawa dross (kg/kg padatan) | 2 | 0,5 | 0,58 | 1,03 | 0,45 |
+| Geser payable produk (poin) | -0,05 | 0,03 | 0,65 | 1,02 | 0,37 |
+| Variasi umpan (0=Y2, 1=V1) | 1 | 0 | 0,55 | 0,88 | 0,33 |
+| Logam dross oksida dipulihkan | 0,2 | 0,7 | 0,77 | 1,04 | 0,27 |
+| Sn terikat Fe/Ni (kg/kg lain) | 2 | 0 | 0,77 | 0,99 | 0,22 |
+| Pengali OPEX tetap | 0,8 | 1,3 | 0,94 | 0,79 | 0,15 |
+| Pb di crude tin S2 (fraksi massa) | 0,03 | 0,005 | 0,79 | 0,88 | 0,10 |
+| Sn di kondensat S2 (fraksi massa) | 0,011 | 0,0005 | 0,86 | 0,91 | 0,05 |
+| Masa susut pajak (tahun) | 16 | 8 | 0,88 | 0,89 | 0,01 |
+| Jam pemanasan tungku per kampanye | 10 | 4 | 0,88 | 0,88 | 0,01 |
+| Efisiensi termal VDF (950 .. 480 kWh/t) | 0,17 | 0,34 | 0,88 | 0,88 | 0,01 |
+| Ag di umpan (fraksi massa) | 0 | 0,0015 | 0,88 | 0,88 | 0,00 |
+| ΔT S2 di atas kesetimbangan MIVM (K) | 323 | 0 | 0,88 | 0,88 | 0,00 |
+| Tegangan sel S3 (V) | 0,4 | 0,25 | 0,88 | 0,88 | 0,00 |
 
 ## 11. Validasi terhadap data independen
 
@@ -374,12 +401,12 @@ S1 = indeks Sobol orde-1, porsi varians output yang dijelaskan parameter itu sen
 | γ_Pb, γ_Sn (x_Pb 0,5; 1.050 K) | 1,514; 1,178 | 1,514; 1,178 | Gao dkk. 2018, Tabel 6 (kalibrasi B, bukan uji independen) | sesuai (<0,1%); sesuai (<0,1%) |
 | ΔH_uap Pb di titik didih normal (kJ/mol) | 177,4 | 179,5 | CRC Handbook | selisih -1,2% |
 | Pb residu, 982 °C & 1,2 Pa | 0,65% | 0,6–10% | US 11.839.938 | dalam rentang (model = kesetimbangan, batas bawah) |
-| Sn di kondensat Pb, skala lab | 0,017% (Rayleigh); 0,730% (dipakai) | 0,052–0,085% | Kong dkk. 2012 | batas bawah Monte Carlo (0,05%); nilai dipakai = data industri |
+| Sn di kondensat Pb, skala lab | 0,012% (Rayleigh); 0,730% (dipakai) | 0,052–0,085% | Kong dkk. 2012 | batas bawah Monte Carlo (0,05%); nilai dipakai = data industri |
 | Sn di kondensat Pb, skala industri | 0,730% | 0,61–0,85% | CN101570827B tahap 1, 20 t, 0,5 Pa, 1.100–1.150 °C (umpan Pb 65–67%, Sb 6–13%) | dalam rentang; Sb ikut menguap, batas atas Monte Carlo 1,1% mencakupnya |
-| Sn tertahan di residu S2 (direct yield) | 99,25% @1517 K | 99,41–99,99% @1.173 K; 97,60–97,80% @1.473 K; interpolasi 97,3% @1517 K | Pu dkk. 2018, Mater. Trans. 59(2) 311–315 (crude tin 5% Pb, 80 g, 5 Pa) | dalam rentang ekstrapolasi (konservatif: umpan Pu ber-As/Sb/Bi) |
-| Direct yield Sn S2, skala industri | 99,25% | 98,8–99,6% (tahap 1); 92,72% (multi-tahap ke 3N) | CN101570827B; Vacuum 2025 (uji industri crude tin, abstrak) | dalam rentang tahap 1; model satu tahap ke 1% Pb, bukan ke 3N |
-| Energi S2 (kWh/t paduan) | 597 | ~600; 480–950 | uji industri Pb-Sn 2013 (cuplikan; η_vdf dikalibrasi ke sini, bukan uji independen); vendor | selisih -0,5% |
-| Energi S2 efektif dengan kampanye (kWh/t paduan) | 906 | 792–850; ≤950 | CN101570827B (terverifikasi); spes. CHMM (jam pemanasan = asumsi) | dalam rentang |
+| Sn tertahan di residu S2 (direct yield) | 99,19% @1255 K | 99,41–99,99% @1.173 K; 97,60–97,80% @1.473 K; interpolasi 98,9% @1255 K | Pu dkk. 2018, Mater. Trans. 59(2) 311–315 (crude tin 5% Pb, 80 g, 5 Pa) | dalam rentang interpolasi (konservatif: umpan Pu ber-As/Sb/Bi) |
+| Direct yield Sn S2, skala industri | 99,19% | 98,8–99,6% (tahap 1); 92,72% (multi-tahap ke 3N) | CN101570827B; Vacuum 2025 (uji industri crude tin, abstrak) | dalam rentang tahap 1; model satu tahap ke 1% Pb, bukan ke 3N |
+| Energi S2 (kWh/t paduan) | 599 | ~600; 480–950 | Jia dkk. 2013 (η_vdf dikalibrasi ke sini, bukan uji independen); vendor | selisih -0,2% |
+| Energi S2 efektif dengan kampanye (kWh/t paduan) | 950 | 792–850; ≤950 | CN101570827B (terverifikasi); spes. CHMM (jam pemanasan = asumsi) | di atas rentang |
 | Energi S3 (kWh/t katoda) | 196 | 180–220 DC | desain bengkel Mysteel (elektrolit asam); V_sel & CE dari GB50919, bukan dari pembanding ini | dalam rentang |
 | NPV L2 sebelum pajak, recovery laporan lama (US$ juta) | 1,54 | 1,54 | laporan Analisis case (cek konsistensi mesin TEA) | sesuai (<0,1%) |
 
@@ -389,11 +416,11 @@ Catatan Pu dkk. 2018: angka 98,67% di abstraknya adalah kadar Sn residu, bukan r
 
 | Skenario | NPV L2 @7,5 t (US$ juta) | Level terbaik @7,5 t | L3 melampaui L2 (t/bulan) |
 |---|---|---|---|
-| Base | 1,53 | L2 | 17,6 |
-| Energi S2 = 821 kWh/t (paten, terverifikasi) alih-alih 600 (cuplikan) | 1,53 | L2 | 17,6 |
-| V_sel 0,30 V, CE 0,92 (OneMine 151 kWh/t) alih-alih GB50919 (cuplikan) | 1,53 | L2 | 17,5 |
-| p0 = 60% (asumsi lama) alih-alih 55% (dealer, cuplikan) | 1,17 | L2 | 17,6 |
-| p0 = 70% (tanpa bukti dealer, sisi pesimis) | 0,46 | L2 | 17,6 |
+| Base | 0,88 | L2 | 96,9 |
+| Energi S2 = 821 kWh/t (paten, terverifikasi) alih-alih 600 (cuplikan) | 0,88 | L2 | 96,9 |
+| V_sel 0,30 V, CE 0,92 (OneMine 151 kWh/t) alih-alih GB50919 (cuplikan) | 0,88 | L2 | 96,5 |
+| p0 = 60% (asumsi lama) alih-alih 55% (dealer, cuplikan) | 0,56 | L2 | 88,4 |
+| p0 = 70% (tanpa bukti dealer, sisi pesimis) | -0,08 | L0 | 74,5 |
 
 Keputusan level tidak bergantung pada angka cuplikan: energi dan elektrolisis menggeser NPV kurang dari US$0,05 juta. p0 menggeser besar NPV tetapi tidak urutan level (lihat §6 dan §8).
 
@@ -407,7 +434,7 @@ Keputusan level tidak bergantung pada angka cuplikan: energi dan elektrolisis me
 | Yield solder dari board | 2,5% (brief); literatur 4–6% solder di board, desoldering pulih 32–94% | skala realistis 4,5–12 t solder/bulan (yield 1,5–4%), lihat §7–§8 | komposisi_solder_papan_tv.md |
 | Pembeli domestik terdekat | PT Timah Industri, Cilegon (solder 2.100 t/th) | produk L2/L3 ~35–40 t Sn/th ≈ 2% kapasitas solder pabrik itu; volume bukan kendala | remind_dan_biaya_indonesia.md |
 | Ekspor | timah batangan wajib lewat bursa; Permendag 5–6/2026 mengubah syarat 'timah industri' | asumsi jual domestik; ekspor = risiko regulasi, bukan upside | harga_payable_pasar.md |
-| Harga karbon IDXCarbon 2026 | ~Rp40–42 rb/t CO2e (~US$2,3) | nilai emisi terhindar §4 < US$1 rb/th, diabaikan di NPV | remind_dan_biaya_indonesia.md |
+| Harga karbon IDXCarbon 2026 | ~Rp40–42 rb/t CO2e (~US$2,3) | tidak dipakai; proyek tidak mengklaim emisi terhindar (§4) | remind_dan_biaya_indonesia.md |
 
 Sumber lengkap (URL) ada di research_notes/Data nyata pemurnian solder REMIND/ dan reports/Data nyata pemurnian solder REMIND.md.
 
