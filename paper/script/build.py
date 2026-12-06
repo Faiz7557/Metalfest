@@ -31,11 +31,14 @@ BATAS_HAL = 4
 # § di output model -> kode lampiran
 SEKSI_KE_LAMPIRAN = {"1": "A", "2": "B", "3": "B", "3b": "C", "3c": "D", "4": "E", "4b": "E", "5": "F", "5b": "F",
                      "6": "G", "7": "G", "8": "G", "7b": "H", "9": "I", "10": "I", "11": "J", "12": "J"}
-LEBAR_TABEL = {"Tabel 1": [1.1, 1.75, 1.15, 1.15, 2.45], "Tabel 2": [3.4, 1.4, 1.4, 1.4]}  # cm, total 7,6
+LEBAR_TABEL = {"Tabel 1": [2.7, 2.2, 2.7], "Tabel 2": [1.0, 1.95, 1.2, 1.65, 1.8],
+               "Tabel 3": [3.9, 1.25, 1.25, 1.2]}  # cm, total 7,6
 CAPTION_LAMPIRAN = {
     "diagram_alir_aliran.png": "Diagram alir S0–S3 dengan nomor aliran, batas produk L1–L3, dan tabel aliran (kg/bulan).",
-    "peta_keputusan.png": "Peta keputusan: level dengan NPV tertinggi per skala dan p0.",
+    "ketidakpastian.png": "Ketidakpastian keputusan pada 7,5 t solder/bulan: peluang tiap level terbaik, sebaran NPV, dan tornado NPV L2.",
+    "peta_jalan.png": "Peta jalan implementasi dan gerbang keputusan (arsir: bersyarat).",
 }
+LEBAR_LAMPIRAN = {"ketidakpastian.png": 9.5, "peta_jalan.png": 9.5}   # gambar satu kolom: cm, selain itu 15,5
 
 # ---------- sitasi ----------
 SITASI = re.compile(r"\[@([^\]]+)\]")
@@ -286,7 +289,7 @@ def bangun_lampiran(doc):
             jenis, arg = s.split(":", 1)
             if jenis == "fig":
                 n_fig += 1
-                gambar(doc, GBR / arg, 15.5).paragraph_format.keep_with_next = True
+                gambar(doc, GBR / arg, LEBAR_LAMPIRAN.get(arg, 15.5)).paragraph_format.keep_with_next = True
                 par(doc, f"Gambar {kode}.{n_fig}. {CAPTION_LAMPIRAN[arg]}", WD_ALIGN_PARAGRAPH.CENTER, 10)
                 par(doc)
             elif jenis == "model":
@@ -303,6 +306,11 @@ def bangun_lampiran(doc):
 
 
 # ---------- cek ----------
+def hitung_ketat(s):
+    """Hitungan kata paling ketat: tanda hubung, en dash, dan garis miring memisah kata."""
+    return len(re.findall(r"[^\s\-/–]+", s))
+
+
 def hitung_kata(nomor):
     teks = [C.ABSTRAK]
     for b in C.ISI:
@@ -312,7 +320,7 @@ def hitung_kata(nomor):
             teks.append(b[2])
         else:
             teks += [b[1], b[4]] + [" ".join(map(str, r)) for r in [b[2]] + b[3]]
-    return len(teks_polos(ganti_sitasi(" ".join(teks), nomor)).split())
+    return hitung_ketat(teks_polos(ganti_sitasi(" ".join(teks), nomor)))
 
 
 def cek_isi(nomor):
@@ -342,7 +350,7 @@ def cek_pdf(pdf):
     fonts = {f[3] for pg in d for f in pg.get_fonts()}
     assert hal_pustaka <= BATAS_HAL, f"isi {hal_pustaka} halaman > {BATAS_HAL}"
     # hitung kata gaya Word: semua teks halaman isi (judul, identitas, caption, tabel, kata kunci)
-    n_pdf = sum(len(d[i].get_text().split()) for i in range(hal_pustaka))
+    n_pdf = sum(hitung_ketat(d[i].get_text()) for i in range(hal_pustaka))
     assert n_pdf <= BATAS_KATA, f"kata di halaman isi {n_pdf} > {BATAS_KATA}"
     return hal_pustaka, len(d), fonts, n_pdf
 

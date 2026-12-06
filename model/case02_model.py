@@ -1274,6 +1274,8 @@ def angka_naskah(mc=True):
         "pay_l3": pct(LEVEL["L3"]["pay_sn"], 0), "p0": pct(p["p0"], 0),
         "impas_pay": n(selisih_pay_impas(p, s) * 100, 1),
         "x12": n(silang_skala(p, "L1", "L2"), 1), "x23": n(silang_skala(p, "L2", "L3"), 0),
+        "n_param": str(len(SEBARAN)), "biaya_b3": n(p["biaya_b3"]),
+        "turun_b3": n((ambang_p0(p, "L2", s) - ambang_p0(pb3, "L2", s)) * 100, 1),
         "ag_ambang": pct(ambang_ag(p, s) or 0, 3),
     }
     for lv in LEVEL:
