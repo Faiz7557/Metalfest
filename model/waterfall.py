@@ -1,0 +1,168 @@
+"""Waterfall perubahan model Case 02 (audit langkah 2): satu perubahan per langkah, kumulatif.
+
+Jalankan:  python waterfall.py   ->  ../audit/waterfall.md
+Model tidak diubah: perilaku lama dipanggil lewat parameter; base() dan SEBARAN diganti sementara per langkah.
+"""
+from pathlib import Path
+
+import case02_model as m
+
+BASE_BARU = m.base
+SEBARAN_BARU = dict(m.SEBARAN)
+
+# Parameter model lama (commit c14cef4) yang berbeda dari base sekarang.
+LAMA = dict(s2_p=2.0, s2_dt_industri=255, eta_vdf=0.29, s1_cu_ke_cu6sn5=0.80, s1_terbawa=0.0,
+            s1_sn_per_lain=0.0, ramp=0, eksp_capex=0.0, eksp_operator=0.0, pen_pb=0.0)
+# Sebaran Monte Carlo lama, urutan kunci sama (menentukan urutan bilangan acak, seed 42).
+SEBARAN_LAMA = {
+    "harga_sn": (36000, 40825, 49000), "harga_pb": (1600, 1786, 2100), "p0": (0.40, 0.55, 0.77),
+    "w_v1": (0.0, 0.0, 1.0), "d_pay": (-0.05, 0.0, 0.03), "m_capex": (0.7, 1.0, 1.6), "m_opex": (0.8, 1.0, 1.3),
+    "s1_dross_pulih": (0.2, 0.4, 0.7), "pay_dross_sn": (0.2, 0.4, 0.6), "s2_sn_kondensat": (0.0005, 0.0073, 0.011),
+    "s2_dt_industri": (185, 255, 323), "s1_cu_sisa": (0.0005, 0.0016, 0.0086), "s3_sn_ke_katoda": (0.96, 0.975, 0.985),
+    "x_ag": (0.0, 0.0002, 0.0015), "eta_vdf": (0.18, 0.29, 0.36), "v_sel": (0.25, 0.35, 0.40),
+    "ce_er": (0.80, 0.85, 0.96), "s2_jam_panas": (4, 6, 10), "harga_ag": (1290, 1607, 1960),
+    "pay_ag_slime": (0.5, 0.7, 0.9),
+}
+
+
+def ganti(d, **baru):
+    """Salin dict dengan sebagian kunci diganti; kunci None dihapus, urutan dipertahankan."""
+    out = {}
+    for k, v in d.items():
+        v = baru.pop(k, v)
+        if v is not None:
+            out[k] = v
+    return out | baru
+
+
+def sebaran_payable_bebas(seb):
+    out = {}
+    for k, v in seb.items():
+        if k == "d_pay":
+            out |= {"d_pay_L1": v, "d_pay_L2": v, "d_pay_L3": v}
+        else:
+            out[k] = v
+    return out
+
+
+# (label, override parameter kumulatif, sebaran Monte Carlo)
+LANGKAH = []
+p, seb = dict(LAMA), dict(SEBARAN_LAMA)
+LANGKAH.append(("0. Model lama (commit c14cef4)", dict(p), dict(seb)))
+p |= dict(s2_p=1.2, s2_dt_industri=29, eta_vdf=0.275)
+seb = ganti(seb, s2_dt_industri=(0, 29, 323), eta_vdf=(0.17, 0.275, 0.34))
+LANGKAH.append(("1. Titik desain S2 Metallo + kalibrasi η (B1)", dict(p), dict(seb)))
+p |= dict(s1_cu_ke_cu6sn5=0.966)
+LANGKAH.append(("2. Cu ke Cu6Sn5 96,6% (B3)", dict(p), dict(seb)))
+p |= dict(s1_sn_per_lain=1.0)
+LANGKAH.append(("3. Sn terikat Fe/Ni 1 kg/kg (B3)", dict(p), dict(seb)))
+p |= dict(s1_terbawa=1.0)
+LANGKAH.append(("4. Lelehan terbawa dross 1 kg/kg (B3)", dict(p), dict(seb)))
+p |= dict(ramp=1)
+LANGKAH.append(("5. Masa naik produksi tahun 1 (B11)", dict(p), dict(seb)))
+p |= dict(eksp_capex=0.6, eksp_operator=0.25)
+LANGKAH.append(("6. CAPEX dan operator ikut skala (A4)", dict(p), dict(seb)))
+p |= dict(pen_pb=1.0)
+LANGKAH.append(("7. Potongan Pb crude tin (A3)", dict(p), dict(seb)))
+seb = sebaran_payable_bebas(seb)
+LANGKAH.append(("8. MC: payable acak bebas per level (A3)", dict(p), dict(seb)))
+seb = ganti(seb, p0=(0.40, 0.55, 0.90))
+LANGKAH.append(("9. MC: p0 40-90% (A5)", dict(p), dict(seb)))
+LANGKAH.append(("10. MC: CAPEX 0,5-2x, dross 0-0,6, rentang baru lain (B10, B3) = model sekarang", {}, SEBARAN_BARU))
+
+
+TEMUAN = """
+## Temuan
+
+1. **Lelehan terbawa dross (langkah 4) adalah penurun terbesar.** NPV L2 turun US$0,33 juta, recovery Sn L2 turun 8,6 poin, dan peluang L2 terbaik turun 13 poin. Parameternya (1 kg lelehan per kg padatan) masih asumsi tim tanpa sumber, jadi bagian B rencana (literatur) paling berpengaruh.
+2. **Masa naik produksi (langkah 5) paling menggeser pilihan L1 lawan L2.** Peluang L2 terbaik turun 23 poin walaupun NPV L2 hanya turun US$0,14 juta. Penyebabnya, L2 diberi porsi tahun 1 yang lebih kecil (35%) daripada L1 (50%). Kedua porsi itu diturunkan dari jadwal peta jalan Lampiran L, bukan dari data, dan jadwal itu sendiri masih dikritik di butir B11.
+3. **Titik desain Metallo (langkah 1) tidak mengubah NPV.** Efisiensi tungku dikalibrasi ulang ke 600 kWh/t, dan biaya listrik memang kurang dari 1% nilai Sn. Koreksi suhu penting untuk kebenaran termodinamika, tidak untuk keputusan level.
+4. **Skala dan potongan Pb (langkah 6-7) tidak mengubah apa pun pada 7,5 t,** karena keduanya bernilai netral di basis. Skala hanya menggeser titik silang L2-L3 menjauh. Pada varian apa pun titik silang itu ≥36 t solder/bulan, jauh di atas skala brief, sehingga L3 tidak relevan untuk REMIND sekarang.
+5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 10% ke 35%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 35% mencerminkan pilihan sebaran, bukan temuan tentang proses.
+6. **Implementasi cocok dengan hitungan juri.** Payable acak bebas memberi 62% (juri 62%). Eksponen CAPEX 0,6 memberi silang L2-L3 36,2 t (juri 36-38 t).
+"""
+
+
+def pasang(over, seb):
+    m.base = lambda: dict(BASE_BARU(), **over)
+    m.SEBARAN = seb
+
+
+def ukur(over, seb, s=7.5):
+    pasang(over, seb)
+    p = m.base()
+    npv = {lv: m.tea(p, lv, s)["npv"] for lv in m.LEVEL}
+    _, best, _, _ = m.monte_carlo(s)
+    return {"rec": m.recovery(m.neraca(p, s))["L2"][0], "npv": npv, "terbaik": m.terbaik(p, s)[0],
+            "ambang": m.ambang_p0(p, "L2", s), "x12": m.silang_skala(p, "L1", "L2"),
+            "x23": m.silang_skala(p, "L2", "L3"), "best": best}
+
+
+def f(x, d=2):
+    return "–" if x is None else m.n(x, d)
+
+
+def main():
+    hasil = [(lab, ukur(over, seb)) for lab, over, seb in LANGKAH]
+    h0 = hasil[0][1]
+    # Uji: langkah 0 mereproduksi model lama (output_case02.md di commit c14cef4)
+    lama = {"L1": 1.381734e6, "L2": 1.530342e6, "L3": 1.246001e6}
+    for lv, v in lama.items():
+        assert abs(h0["npv"][lv] - v) / v < 0.005, (lv, h0["npv"][lv])
+    assert abs(h0["best"]["L2"] - 0.81) < 0.01 and abs(h0["x12"] - 5.0) < 0.1 and abs(h0["x23"] - 17.6) < 0.1, h0
+    akhir = hasil[-1][1]
+    assert abs(akhir["npv"]["L2"] - 881342) < 1 and abs(akhir["best"]["L2"] - 0.21) < 0.01, akhir
+
+    # Cek silang angka juri, keduanya terhadap model lama
+    j1 = ukur(LAMA, sebaran_payable_bebas(SEBARAN_LAMA))["best"]
+    pasang(dict(LAMA, eksp_capex=0.6), SEBARAN_LAMA)
+    simpan = {lv: dict(m.LEVEL[lv]) for lv in m.LEVEL}
+    for lv in m.LEVEL:   # juri: hanya S3 yang ikut skala; S0-S1 dipindah ke bagian tetap
+        m.LEVEL[lv]["capex_s2"] += m.LEVEL[lv]["capex_s01"]
+        m.LEVEL[lv]["capex_s01"] = 0.0
+    x23_juri = m.silang_skala(m.base(), "L2", "L3")
+    m.LEVEL.update(simpan)
+    x23_kedua = m.silang_skala(m.base(), "L2", "L3")
+    pasang({}, SEBARAN_BARU)
+
+    L = ["# Waterfall perubahan model Case 02 (7,5 t solder/bulan)\n",
+         "> Dihasilkan `model/waterfall.py`. Perubahan diterapkan kumulatif, satu per langkah. Langkah 0 "
+         "mereproduksi model lama (commit c14cef4), langkah 10 sama dengan `output_case02.md` sekarang (keduanya "
+         "dijaga assert). Langkah 1-7 mengubah base case; langkah 8-10 hanya sebaran Monte Carlo. "
+         "NPV setelah pajak, US$ juta; MC = Monte Carlo 10.000 iterasi, seed 42.\n",
+         "| Langkah | Rec. Sn L2 | NPV L1 | NPV L2 | NPV L3 | Terbaik | Ambang p0 L2 | Silang L1-L2 (t) | "
+         "Silang L2-L3 (t) | MC: L1 terbaik | MC: L2 terbaik | MC: L3 terbaik | MC: L0 |",
+         "|" + "---|" * 13]
+    sebelum = None
+    for lab, h in hasil:
+        L.append("| " + " | ".join([lab, m.pct(h["rec"]), *[f(h["npv"][lv] / 1e6) for lv in m.LEVEL],
+                                    h["terbaik"], m.pct(h["ambang"]), f(h["x12"], 1), f(h["x23"], 1),
+                                    *[m.pct(h["best"][k], 0) for k in ("L1", "L2", "L3", "L0")]]) + " |")
+    L.append("\n## Kontribusi tiap langkah terhadap NPV L2\n")
+    L.append("| Langkah | ΔNPV L2 (US$ juta) | Δ MC L2 terbaik (poin) | Δ MC L0 (poin) |\n|---|---|---|---|")
+    for (lab, h), (_, g) in zip(hasil[1:], hasil):
+        L.append(f"| {lab} | {f((h['npv']['L2'] - g['npv']['L2']) / 1e6)} | "
+                 f"{f((h['best']['L2'] - g['best']['L2']) * 100, 0)} | {f((h['best']['L0'] - g['best']['L0']) * 100, 0)} |")
+    L.append("\n## Cek silang terhadap hitungan juri (model lama)\n")
+    L.append("| Uji | Juri | Model |\n|---|---|---|")
+    L.append(f"| Payable acak bebas per level: peluang L2 terbaik @7,5 t (E-02) | 62% | {m.pct(j1['L2'], 0)} "
+             f"(L1 {m.pct(j1['L1'], 0)}, L3 {m.pct(j1['L3'], 0)}, L0 {m.pct(j1['L0'], 0)}) |")
+    L.append(f"| CAPEX S3 ikut skala (eksponen 0,6): silang L2-L3 (E-01) | 36-38 t | {f(x23_juri, 1)} t "
+             f"(bila S0-S1 juga ikut skala: {f(x23_kedua, 1)} t) |")
+    L.append("\n## Interaksi masa naik produksi dan skala (model sekarang)\n")
+    L.append("| Varian | Silang L1-L2 (t) | Silang L2-L3 (t) | NPV L1 | NPV L2 |\n|---|---|---|---|---|")
+    p = m.base()
+    for lab, d in (("Model sekarang", {}), ("Operator tetap (eksp_operator 0)", dict(eksp_operator=0)),
+                   ("Tanpa masa naik produksi", dict(ramp=0)),
+                   ("Tanpa masa naik produksi, operator tetap", dict(ramp=0, eksp_operator=0))):
+        q = dict(p, **d)
+        L.append(f"| {lab} | {f(m.silang_skala(q, 'L1', 'L2'), 1)} | {f(m.silang_skala(q, 'L2', 'L3'), 1)} | "
+                 f"{f(m.tea(q, 'L1', 7.5)['npv'] / 1e6)} | {f(m.tea(q, 'L2', 7.5)['npv'] / 1e6)} |")
+    L.append(TEMUAN)
+    out = Path(__file__).resolve().parent.parent / "audit" / "waterfall.md"
+    out.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"OK: {out}")
+
+
+if __name__ == "__main__":
+    main()
