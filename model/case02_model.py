@@ -78,7 +78,25 @@ ASUMSI = {
     "biaya_b3": (4900, "Rp/kg dross", "pengolahan minimal Rp4.000/kg (Menteri LH, 13 Agu 2026, kemenlh.go.id) + angkut "
                  "Rp600-1.200/kg (Bisnis.com, Jan 2023); catatan riset tim, perlu penawaran PPLI. Massa dross = logam "
                  "saja (reagen tidak dihitung), jadi biaya ini batas bawah"),
-    "pay_dross_sn": (0.11, "fraksi LME", "dikalibrasi ke harga lapak dross solder US$1,10/lb = US$2,43/kg "
+    "s1_pulih_skenario": (0, "0/1/2", "pemulihan logam dari dross S1: 0 = base (s1_dross_pulih); 1 = skenario a, "
+                          "pemisahan solder-dross yang lebih baik; 2 = skenario b, perlakuan natrium sulfida (Asarco)"),
+    "s1_pulih_a": (0.80, "fraksi", "skenario a: US 6.666.370 (Speedline 2003), 'solder recovery rates of 80-90%' dari "
+                   "campuran solder-dross; dipakai batas bawah. Berlaku untuk lelehan terbawa dan logam di dross oksida"),
+    "capex_pulih_a": (12.5e3, "US$", "skenario a: listing mesin pemulih dross solder US$4.980 (Alibaba, cuplikan "
+                      "pencarian) x 2,5 terpasang, sama dengan faktor tungku S2"),
+    "s1_pulih_b": (0.94, "fraksi", "skenario b: US 4.033.761 (Asarco 1977) Contoh 1, 10.695 lb Pb dibebaskan dari "
+                   "11.322 lb Pb di dross Cu (94%), Na2S pada 1.100 F (593 C) dalam kettle besi tuang. Hanya lelehan "
+                   "terbawa; oksida tetap pada s1_dross_pulih. Sn terikat Cu6Sn5 tidak dikredit (Contoh 3 dross solder "
+                   "memindahkan sebagian besar Sn ke logam, tetapi neracanya tidak menutup)"),
+    "na2s_per_kg": (0.195, "kg Na2S basah/kg dross", "US 4.033.761 Contoh 3: 4.000 lb Na2S (40% air) untuk 20.485 lb "
+                    "dross solder"),
+    "harga_na2s": (518, "US$/t", "harga ekspor Na2S AS Nov 2025 (Intratec, cuplikan); Tiongkok Des 2026 2.700 CNY/t "
+                   "(Guidechem, cuplikan)"),
+    "kwh_per_kg_b": (0.25, "kWh/kg dross", "pemanasan dross 25 -> 593 C, cp ~0,4 kJ/kg.K, efisiensi kettle 0,25 "
+                     "(sama dengan eta_kettle); perkiraan tim"),
+    "capex_pulih_b": (40e3, "US$", "asumsi tim tanpa sumber: kettle besi tuang kedua + pembakar + kap hisap, ~1/3 CAPEX "
+                      "S0-S1; rentang 20-80 rb di tornado"),
+    "pay_dross_sn": (0.11, "fraksi LME","dikalibrasi ke harga lapak dross solder US$1,10/lb = US$2,43/kg "
                      "(Rockaway Recycling, NJ, AS, 6 Des 2026): pada base, kredit per kg dross S1 = US$2,4. Dross "
                      "diserahkan ke pemanfaat limbah B3 berizin (PP 22/2021 Pasal 297). Pembanding tidak setara: "
                      "dross lapak berupa oksida, dross S1 kaya Cu6Sn5. Rentang 0-40% di Monte Carlo"),
@@ -159,7 +177,8 @@ LEVEL = {
 def capex_level(p, lv, s):
     """CAPEX kumulatif pada skala s (t solder/bulan). S0-S1 dan S3 mengikuti six-tenths, tungku S2 tetap."""
     L, f = LEVEL[lv], (s / 7.5) ** p["eksp_capex"]
-    return (L["capex_s01"] * f + L["capex_s2"] + L["capex_s3"] * f) * p["m_capex"]
+    pulih = {0: 0.0, 1: p["capex_pulih_a"], 2: p["capex_pulih_b"]}[int(p["s1_pulih_skenario"])]
+    return ((L["capex_s01"] + pulih) * f + L["capex_s2"] + L["capex_s3"] * f) * p["m_capex"]
 
 
 def operator_level(p, lv, s):
@@ -208,8 +227,11 @@ def neraca(p, solder_t_bulan):
     # pressing/sweating) + logam terjebak di dross oksida (sebagian dipulihkan, s1_dross_pulih).
     # Cu sisa = kelarutan Cu di lelehan pada suhu drossing (CALPHAD); hanya sisanya yang jadi dross.
     # Lelehan terbawa padatan dross (sebanding massa padatan) ikut hilang kecuali bagian yang dipulihkan.
-    hilang = 1 - p["s1_dross_pulih"]
-    oks = {e: s0[e] * p["s1_oksida"] * hilang for e in ("sn", "pb", "ag")}
+    sk = int(p["s1_pulih_skenario"])
+    pulih_ter, pulih_oks = {0: (p["s1_dross_pulih"],) * 2, 1: (p["s1_pulih_a"],) * 2,
+                            2: (p["s1_pulih_b"], p["s1_dross_pulih"])}[sk]
+    hilang, hilang_oks = 1 - pulih_ter, 1 - pulih_oks
+    oks = {e: s0[e] * p["s1_oksida"] * hilang_oks for e in ("sn", "pb", "ag")}
     w = p["s1_cu_sisa"]
     cu_d = max(0.0, s0["cu"] - w / (1 - w) * (s0["sn"] + s0["pb"]))
     sn_imc = cu_d * p["s1_cu_ke_cu6sn5"] * SN_PER_CU + s0["lain"] * p["s1_sn_per_lain"]
@@ -390,7 +412,13 @@ def tea(p, lv, solder_t_bulan, rec=None):
     kp = kampanye(p, nb) if tahap >= 2 else kampanye(dict(p, s2_jam_panas=0, s2_kru_bersama=0), nb)
     listrik = (sum(list(energi(p, nb).values())[:tahap]) + kp["kwh_mulai"]) * p["tarif_listrik"] / p["kurs"]
     b3 = p["dross_b3"] * sum(nb["dross_S1"].values()) * 12 * p["biaya_b3"] / p["kurs"]
-    opex = opex_tetap(p, lv, solder_t_bulan) + L["var"] * solder_t_bulan * 12 + listrik + kp["lembur"] + b3
+    # Skenario b: reagen Na2S + pemanasan per kg dross mentah (massa dross sebelum logam dibebaskan)
+    reagen = 0.0
+    if int(p["s1_pulih_skenario"]) == 2:
+        mentah = sum(neraca(dict(p, s1_pulih_skenario=0), solder_t_bulan)["dross_S1"].values()) * 12
+        reagen = mentah * (p["na2s_per_kg"] * p["harga_na2s"] / 1000 + p["kwh_per_kg_b"] * p["tarif_listrik"] / p["kurs"])
+    opex = (opex_tetap(p, lv, solder_t_bulan) + L["var"] * solder_t_bulan * 12 + listrik + kp["lembur"] + b3
+            + reagen)
     dcf = pend - pend_0 - opex              # delta EBITDA, sebelum pajak
     a = anuitas(p["wacc"], p["umur"])
     # Setelah pajak: susut garis lurus; rugi fiskal inkremental mengurangi pajak grup REMIND (NPV tetap linear
@@ -650,6 +678,25 @@ def cek():
     rb, rj = tea(dict(p, dross_b3=1), "L2", 7.5), tea(p, "L2", 7.5)
     biaya = sum(nb["dross_S1"].values()) * 12 * p["biaya_b3"] / p["kurs"]
     assert rb["pend_rinci"]["dross"] == 0 and abs(rb["opex"] - rj["opex"] - biaya) < 1e-6
+    # (l) Skenario pemulihan dross: 0 = base tidak berubah; a menaikkan fraksi pulih lelehan + oksida;
+    #     b membebaskan lelehan terbawa saja (oksida tetap pada fraksi base)
+    nb_a, nb_b = neraca(dict(p, s1_pulih_skenario=1), 7.5), neraca(dict(p, s1_pulih_skenario=2), 7.5)
+    assert neraca(dict(p, s1_pulih_skenario=0), 7.5) == nb
+    assert nb_a["paduan_S1"]["sn"] > nb["paduan_S1"]["sn"] and nb_b["paduan_S1"]["sn"] > nb_a["paduan_S1"]["sn"]
+    tanpa_ter = dict(p, s1_terbawa=0.0)
+    assert neraca(dict(tanpa_ter, s1_pulih_skenario=2), 7.5) == neraca(tanpa_ter, 7.5)
+    for nbx in (nb_a, nb_b):
+        for e in EL:
+            assert abs(sum(nbx[k][e] for k in keluar) - nbx["umpan"][e]) < 1e-6, e
+    # (m) CAPEX pemulihan masuk ke semua level (S1 dipakai bersama); skenario b menambah OPEX reagen + pemanasan
+    for sk, kunci in ((1, "capex_pulih_a"), (2, "capex_pulih_b")):
+        assert all(abs(capex_level(dict(p, s1_pulih_skenario=sk), lv, 7.5) - LEVEL[lv]["capex"] - p[kunci]) < 1e-6
+                   for lv in LEVEL)
+    mentah = sum(nb["dross_S1"].values()) * 12
+    ob = tea(dict(p, s1_pulih_skenario=2), "L1", 7.5)["opex"] - tea(dict(p, s1_pulih_skenario=1), "L1", 7.5)["opex"]
+    biaya_b = mentah * (p["na2s_per_kg"] * p["harga_na2s"] / 1000 + p["kwh_per_kg_b"] * p["tarif_listrik"] / p["kurs"])
+    rawat = p["rawat"] * (p["capex_pulih_b"] - p["capex_pulih_a"])
+    assert abs(ob - biaya_b - rawat) < 1e-6, (ob, biaya_b, rawat)
     # (j) Masa naik produksi hanya menurunkan ΔEBITDA tahun 1
     r0, r1 = tea(dict(p, ramp=0), "L2", 7.5), tea(p, "L2", 7.5)
     assert r1["cf"][2:] == r0["cf"][2:] and r1["cf"][1] < r0["cf"][1]
@@ -916,6 +963,27 @@ def laporan():
     lv_k, v_k = terbaik(pb3, s)
     L.append(f"\nLevel optimum skenario dross B3: **{lv_k}**" + (f" (NPV US${n(v_k / 1e6, 2)} juta)." if lv_k != "L0"
                                                                  else " (tidak ada level layak).") + "\n")
+    L.append("\n**Skenario pemulihan logam dari dross S1** (kebaruan; base = pemulihan "
+             f"{pct(p['s1_dross_pulih'], 0)}):\n")
+    rows = []
+    nama = {0: "Base", 1: f"a. Pemisahan solder-dross ({pct(p['s1_pulih_a'], 0)})",
+            2: f"b. Natrium sulfida ({pct(p['s1_pulih_b'], 0)} lelehan terbawa)"}
+    for sk in (0, 1, 2):
+        for b3 in (0, 1):
+            q = dict(p, s1_pulih_skenario=sk, dross_b3=b3)
+            r = recovery(neraca(q, s))
+            x12 = silang_skala(q, "L1", "L2")
+            rows.append((nama[sk], "B3" if b3 else "dijual", pct(r["L1"][0]), pct(r["L2"][0]),
+                         *[n(tea(q, lv, s)["npv"] / 1e6, 2) for lv in LEVEL], terbaik(q, s)[0],
+                         pct(ambang_p0(q, "L1", s)), pct(ambang_p0(q, "L2", s)), n(x12, 1) if x12 else "–",
+                         terbaik(q, 4.4)[0], pct(ambang_p0(q, "L1", 4.4))))
+    L.append(tabel(["Skenario", "Dross", "Rec. Sn L1", "Rec. Sn L2", "NPV L1", "NPV L2", "NPV L3",
+                    f"Terbaik @{n(s, 1)} t", "Ambang p0 L1", "Ambang p0 L2", "Silang L1-L2 (t)",
+                    "Terbaik @4,4 t", "Ambang p0 L1 @4,4 t"], rows))
+    L.append(f"\nNPV dalam US$ juta. 4,4 t solder/bulan = skala realistis REMIND (~175 t e-waste/bulan semua jenis, "
+             f"yield 2,5%). CAPEX pemulihan: a US${n(p['capex_pulih_a'])} (listing), b US${n(p['capex_pulih_b'])} "
+             f"(asumsi tim). Skenario b: reagen {n(p['na2s_per_kg'], 3)} kg Na2S/kg dross pada US${n(p['harga_na2s'])}/t "
+             f"+ pemanasan {n(p['kwh_per_kg_b'], 2)} kWh/kg. Sn terikat Cu6Sn5 tidak dikredit di kedua skenario.\n")
     lv_b, v_b = terbaik(p, s)
     L.append(f"\nLevel optimum base case: **{lv_b}** (NPV US${n(v_b / 1e6, 2)} juta). "
              f"Nilai 10 poin payable Sn ≈ US${n(sn0 * 12 / 1000 * p['harga_sn'] * 0.1)}/tahun.\n")

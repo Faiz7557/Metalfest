@@ -39,6 +39,14 @@
 | s1_dross_pulih | 0,4 | fraksi | asumsi; logam Sn-Pb terjebak di dross OKSIDA yang dipulihkan (pressing/sweating 40-70%); Sn di Cu6Sn5 tidak pulih dengan cara ini |
 | dross_b3 | 0 | 0/1 | skenario: 1 = dross S1 diserahkan ke pengelola limbah B3 berizin (kredit 0 + biaya_b3), 0 = dijual ke smelter berizin dengan kredit pay_dross_sn (base) |
 | biaya_b3 | 4.900 | Rp/kg dross | pengolahan minimal Rp4.000/kg (Menteri LH, 13 Agu 2026, kemenlh.go.id) + angkut Rp600-1.200/kg (Bisnis.com, Jan 2023); catatan riset tim, perlu penawaran PPLI. Massa dross = logam saja (reagen tidak dihitung), jadi biaya ini batas bawah |
+| s1_pulih_skenario | 0 | 0/1/2 | pemulihan logam dari dross S1: 0 = base (s1_dross_pulih); 1 = skenario a, pemisahan solder-dross yang lebih baik; 2 = skenario b, perlakuan natrium sulfida (Asarco) |
+| s1_pulih_a | 0,8 | fraksi | skenario a: US 6.666.370 (Speedline 2003), 'solder recovery rates of 80-90%' dari campuran solder-dross; dipakai batas bawah. Berlaku untuk lelehan terbawa dan logam di dross oksida |
+| capex_pulih_a | 12.500 | US$ | skenario a: listing mesin pemulih dross solder US$4.980 (Alibaba, cuplikan pencarian) x 2,5 terpasang, sama dengan faktor tungku S2 |
+| s1_pulih_b | 0,94 | fraksi | skenario b: US 4.033.761 (Asarco 1977) Contoh 1, 10.695 lb Pb dibebaskan dari 11.322 lb Pb di dross Cu (94%), Na2S pada 1.100 F (593 C) dalam kettle besi tuang. Hanya lelehan terbawa; oksida tetap pada s1_dross_pulih. Sn terikat Cu6Sn5 tidak dikredit (Contoh 3 dross solder memindahkan sebagian besar Sn ke logam, tetapi neracanya tidak menutup) |
+| na2s_per_kg | 0,195 | kg Na2S basah/kg dross | US 4.033.761 Contoh 3: 4.000 lb Na2S (40% air) untuk 20.485 lb dross solder |
+| harga_na2s | 518 | US$/t | harga ekspor Na2S AS Nov 2025 (Intratec, cuplikan); Tiongkok Des 2026 2.700 CNY/t (Guidechem, cuplikan) |
+| kwh_per_kg_b | 0,25 | kWh/kg dross | pemanasan dross 25 -> 593 C, cp ~0,4 kJ/kg.K, efisiensi kettle 0,25 (sama dengan eta_kettle); perkiraan tim |
+| capex_pulih_b | 40.000 | US$ | asumsi tim tanpa sumber: kettle besi tuang kedua + pembakar + kap hisap, ~1/3 CAPEX S0-S1; rentang 20-80 rb di tornado |
 | pay_dross_sn | 0,11 | fraksi LME | dikalibrasi ke harga lapak dross solder US$1,10/lb = US$2,43/kg (Rockaway Recycling, NJ, AS, 6 Des 2026): pada base, kredit per kg dross S1 = US$2,4. Dross diserahkan ke pemanfaat limbah B3 berizin (PP 22/2021 Pasal 297). Pembanding tidak setara: dross lapak berupa oksida, dross S1 kaya Cu6Sn5. Rentang 0-40% di Monte Carlo |
 | s2_sn_kondensat | 0,0073 | fraksi massa | industri CN101570827B tahap 1 (20 t, 0,5 Pa, 1.100-1.150 C): 0,61-0,85% Sn di kondensat Pb; Kong 2012 (lab): 0,052-0,085%; kesetimbangan MIVM ~0,02-0,1% |
 | s2_pb_di_crude | 0,01 | fraksi massa | target; titik industri Metallo (US 11.839.938): crude Sn ~1% Pb pada 982 C dan 1,2 Pa; rentang paten 0,6-10%. MIVM kesetimbangan memberi 0,65% di titik itu |
@@ -229,6 +237,20 @@ Setelah pajak: PPh 22%, susut garis lurus 16 tahun (nilai buku sisa dibebankan d
 | L3 | 50.901 | 5.639 | -0,13 | -0,35 | 0% | 10,0 |
 
 Level optimum skenario dross B3: **L0** (tidak ada level layak).
+
+
+**Skenario pemulihan logam dari dross S1** (kebaruan; base = pemulihan 40%):
+
+| Skenario | Dross | Rec. Sn L1 | Rec. Sn L2 | NPV L1 | NPV L2 | NPV L3 | Terbaik @7,5 t | Ambang p0 L1 | Ambang p0 L2 | Silang L1-L2 (t) | Terbaik @4,4 t | Ambang p0 L1 @4,4 t |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Base | dijual | 70,1% | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 57,8% | 58,2% | 7,0 | L0 | 54,8% |
+| Base | B3 | 70,1% | 69,5% | -0,05 | -0,02 | -0,35 | L0 | 54,3% | 54,7% | 6,8 | L0 | 51,3% |
+| a. Pemisahan solder-dross (80%) | dijual | 79,1% | 78,5% | 0,61 | 0,67 | 0,35 | L2 | 64,4% | 65,4% | 6,3 | L1 | 61,4% |
+| a. Pemisahan solder-dross (80%) | B3 | 79,1% | 78,5% | 0,46 | 0,51 | 0,20 | L2 | 62,0% | 63,0% | 6,2 | L1 | 59,0% |
+| b. Natrium sulfida (94% lelehan terbawa) | dijual | 81,7% | 81,1% | 0,70 | 0,77 | 0,45 | L2 | 65,7% | 67,0% | 6,1 | L1 | 62,6% |
+| b. Natrium sulfida (94% lelehan terbawa) | B3 | 81,7% | 81,1% | 0,57 | 0,63 | 0,32 | L2 | 63,6% | 64,9% | 6,0 | L1 | 60,5% |
+
+NPV dalam US$ juta. 4,4 t solder/bulan = skala realistis REMIND (~175 t e-waste/bulan semua jenis, yield 2,5%). CAPEX pemulihan: a US$12.500 (listing), b US$40.000 (asumsi tim). Skenario b: reagen 0,195 kg Na2S/kg dross pada US$518/t + pemanasan 0,25 kWh/kg. Sn terikat Cu6Sn5 tidak dikredit di kedua skenario.
 
 
 Level optimum base case: **L2** (NPV US$0,20 juta). Nilai 10 poin payable Sn ≈ US$159.378/tahun.

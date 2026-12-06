@@ -72,6 +72,10 @@ LANGKAH.append(("8. MC: payable acak bebas per level (A3)", dict(p), dict(seb)))
 seb = ganti(seb, p0=(0.40, 0.55, 0.90))
 LANGKAH.append(("9. MC: p0 40-90% (A5)", dict(p), dict(seb)))
 LANGKAH.append(("10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3) = model sekarang", {}, SEBARAN_BARU))
+LANGKAH.append(("11a. Alternatif dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%)",
+                dict(s1_pulih_skenario=1), SEBARAN_BARU))
+LANGKAH.append(("11b. Alternatif dari 10: pemulihan dross skenario b (natrium sulfida)",
+                dict(s1_pulih_skenario=2), SEBARAN_BARU))
 
 
 TEMUAN = """
@@ -83,7 +87,8 @@ TEMUAN = """
 3b. **Kalibrasi kredit dross ke harga lapak (langkah 7b) adalah penurun terbesar kedua.** Dari 40% ke 11% nilai Sn dross (US$8,8 menjadi US$2,4 per kg dross), NPV L2 turun US$0,53 juta ke US$0,20 juta, dan ambang p0 L2 turun dari 66,5% ke 58,2%. Base p0 55% kini hanya 3 poin di bawah ambang, jadi kelayakan sangat peka terhadap p0 dan harga dross. Pembanding lapak adalah dross oksida di AS, bukan dross Cu6Sn5 di Indonesia.
 4. **Skala dan potongan Pb (langkah 6-7) tidak mengubah apa pun pada 7,5 t,** karena keduanya bernilai netral di basis. Skala hanya menggeser titik silang L2-L3 menjauh. Pada varian apa pun titik silang itu ≥28 t solder/bulan, jauh di atas skala brief, sehingga L3 tidak relevan untuk REMIND sekarang.
 5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 37% ke 59%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 59% mencerminkan pilihan sebaran, bukan temuan tentang proses.
-6. **Implementasi cocok dengan hitungan juri.** Payable acak bebas memberi 62% (juri 62%). Eksponen CAPEX 0,6 memberi silang L2-L3 36,2 t (juri 36-38 t).
+6. **Pemulihan logam dari dross (11a, 11b) memulihkan sebagian besar kelayakan.** Pemisahan solder-dross 80% (US 6.666.370) menaikkan NPV L2 ke US$0,67 juta. Perlakuan natrium sulfida (US 4.033.761) menaikkan ke US$0,77 juta. Pada skala realistis 4,4 t, L1 kembali layak dengan ambang p0 61-63%, bahkan bila dross akhirnya diperlakukan sebagai limbah B3 (59-61%). CAPEX skenario b masih asumsi tim.
+7. **Implementasi cocok dengan hitungan juri.** Payable acak bebas memberi 62% (juri 62%). Eksponen CAPEX 0,6 memberi silang L2-L3 36,2 t (juri 36-38 t).
 """
 
 
@@ -114,9 +119,10 @@ def main():
     for lv, v in lama.items():
         assert abs(h0["npv"][lv] - v) / v < 0.005, (lv, h0["npv"][lv])
     assert abs(h0["best"]["L2"] - 0.81) < 0.01 and abs(h0["x12"] - 5.0) < 0.1 and abs(h0["x23"] - 17.6) < 0.1, h0
-    akhir = hasil[-1][1]
+    i10 = next(i for i, (lab, _) in enumerate(hasil) if lab.startswith("10."))
+    akhir = hasil[i10][1]
     assert abs(akhir["npv"]["L2"] - m.tea(BASE_BARU(), "L2", 7.5)["npv"]) < 1, akhir
-    assert hasil[-2][1]["npv"] == akhir["npv"], "langkah 9 dan 10 harus berbeda hanya di sebaran MC"
+    assert hasil[i10 - 1][1]["npv"] == akhir["npv"], "langkah 9 dan 10 harus berbeda hanya di sebaran MC"
 
     # Cek silang angka juri, keduanya terhadap model lama
     j1 = ukur(LAMA, sebaran_payable_bebas(SEBARAN_LAMA))["best"]
@@ -146,6 +152,8 @@ def main():
     L.append("\n## Kontribusi tiap langkah terhadap NPV L2\n")
     L.append("| Langkah | ΔNPV L2 (US$ juta) | Δ MC L2 terbaik (poin) | Δ MC L0 (poin) |\n|---|---|---|---|")
     for (lab, h), (_, g) in zip(hasil[1:], hasil):
+        if lab.startswith("11"):   # alternatif: dibandingkan dengan langkah 10, bukan baris sebelumnya
+            g = akhir
         L.append(f"| {lab} | {f((h['npv']['L2'] - g['npv']['L2']) / 1e6)} | "
                  f"{f((h['best']['L2'] - g['best']['L2']) * 100, 0)} | {f((h['best']['L0'] - g['best']['L0']) * 100, 0)} |")
     L.append("\n## Cek silang terhadap hitungan juri (model lama)\n")
