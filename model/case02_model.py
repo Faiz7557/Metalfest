@@ -1018,8 +1018,9 @@ def laporan():
                      pct(e["logam_jual"])))
     L.append("\n" + tabel(["Level", "Listrik (kWh/th)", "Emisi proses tambahan (t CO2/th)", "Intensitas (kWh/t Sn jual)",
                            "Intensitas (t CO2/t Sn jual)", "Sn+Pb umpan ke produk jual"], rows))
-    L.append("\nEmisi dihitung tambahan terhadap L0 dan hanya dari listrik (faktor emisi jaringan 0,87 t CO2/MWh, "
-             "asumsi yang belum terverifikasi ke dokumen resmi). Tidak ada klaim emisi Sn primer terhindar: pada L0 solder kasar juga "
+    L.append("\nEmisi dihitung tambahan terhadap L0 dan hanya dari listrik di lokasi (gate-to-gate; faktor emisi "
+             "Banten - Jamali 0,87 t CO2/MWh, combined margin data KESDM 2019 [@bi2026]). L1 lebih rendah karena "
+             "pemisahan Pb dipindahkan ke pembeli paduan, di luar batas sistem. Tidak ada klaim emisi Sn primer terhindar: pada L0 solder kasar juga "
              "didaur ulang oleh pembelinya, sehingga penggantian Sn primer bukan dampak proyek ini. Kolom terakhir adalah "
              "indikator sirkularitas: porsi Sn+Pb umpan yang keluar sebagai produk jual, bukan residu B3. "
              "Listrik L2/L3 sudah termasuk start-up kampanye §4b.\n")

@@ -197,7 +197,7 @@ Teoretis: S0-S1 = panas sensibel + lebur umpan 25 → 350 °C; S2 = panas paduan
 | L2 | 72.759 | 63,3 | 2.375 | 2,07 | 85,8% |
 | L3 | 78.605 | 68,4 | 2.632 | 2,29 | 84,8% |
 
-Emisi dihitung tambahan terhadap L0 dan hanya dari listrik (faktor emisi jaringan 0,87 t CO2/MWh, asumsi yang belum terverifikasi ke dokumen resmi). Tidak ada klaim emisi Sn primer terhindar: pada L0 solder kasar juga didaur ulang oleh pembelinya, sehingga penggantian Sn primer bukan dampak proyek ini. Kolom terakhir adalah indikator sirkularitas: porsi Sn+Pb umpan yang keluar sebagai produk jual, bukan residu B3. Listrik L2/L3 sudah termasuk start-up kampanye §4b.
+Emisi dihitung tambahan terhadap L0 dan hanya dari listrik di lokasi (gate-to-gate; faktor emisi Banten - Jamali 0,87 t CO2/MWh, combined margin data KESDM 2019 [@bi2026]). L1 lebih rendah karena pemisahan Pb dipindahkan ke pembeli paduan, di luar batas sistem. Tidak ada klaim emisi Sn primer terhindar: pada L0 solder kasar juga didaur ulang oleh pembelinya, sehingga penggantian Sn primer bukan dampak proyek ini. Kolom terakhir adalah indikator sirkularitas: porsi Sn+Pb umpan yang keluar sebagai produk jual, bukan residu B3. Listrik L2/L3 sudah termasuk start-up kampanye §4b.
 
 ## 4b. Operasi kampanye tungku vakum S2 (7,5 t solder/bulan)
 
