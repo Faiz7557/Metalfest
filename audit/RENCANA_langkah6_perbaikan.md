@@ -77,7 +77,14 @@ Tiap langkah diberi perkiraan biaya (rupiah) dan durasi berlabel **asumsi tim**,
 
 Satu commit per bagian, tanpa baris atribusi Claude. Push hanya bila diminta.
 
-## Keputusan yang perlu persetujuanmu
+## Keputusan (dijawab 7 Des 2026)
+
+1. Gerbang: uji gabungan **NPV ≥ 0 tanpa margin** + tabel baca cepat.
+2. **Judul diganti** agar menonjolkan aturan keputusan; nama file ikut berubah.
+3. Jalur izin dasar: **AMDAL**; UKL-UPL sebagai jalur cepat.
+4. Biaya dan durasi Fase 0: **angka kasar berlabel asumsi tim**.
+
+## Pilihan yang ditanyakan
 
 1. **Bentuk G0/G1:** uji gabungan NPV ≥ 0 dengan semua data Fase 0, ditambah tabel baca cepat. Rekomendasi saya **tanpa margin tambahan**, karena CAPEX, harga dross, dan lelehan terbawa kini ikut diukur di Fase 0. Risiko sisa (peluang rugi walau lolos) dilaporkan dari Monte Carlo. Alternatif: syarat NPV ≥ 0 pada CAPEX ×1,2.
 2. **Judul.** Pilihan:
