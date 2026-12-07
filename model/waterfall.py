@@ -85,7 +85,11 @@ LANGKAH.append(("11b. Alternatif dari 10: pemulihan dross skenario b (natrium su
 LANGKAH.append(("12. Dari 11a: MC pemulihan dross 40-90%, CAPEX pemisah, payable L1 55-90% (juri ronde 2)",
                 dict(s2_kopel=0), SEBARAN_L5A))
 LANGKAH.append(("13. Kopel S2: suhu dari tekanan, batas tungku 1.200 °C, Sn kondensat naik dengan suhu; MC tekanan "
-                "1-30 Pa = model sekarang", {}, SEBARAN_BARU))
+                "1-30 Pa", {}, SEBARAN_BARU))
+# Ronde 3: REMIND membaca p0 dari faktur, jadi Monte Carlo dipatok pada p0 base (sebaran degenerate = tetap= di model).
+P0_BASE = BASE_BARU()["p0"]
+SEBARAN_L6 = ganti(SEBARAN_BARU, p0=(P0_BASE,) * 3)
+LANGKAH.append(("14. MC bersyarat p0: p0 dipatok 55% (dari faktur REMIND) = model sekarang", {}, SEBARAN_L6))
 
 
 TEMUAN = """
@@ -100,6 +104,7 @@ TEMUAN = """
 6. **Pemulihan logam dari dross (11a, 11b) memulihkan sebagian besar kelayakan.** Pemisahan solder-dross 80% (US 6.666.370) menaikkan NPV L2 ke US$0,67 juta. Perlakuan natrium sulfida (US 4.033.761) menaikkan ke US$0,77 juta. Pada skala realistis 4,4 t, L1 kembali layak dengan ambang p0 61-63%, bahkan bila dross akhirnya diperlakukan sebagai limbah B3 (59-61%). CAPEX skenario b masih asumsi tim.
 8. **Mengacak asumsi kebaruan (langkah 12) menggeser peluang dari L1 ke L2 dan L0.** Payable paduan L1 kini 55-90% (batas bawah = harga lapak solder bersih), pemulihan pemisah dross 40-90%, dan CAPEX pemisah 0,5-2x. Peluang L1 terbaik turun dari 33% ke 12%, L2 naik dari 23% ke 37%, L0 naik dari 37% ke 44%. Base case tidak berubah; yang berubah adalah seberapa yakin rekomendasinya.
 9. **Kopel S2 (langkah 13) hampir tidak mengubah keputusan.** Tungku 10 Pa mencapai Pb 1% bila suhu dinaikkan ke ~1.146 °C (masih di bawah batas tungku 1.200 °C); biayanya energi dan sedikit Sn tambahan di kondensat. NPV L2 baru turun di bawah L1 di atas ~27 Pa. Bila tungku 10 Pa dijalankan pada 982 °C tanpa menaikkan suhu, Pb crude 5,5% dan L2 kalah dari L1: suhu operasi, bukan tekanan semata, yang menentukan.
+10. **Memakai p0 dari faktur (langkah 14) membalik pesan Monte Carlo pada 7,5 t.** Dengan p0 dipatok 55%, peluang L0 turun dari 46% ke 7% dan L2 terbaik naik dari 31% ke 54%; rata-rata NPV L2 menjadi positif (Lampiran I). Peluang L0 46% sebelumnya terutama berasal dari sebaran p0 40-90% yang dipilih tim, padahal REMIND mengetahui p0-nya sendiri. Pada skala realistis 4,4 t gambarnya lain: walau p0 55%, median NPV L1 sedikit negatif, karena payable paduan dan pemulihan dross condong ke bawah. Di sana alasan "data dulu" adalah payable paduan dan pemisah dross, bukan p0.
 7. **Implementasi cocok dengan hitungan juri.** Payable acak bebas memberi 62% (juri 62%). Eksponen CAPEX 0,6 memberi silang L2-L3 36,2 t (juri 36-38 t).
 """
 
@@ -135,7 +140,9 @@ def main():
     akhir = hasil[i10][1]
     assert abs(hasil[i10 + 1][1]["npv"]["L2"] - m.tea(BASE_BARU(), "L2", 7.5)["npv"]) < 1, hasil[i10 + 1]
     assert hasil[i10 - 1][1]["npv"] == akhir["npv"], "langkah 9 dan 10 harus berbeda hanya di sebaran MC"
-    assert hasil[-1][1]["npv"] == hasil[i10 + 1][1]["npv"], "langkah 12-13 hanya mengubah sebaran MC dan kopel S2"
+    assert hasil[-1][1]["npv"] == hasil[i10 + 1][1]["npv"], "langkah 12-14 hanya mengubah sebaran MC dan kopel S2"
+    pasang({}, SEBARAN_BARU)
+    assert hasil[-1][1]["best"] == m.monte_carlo(7.5, tetap={"p0": P0_BASE})[1], "langkah 14 harus = MC model sekarang"
 
     # Cek silang angka juri, keduanya terhadap model lama
     j1 = ukur(LAMA, sebaran_payable_bebas(SEBARAN_LAMA))["best"]
@@ -151,8 +158,8 @@ def main():
 
     L = ["# Waterfall perubahan model Case 02 (7,5 t solder/bulan)\n",
          "> Dihasilkan `model/waterfall.py`. Perubahan diterapkan kumulatif, satu per langkah. Langkah 0 "
-         "mereproduksi model lama (commit c14cef4), langkah 13 sama dengan `output_case02.md` sekarang (keduanya "
-         "dijaga assert). Langkah 1-7 mengubah base case; langkah 8-13 hanya sebaran Monte Carlo dan kopel S2 "
+         "mereproduksi model lama (commit c14cef4), langkah 14 sama dengan `output_case02.md` sekarang (keduanya "
+         "dijaga assert). Langkah 1-7 mengubah base case; langkah 8-14 hanya sebaran Monte Carlo dan kopel S2 "
          "(base case tetap). "
          "NPV setelah pajak, US$ juta; MC = Monte Carlo 10.000 iterasi, seed 42.\n",
          "| Langkah | Rec. Sn L2 | NPV L1 | NPV L2 | NPV L3 | Terbaik | Ambang p0 L2 | Silang L1-L2 (t) | "

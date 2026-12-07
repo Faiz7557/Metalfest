@@ -113,7 +113,9 @@ ASUMSI = {
     "s2_p": (1.2, "Pa", "spesifikasi desain = titik industri Metallo [@us938]; tungku industri Tiongkok 0,1-0,5 Pa "
              "[@cn827; @jia2013]. Tungku penjual 10-30 Pa [@chmm] butuh suhu lebih tinggi untuk Pb 1%: energi dan Sn "
              "di kondensat naik, dibatasi s2_t_maks. Rentang 1-30 Pa (log-seragam) di Monte Carlo"),
-    "s2_t_maks": (1473.15, "K", "suhu maksimum tungku penjual 1.200 C [@dming]"),
+    "s2_t_maks": (1473.15, "K", "asumsi konservatif: 1.200 C dari judul listing tungku lab penjual lain [@dming] (atribut "
+                  "produknya 1.800 C); suhu maksimum tungku yang dihargai [@alibaba] belum diketahui dan dimintakan "
+                  "jaminan vendor di Fase 0"),
     "s2_kopel": (1, "0/1", "1 = suhu S2 dibatasi tungku dan Sn kondensat naik dengan suhu; 0 = perilaku model lama "
                  "(dipakai waterfall dan uji konsistensi)"),
     # S3 elektrorefining sulfat
@@ -132,8 +134,8 @@ ASUMSI = {
     # Ekonomi lintas level
     "p0": (0.55, "fraksi LME", "asumsi, belum ada kuotasi pembeli untuk REMIND. Lapak skrap AS membayar solder Sn-Pb "
            "bersih ~53-55% nilai Sn terkandung [@rockaway]; umpan REMIND lebih kotor (Al 10%, Cu 4,6%), jadi 55% "
-           "cenderung batas atas. Rentang 40-90% di Monte Carlo agar mencakup kemungkinan REMIND sudah menerima di "
-           "atas ambang kelayakan"),
+           "cenderung batas atas. Di Monte Carlo p0 dipatok pada nilai ini karena REMIND membacanya dari faktur; "
+           "kepekaan 40-70% di Lampiran I (sebaran lama 40-90% hanya untuk pembaca tanpa data faktur)"),
     "d_pay": (0.0, "poin", "geser payable Sn semua level bersama (tornado)"),
     "d_pay_L1": (0.0, "poin", "geser payable Sn L1 saja (Monte Carlo, acak bebas per level)"),
     "d_pay_L2": (0.0, "poin", "geser payable Sn L2 saja (Monte Carlo, acak bebas per level)"),
@@ -194,7 +196,8 @@ def operator_level(p, lv, s):
 SUMBER_LEVEL = ("payable Sn: asumsi tim, dari biaya pengolahan konsentrat Sn ~3-4% nilai logam (belum terverifikasi "
                 "ke sumber primer). Payable Pb kondensat: 70%, di atas harga lapak soft lead 52-65% LME [@metalcharts] "
                 "karena kondensat ~99% Pb lebih bersih. CAPEX L2: tungku vakum Pb-Sn 6 t/hari US$50 rb FOB [@alibaba] "
-                "x ~2,5 terpasang + L1; six-tenths tidak berlaku di bawah ~5 t/hari, jadi tungku dijalankan kampanye. "
+                "menjadi US$200 rb terpasang (~4x FOB; asumsi tim untuk pompa vakum, kondensor, fondasi, listrik, dan "
+                "pemasangan) + L1; six-tenths tidak berlaku di bawah ~5 t/hari, jadi tungku dijalankan kampanye. "
                 "CAPEX L1 dan L3: asumsi tim. CAPEX di tabel ini belum termasuk pemisah dross (capex_pulih_a), "
                 "yang ditambahkan di Lampiran F. Semua CAPEX adalah estimasi kelas rendah (rentang 0,5-2x)")
 
@@ -546,6 +549,24 @@ def skala_min(p, lv, lo=0.3, hi=60.0):
     return _bisek(f, lo, hi)
 
 
+P0_GRID = (0.45, 0.50, 0.55, 0.60, 0.65)
+PULIH_GRID = (0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+TEKANAN_GRID = (1.2, 5.0, 10.0, 20.0, 30.0)
+
+
+def payable_l1_min(p, s, p0, pulih, b3=0):
+    """Gerbang G0 gabungan: payable Sn paduan L1 minimum (Pb dibayar menurut LEVEL L1) agar NPV L1 >= 0 bila p0,
+    pemulihan pemisah dross, dan status dross diketahui bersama. None bila butuh payable di atas 99,5%."""
+    x = ambang_payable_l1(dict(p, p0=p0, s1_pulih_a=pulih, dross_b3=b3), s)
+    return x if x <= 0.995 else None
+
+
+def selisih_l2_min(p, s, tekanan):
+    """Gerbang G1 gabungan: selisih payable crude tin − paduan minimum agar NPV L2 >= NPV L1 pada tekanan tungku
+    yang dijamin vendor (suhu maksimum s2_t_maks). None bila tidak tercapai."""
+    return selisih_pay_impas(dict(p, s2_p=tekanan), s)
+
+
 def silang_skala(p, lv_a, lv_b, lo=0.5, hi=500.0):
     """Skala (t solder/bulan) di mana NPV lv_b mulai melampaui lv_a. None bila tidak ada di [lo, hi]."""
     f = lambda s: tea(p, lv_b, s)["npv"] - tea(p, lv_a, s)["npv"]
@@ -616,15 +637,19 @@ SEBARAN = {
 }
 
 
-def monte_carlo(s, n=10000, seed=42):
-    """Kembalikan (ringkasan per level, peluang jadi terbaik, sampel input {k: [..]}, sampel NPV {lv: [..]})."""
+def monte_carlo(s, n=10000, seed=42, tetap=None):
+    """Kembalikan (ringkasan per level, peluang jadi terbaik, sampel input {k: [..]}, sampel NPV {lv: [..]}).
+
+    tetap = {kunci: nilai} dipatok; tetap menarik satu bilangan acak per kunci agar aliran acak tidak bergeser.
+    """
     rng = random.Random(seed)
-    xs = {k: [] for k in SEBARAN}
+    seb = {k: ((tetap[k],) * 3 if tetap and k in tetap else v) for k, v in SEBARAN.items()}
+    xs = {k: [] for k in seb}
     npv = {lv: [] for lv in LEVEL}
     best = {lv: 0 for lv in ("L0", *LEVEL)}
     for _ in range(n):
         p = base()
-        for k, (a, m, b) in SEBARAN.items():
+        for k, (a, m, b) in seb.items():
             p[k] = a * (b / a) ** rng.random() if m is None else rng.triangular(a, b, m)
             xs[k].append(p[k])
         hasil = {lv: tea(p, lv, s)["npv"] for lv in LEVEL}
@@ -667,16 +692,43 @@ def evppi(x, ys, bins=20):
     return max(0.0, statistics.fmean(max(0.0, *b) for b in _rata_bin(x, ys, bins)) - _nilai_sekarang(ys))
 
 
+# Besaran yang diukur di Fase 0 (Lampiran L): kuotasi payable, uji lab pemisah dan lelehan terbawa, kuotasi dross,
+# penawaran CAPEX, jaminan tekanan tungku, assay. Sisanya tetap tak pasti saat keputusan.
+FASE0 = ("d_pay_L1", "d_pay_L2", "d_pay_L3", "s1_pulih_a", "s1_terbawa", "pay_dross_sn", "m_capex", "capex_pulih_a",
+         "s2_p", "x_ag", "w_v1")
+
+
+def nilai_fase0(s, xs, npv, tetap=None):
+    """Aturan gabungan: level dipilih dari NPV model dengan besaran FASE0 diketahui (lainnya base), lalu dibandingkan
+    dengan membangun sekarang (level terbaik rata-rata, L0 bila semua negatif) dan dengan informasi sempurna."""
+    lvs = list(LEVEL)
+    dasar = dict(base(), **(tetap or {}))
+    hasil, bangun, rugi = [], 0, 0
+    for i in range(len(npv[lvs[0]])):
+        q = dict(dasar, **{k: xs[k][i] for k in FASE0})
+        est = {lv: tea(q, lv, s)["npv"] for lv in lvs}
+        lv = max(est, key=est.get)
+        v = npv[lv][i] if est[lv] > 0 else 0.0
+        if est[lv] > 0:
+            bangun += 1
+            rugi += v < 0
+        hasil.append(v)
+    ys = [npv[lv] for lv in lvs]
+    sekarang, aturan = _nilai_sekarang(ys), statistics.fmean(hasil)
+    return {"sekarang": sekarang, "aturan": aturan, "sempurna": sekarang + evpi(ys), "nilai": aturan - sekarang,
+            "p_bangun": bangun / len(hasil), "p_rugi": rugi / bangun if bangun else 0.0}
+
+
 TORNADO = [  # (label, kunci, rendah, tinggi)
-    ("Payable solder kasar saat ini p0", "p0", 0.40, 0.77),
+    ("Payable solder kasar saat ini p0", "p0", 0.40, 0.70),
     ("Harga Sn (US$/t)", "harga_sn", 36000, 49000),
-    ("Geser payable produk (poin)", "d_pay", -0.05, 0.03),
+    ("Geser payable produk (fraksi LME)", "d_pay", -0.05, 0.03),
     ("Pengali CAPEX", "m_capex", 0.5, 2.0),
     ("Pengali OPEX tetap", "m_opex", 0.8, 1.3),
     ("Pemulihan pemisah dross", "s1_pulih_a", 0.4, 0.9),
     ("CAPEX pemisah dross (US$)", "capex_pulih_a", 25000, 6250),
     ("Tekanan S2 (Pa)", "s2_p", 30.0, 1.0),
-    ("Geser payable paduan L1 (poin)", "d_pay_L1", -0.30, 0.05),
+    ("Geser payable paduan L1 (fraksi LME)", "d_pay_L1", -0.30, 0.05),
     ("Lelehan terbawa dross (kg/kg padatan)", "s1_terbawa", 2.8, 0.8),
     ("Sn terikat Fe/Ni (kg/kg lain)", "s1_sn_per_lain", 2.0, 0.0),
     ("Kredit Sn dross Cu6Sn5 (fraksi LME)", "pay_dross_sn", 0.0, 0.40),
@@ -819,6 +871,25 @@ def cek():
     if pm and pm < 100:
         qq = dict(q, s2_p=pm)
         assert abs(tea(qq, "L2", 7.5)["npv"] - tea(qq, "L1", 7.5)["npv"]) < 1
+    # (q) Gerbang gabungan: titik tabel G0/G1 memberi NPV L1 = 0 / NPV L2 = NPV L1 bila semua besaran dimasukkan
+    #     bersama. Ambang satu per satu yang digabung "dan" bukan syarat cukup (alasan uji gabungan).
+    for sk in (4.4, 7.5):
+        for p0, r, b3 in ((0.50, 0.5, 0), (0.60, 0.8, 1), (0.55, 0.4, 0)):
+            x = payable_l1_min(q, sk, p0, r, b3)
+            qq = dict(q, p0=p0, s1_pulih_a=r, dross_b3=b3, d_pay_L1=x - LEVEL["L1"]["pay_sn"])
+            assert abs(tea(qq, "L1", sk)["npv"]) < 1, (sk, p0, r, b3)
+        x, r = ambang_payable_l1(q, sk), pulih_min(q, "L1", sk)
+        assert tea(dict(q, d_pay_L1=x - LEVEL["L1"]["pay_sn"], s1_pulih_a=r), "L1", sk)["npv"] < -1e4
+    for tk in (5.0, 20.0):
+        d = selisih_l2_min(q, 7.5, tk)
+        if d is not None:
+            qt = dict(q, s2_p=tk)
+            qq = dict(qt, d_pay_L2=pay_sn_level(q, "L1") + d - pay_sn_level(qt, "L2"))
+            assert abs(tea(qq, "L2", 7.5)["npv"] - tea(qq, "L1", 7.5)["npv"]) < 1, tk
+    # (r) MC bersyarat: kunci yang dipatok konstan dan aliran acak kunci lain tidak bergeser
+    _, _, xa, _ = monte_carlo(7.5, n=50, tetap={"p0": 0.55})
+    _, _, xb, _ = monte_carlo(7.5, n=50)
+    assert set(xa["p0"]) == {0.55} and xa["harga_sn"] == xb["harga_sn"]
     # (p) Impas L3 vs L2 yang butuh payable >99,5% dilaporkan tidak tercapai, bukan angka terpotong
     d23 = selisih_pay_impas(q, 7.5, "L2", "L3")
     assert d23 is None or pay_sn_level(q, "L2") + d23 <= 0.995
@@ -1106,7 +1177,7 @@ def laporan():
     lv_k, v_k = terbaik(pb3, s)
     L.append(f"\nLevel optimum skenario dross B3: **{lv_k}**" + (f" (NPV US${n(v_k / 1e6, 2)} juta)." if lv_k != "L0"
                                                                  else " (tidak ada level layak).") + "\n")
-    L.append("\n**Skenario pemulihan logam dari dross S1** (kebaruan; rute usulan = a; tanpa unit pemulihan = "
+    L.append("\n**Skenario pemulihan logam dari dross S1** (praktik industri [@us507; @us761; @us370]; rute usulan = a; tanpa unit pemulihan = "
              f"pengepresan {pct(p['s1_dross_pulih'], 0)}):\n")
     rows = []
     nama = {0: "Tanpa unit pemulihan", 1: f"a. Pemisahan solder-dross ({pct(p['s1_pulih_a'], 0)}), usulan",
@@ -1172,24 +1243,45 @@ def laporan():
     L.append("\nTidak tercapai = L3 butuh payable katode di atas 99,5% nilai Sn. Aturan keputusan: bangun tungku S2 "
              "hanya bila kuotasi tertulis pembeli untuk crude tin dan paduan L1 berselisih minimal sebesar angka impas "
              "pada skala operasi.\n")
-    L.append("**Syarat gerbang per skala.** Payable paduan L1 adalah asumsi; satu-satunya harga pasar yang dikutip, "
-             "harga lapak solder 40–49% Sn, setara ~53–55% nilai Sn [@rockaway], jauh di bawah asumsi L1. Karena NPV "
-             "inkremental bergantung pada selisih harga produk terhadap solder kasar, syarat L1 dinyatakan sebagai "
-             "selisih payable paduan L1 terhadap p0. Semua syarat dihitung dengan parameter lain pada nilai base.\n")
-    rows = []
-    for sk in (2.5, S_REAL, 5, 7.5, 15, 30):
-        pl1 = ambang_payable_l1(p, sk)
-        rm = pulih_min(p, "L1", sk)
-        tm = tekanan_maks(p, sk)
-        im = selisih_pay_impas(p, sk)
-        rows.append((n(sk, 1), pct(ambang_p0(p, "L1", sk)), pct(pl1), f"{n((pl1 - p['p0']) * 100, 1)} poin",
-                     pct(rm, 0) if rm is not None else "tidak layak", f"{n(im * 100, 1)} poin" if im is not None else "–",
-                     ("–" if tm is None else (">100" if tm >= 100 else n(tm, 1)))))
-    L.append(tabel(["Skala (t/bulan)", "Ambang p0 L1", "Payable L1 minimum", "Selisih L1 − p0 minimum",
-                    "Pemulihan dross minimum (L1)", "Selisih L2 − L1 minimum", "Tekanan S2 maks. agar L2 ≥ L1 (Pa)"], rows))
-    L.append(f"\nSelisih L1 − p0 minimum hampir tidak bergantung p0, karena kedua payable dikalikan Sn yang sama. "
-             f"Skala minimum L1 (NPV ≥ 0): {n(skala_min(p, 'L1'), 1)} t solder/bulan; L2: "
-             f"{n(skala_min(p, 'L2'), 1)} t. Tekanan maks. \"–\" = L2 tidak unggul atas L1 pada tekanan berapa pun.\n")
+    a1, r1 = ambang_payable_l1(p, S_REAL), pulih_min(p, "L1", S_REAL)
+    gab = tea(dict(p, d_pay_L1=a1 - LEVEL["L1"]["pay_sn"], s1_pulih_a=r1), "L1", S_REAL)["npv"]
+    kemiringan = {r: (ambang_payable_l1(dict(p, p0=0.65, s1_pulih_a=r), S_REAL) -
+                      ambang_payable_l1(dict(p, p0=0.45, s1_pulih_a=r), S_REAL)) / 0.2 for r in (0.4, 0.8)}
+    sel = lambda x: "–" if x is None else pct(x)
+    L.append("**Gerbang G0 (L1): uji gabungan.** Bangun L1 bila NPV L1 ≥ 0 setelah semua data Fase 0 dimasukkan "
+             "sekaligus: skala, p0 dari faktur, kuotasi paduan, pemulihan uji lab, harga dross, dan penawaran CAPEX. "
+             f"Ambang yang dihitung satu per satu tidak boleh digabung dengan \"dan\". Pada {n(S_REAL, 1)} t, payable "
+             f"paduan {pct(a1)} (ambang bila pemulihan {pct(p['s1_pulih_a'], 0)}) dan pemulihan {pct(r1, 0)} (ambang bila "
+             f"payable {pct(LEVEL['L1']['pay_sn'], 0)}) bersama-sama memberi NPV L1 US${n(gab / 1e6, 2)} juta. Payable "
+             "paduan juga tidak sejajar dengan p0: p0 dikalikan seluruh Sn umpan, sedangkan payable paduan hanya Sn yang "
+             f"masuk paduan, sehingga tiap kenaikan p0 1 poin menuntut payable paduan naik {n(kemiringan[0.8], 2)} poin "
+             f"pada pemulihan 80% dan {n(kemiringan[0.4], 2)} poin pada 40%.\n")
+    L.append(f"Tabel baca cepat: payable paduan L1 minimum (% nilai Sn; Pb dibayar {pct(LEVEL['L1']['pay_pb'], 0)} "
+             "LME) menurut p0 dan pemulihan pemisah dross; parameter lain base. \"–\" = butuh payable di atas 99,5%.\n")
+    for sk in (S_REAL, s):
+        for b3, lab in ((0, "dross dijual"), (1, "dross limbah B3 berbiaya")):
+            L.append(f"**{n(sk, 1)} t solder/bulan, {lab}**\n")
+            L.append(tabel(["Pemulihan dross \\ p0", *[pct(x, 0) for x in P0_GRID]],
+                           [(pct(r, 0), *[sel(payable_l1_min(p, sk, x, r, b3)) for x in P0_GRID]) for r in PULIH_GRID]))
+            L.append("")
+    skala_g = (2.5, 3.0, S_REAL, 7.5, 15, 30)
+    L.append(f"**Menurut skala** (p0 {pct(p['p0'], 0)}, dross dijual)\n")
+    L.append(tabel(["Pemulihan dross \\ t solder/bulan", *[n(x, 1) for x in skala_g]],
+                   [(pct(r, 0), *[sel(payable_l1_min(p, sk, p["p0"], r)) for sk in skala_g]) for r in (0.4, 0.6, 0.8)]))
+    L.append(f"\nSkala minimum pada asumsi dasar (payable paduan {pct(LEVEL['L1']['pay_sn'], 0)}, pemulihan "
+             f"{pct(p['s1_pulih_a'], 0)}): L1 {n(skala_min(p, 'L1'), 1)} t solder/bulan, L2 {n(skala_min(p, 'L2'), 1)} t.\n")
+    L.append("**Gerbang G1 (L2): uji gabungan.** Bangun tungku S2 bila NPV L2 ≥ NPV L1 dengan kuotasi crude tin, "
+             "kuotasi paduan, dan tekanan yang dijamin vendor dimasukkan bersama. Tabel: selisih payable crude tin − "
+             f"paduan minimum (poin) menurut tekanan tungku (suhu maksimum {n(p['s2_t_maks'] - 273.15)} °C, asumsi) "
+             "dan skala; parameter lain base.\n")
+    skala_t = (S_REAL, 7.5, 15, 30)
+    L.append(tabel(["Tekanan (Pa) \\ t solder/bulan", *[n(x, 1) for x in skala_t]],
+                   [(n(tk, 1), *[(lambda d: "tidak tercapai" if d is None else n(d * 100, 1))(selisih_l2_min(p, sk, tk))
+                                 for sk in skala_t]) for tk in TEKANAN_GRID]))
+    L.append("\nSelisih dinyatakan setelah potongan Pb crude tin. Tekanan yang lebih buruk dikompensasi suhu sampai "
+             "batas tungku; di atasnya Pb crude tin naik dan potongan pembeli bertambah. Karena itu kuotasi G1 harus untuk "
+             "crude tin hasil uji distilasi pada tekanan yang dijamin vendor. Tidak tercapai = L2 butuh payable crude tin "
+             "di atas 99,5% nilai Sn.\n")
 
     L.append("## 7. Titik silang skala (p0 base)\n")
     rows = []
@@ -1264,33 +1356,73 @@ def laporan():
     L.append("Isi sel: level dengan NPV tertinggi (NPV US$ juta). L0 = tidak ada level pemurnian yang layak.\n")
 
     lv_t = terbaik(p, s)[0]
+    tetap = {"p0": p["p0"]}
     sampel = {}
-    for i, sk in enumerate((s, 30.0)):
-        mc, best, xs, ys = monte_carlo(sk)
+    for i, sk in enumerate((s, S_REAL, 30.0)):
+        mc, best, xs, ys = monte_carlo(sk, tetap=tetap)
         sampel[sk] = (xs, ys)
-        L.append(f"## 9.{i + 1} Monte Carlo ({n(sk, 1)} t solder/bulan, 10.000 iterasi)\n")
+        rata = {lv: v["rata"] for lv, v in mc.items()}
+        lv_r = max(rata, key=rata.get)
+        L.append(f"## 9.{i + 1} Monte Carlo ({n(sk, 1)} t solder/bulan, p0 {pct(p['p0'], 0)}, 10.000 iterasi)\n")
         L.append(tabel(["Level", "NPV P10 (US$ juta)", "P50", "P90", "Rata-rata", "Peluang NPV > 0",
                         "Peluang jadi level terbaik"],
                        [(lv, n(m["p10"] / 1e6, 2), n(m["p50"] / 1e6, 2), n(m["p90"] / 1e6, 2), n(m["rata"] / 1e6, 2),
                          pct(m["p_layak"], 0), pct(best[lv], 0)) for lv, m in mc.items()]))
-        L.append(f"\nPeluang tidak ada level layak (L0 terbaik): {pct(best['L0'], 0)}. Level dengan rata-rata NPV "
-                 f"tertinggi: {max(mc, key=lambda lv: mc[lv]['rata'])}. Sebaran input: segitiga, kecuali tekanan S2 "
-                 "(log-seragam 1–30 Pa), saling bebas.\n")
+        L.append(f"\nPeluang tidak ada level layak (L0 terbaik): {pct(best['L0'], 0)}. Keputusan menurut rata-rata NPV: "
+                 f"{lv_r if rata[lv_r] > 0 else 'L0 (tidak ada level dengan rata-rata positif)'}. p0 dipatok pada nilai "
+                 "base karena REMIND membacanya dari faktur (kepekaan di §9.4); payable paduan 55–90%, jadi tidak pernah "
+                 "di bawah p0. Sebaran input lain: segitiga, kecuali tekanan S2 (log-seragam 1–30 Pa), saling bebas.\n")
 
-    (xa, ya), (xb, yb) = sampel[s], sampel[30.0]
+    L.append("## 9.4 Kepekaan terhadap p0 (4.000 iterasi per baris)\n")
+    rows = []
+    for lab, tt in [(pct(x, 0), {"p0": x}) for x in (0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70)] + \
+            [("acak 40–90% (tanpa faktur)", None)]:
+        isi = []
+        for sk in (S_REAL, s):
+            mc, best, _, ys = monte_carlo(sk, n=4000, tetap=tt)
+            rata = {lv: v["rata"] for lv, v in mc.items()}
+            lv_r = max(rata, key=rata.get)
+            isi += [f"{lv_r} {n(rata[lv_r] / 1e6, 2)}" if rata[lv_r] > 0 else "L0", pct(best["L0"], 0),
+                    n(evpi(list(ys.values())) / 1e3)]
+        rows.append((lab, *isi))
+    L.append(tabel(["p0", f"Keputusan rata-rata @{n(S_REAL, 1)} t (US$ juta)", f"Peluang L0 @{n(S_REAL, 1)} t",
+                    f"EVPI @{n(S_REAL, 1)} t (US$ rb)", f"Keputusan rata-rata @{n(s, 1)} t (US$ juta)",
+                    f"Peluang L0 @{n(s, 1)} t", f"EVPI @{n(s, 1)} t (US$ rb)"], rows))
+    L.append("\nBaris terakhir memakai sebaran p0 segitiga 40–55–90% seperti versi sebelumnya. Hasilnya mencerminkan "
+             "pilihan sebaran itu, bukan ketidakpastian yang dihadapi REMIND, dan sebagian iterasinya membayar solder "
+             "kasar lebih tinggi daripada paduan bersih.\n")
+
+    (xa, ya), (xr, yr), (xb, yb) = sampel[s], sampel[S_REAL], sampel[30.0]
     beda = [b3 - b2 for b2, b3 in zip(yb["L2"], yb["L3"])]
-    va, vb = list(ya.values()), list(yb.values())
-    L.append("## 9.3 Sensitivitas global (Sobol) dan nilai informasi (EVPI/EVPPI)\n")
-    rows = sorted(((k, sobol1(xa[k], ya[lv_t]), sobol1(xb[k], beda), evppi(xa[k], va), evppi(xb[k], vb))
-                   for k in SEBARAN), key=lambda r: -r[1])
-    rows = [(k, n(a, 2), n(b, 2), n(c), n(d)) for k, a, b, c, d in rows]
-    L.append(tabel(["Parameter", f"S1 NPV {lv_t} @{n(s, 1)} t", "S1 ΔNPV L3−L2 @30 t",
-                    f"EVPPI @{n(s, 1)} t (US$)", "EVPPI @30 t (US$)"], rows))
+    va, vr, vb = list(ya.values()), list(yr.values()), list(yb.values())
+    L.append("## 9.5 Sensitivitas global (Sobol) dan nilai informasi (EVPI/EVPPI)\n")
+    rows = sorted(((k, sobol1(xr[k], yr["L1"]), evppi(xr[k], vr), sobol1(xa[k], ya[lv_t]), evppi(xa[k], va),
+                    sobol1(xb[k], beda), evppi(xb[k], vb)) for k in SEBARAN if k not in tetap), key=lambda r: -r[2])
+    L.append(tabel(["Parameter", f"S1 NPV L1 @{n(S_REAL, 1)} t", f"EVPPI @{n(S_REAL, 1)} t (US$)",
+                    f"S1 NPV {lv_t} @{n(s, 1)} t", f"EVPPI @{n(s, 1)} t (US$)", "S1 ΔNPV L3−L2 @30 t",
+                    "EVPPI @30 t (US$)"],
+                   [(k, n(a_, 2), n(b_), n(c_, 2), n(d_), n(e_, 2), n(f_)) for k, a_, b_, c_, d_, e_, f_ in rows]))
     L.append(f"\nS1 = indeks Sobol orde-1, porsi varians output yang dijelaskan parameter itu sendiri. EVPPI = kenaikan "
              f"harapan NPV bila nilai parameter itu diketahui pasti sebelum memilih level (L0–L3). EVPI semua parameter: "
-             f"US${n(evpi(va))} @{n(s, 1)} t, US${n(evpi(vb))} @30 t. Estimasi binning 20 bin dari sampel §9.1–9.2; "
-             f"parameter acak (dummy) memberi EVPPI 0 pada kedua skala, jadi nilai > 0 bukan noise. Bila EVPPI kecil sementara S1 besar, parameter itu menentukan "
+             f"US${n(evpi(vr))} @{n(S_REAL, 1)} t, US${n(evpi(va))} @{n(s, 1)} t, US${n(evpi(vb))} @30 t. EVPPI tidak "
+             f"aditif: jumlahnya dapat melebihi EVPI. Estimasi binning 20 bin dari sampel §9.1–9.3; parameter acak (dummy) "
+             f"memberi EVPPI 0, jadi nilai > 0 bukan noise. Bila EVPPI kecil sementara S1 besar, parameter itu menentukan "
              f"besar NPV tetapi tidak mengubah keputusan level.\n")
+
+    L.append("## 9.6 Nilai data Fase 0 (aturan gabungan)\n")
+    rows = []
+    for sk in (S_REAL, s):
+        v = nilai_fase0(sk, *sampel[sk], tetap)
+        rows.append((n(sk, 1), n(v["sekarang"] / 1e3), n(v["aturan"] / 1e3), n(v["sempurna"] / 1e3),
+                     n(v["nilai"] / 1e3), pct(v["p_bangun"], 0), pct(v["p_rugi"], 0)))
+    L.append(tabel(["Skala (t/bulan)", "Bangun sekarang (US$ rb)", "Data Fase 0 lalu uji gabungan (US$ rb)",
+                    "Informasi sempurna (US$ rb)", "Nilai data Fase 0 (US$ rb)", "Peluang membangun",
+                    "Peluang rugi bila membangun"], rows))
+    L.append("\nHarapan NPV pada p0 base. Bangun sekarang = level dengan rata-rata NPV tertinggi (L0 bila semua negatif). "
+             "Uji gabungan: besaran yang diukur di Fase 0 (" + ", ".join(FASE0) + ") diketahui, parameter lain base, lalu "
+             "dipilih level dengan NPV tertinggi bila positif. Peluang rugi sisa berasal dari besaran yang tidak diukur "
+             "(harga Sn, OPEX, Sn di kondensat, dan lainnya). Nilai data Fase 0 adalah batas atas biaya Fase 0 yang masih "
+             "menguntungkan.\n")
 
     for i, (lv_x, sk) in enumerate(((lv_t, s), ("L1", S_REAL))):
         L.append(f"## 10.{i + 1} Tornado NPV {lv_x} ({n(sk, 1)} t solder/bulan)\n")
@@ -1428,7 +1560,7 @@ def angka_naskah(mc=True):
         "pay_l3": pct(LEVEL["L3"]["pay_sn"], 0), "p0": pct(p["p0"], 0),
         "impas_pay": n(selisih_pay_impas(p, s) * 100, 1),
         "x12": n(silang_skala(p, "L1", "L2"), 1), "x23": n(silang_skala(p, "L2", "L3"), 0),
-        "n_param": str(len(SEBARAN)), "biaya_b3": n(p["biaya_b3"]),
+        "n_param": str(len(SEBARAN) - 1), "biaya_b3": n(p["biaya_b3"]),   # p0 dipatok di Monte Carlo
         "turun_b3": n((ambang_p0(p, "L2", s) - ambang_p0(pb3, "L2", s)) * 100, 1),
         "ag_ambang": pct(ambang_ag(p, s) or 0, 3),
         "pay_l1_min": pct(ambang_payable_l1(p, s)), "pay_l1_min_real": pct(ambang_payable_l1(p, S_REAL)),
@@ -1442,6 +1574,15 @@ def angka_naskah(mc=True):
         "npv_l2_10pa": n(tea(dict(p, s2_p=10), "L2", s)["npv"] / 1e6, 2),
         "npv_l2_10pa_982": n(tea(dict(p, s2_p=10, s2_t_maks=1255.15), "L2", s)["npv"] / 1e6, 2),
     }
+    r1 = pulih_min(p, "L1", S_REAL)
+    a |= {"pay_g0_real_40": pct(payable_l1_min(p, S_REAL, p["p0"], 0.4)),
+          "pay_g0_real_80": pct(payable_l1_min(p, S_REAL, p["p0"], 0.8)),
+          "pay_g0_real_b3_80": pct(payable_l1_min(p, S_REAL, p["p0"], 0.8, 1)),
+          "gab_npv_real": n(tea(dict(p, d_pay_L1=ambang_payable_l1(p, S_REAL) - LEVEL["L1"]["pay_sn"], s1_pulih_a=r1),
+                                "L1", S_REAL)["npv"] / 1e6, 2)}
+    for sk, tk, k in ((S_REAL, 1.2, "sel_l2_real_12"), (s, 10.0, "sel_l2_10"), (s, 30.0, "sel_l2_30")):
+        d = selisih_l2_min(p, sk, tk)
+        a[k] = "tidak tercapai" if d is None else n(d * 100, 1)
     pm = tekanan_maks(p, s)
     a["p_maks"] = "–" if pm is None else (">100" if pm >= 100 else n(pm, 1))
     for lv in LEVEL:
@@ -1468,14 +1609,22 @@ def angka_naskah(mc=True):
     a |= {f"ramp_{lv.lower()}": pct(LEVEL[lv]["ramp1"], 0) for lv in LEVEL}
     a["utilisasi"] = pct(kp["utilisasi"], 1)
     if mc:
-        _, best, xs, npv = monte_carlo(s)
+        tetap = {"p0": p["p0"]}
+        _, best, xs, npv = monte_carlo(s, tetap=tetap)
         a |= {f"mc_{k.lower()}": pct(v, 0) for k, v in best.items()}
         rata = {lv: statistics.fmean(npv[lv]) for lv in LEVEL}
         a |= {f"mc_rata_{lv.lower()}": n(v / 1e6, 2) for lv, v in rata.items()}
         a["mc_terbaik_rata"] = max(rata, key=rata.get) if max(rata.values()) > 0 else "L0"
         ys = [npv[lv] for lv in LEVEL]
-        a |= {"evpi": n(evpi(ys) / 1e3), "evppi_p0": n(evppi(xs["p0"], ys) / 1e3),
-              "sobol_p0": n(sobol1(xs["p0"], npv["L2"]), 2)}
+        a["evpi"] = n(evpi(ys) / 1e3)
+        v = nilai_fase0(s, xs, npv, tetap)
+        a |= {"nilai_f0": n(v["nilai"] / 1e3), "p_rugi_f0": pct(v["p_rugi"], 0)}
+        mr, br, xr, nr = monte_carlo(S_REAL, tetap=tetap)
+        a |= {"mc_real_l0": pct(br["L0"], 0), "mc_real_rata_l1": n(mr["L1"]["rata"] / 1e6, 2),
+              "mc_real_med_l1": n(mr["L1"]["p50"] / 1e6, 2), "mc_real_layak_l1": pct(mr["L1"]["p_layak"], 0),
+              "evpi_real": n(evpi([nr[lv] for lv in LEVEL]) / 1e3)}
+        v = nilai_fase0(S_REAL, xr, nr, tetap)
+        a |= {"nilai_f0_real": n(v["nilai"] / 1e3), "p_rugi_f0_real": pct(v["p_rugi"], 0)}
     return a
 
 
