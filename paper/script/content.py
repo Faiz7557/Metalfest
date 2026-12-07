@@ -190,15 +190,16 @@ PUSTAKA = {
     "kim2014": "M. S. Kim, B. S. Kim, dan B. D. Pandey, \"Recovery of tin from used lead-free solder by electro-refining "
                "in sulfuric acid solutions,\" Canadian Institute of Mining, Metallurgy and Petroleum, 2014. [Daring]. "
                "Tersedia: https://onemine.org/documents/recovery-of-tin-from-used-lead-free-solder-by-electro-refining-"
-               "in-sulfuric-acid-solutions",
+               "in-sulfuric-acid-solutions (diakses 6 Des. 2026).",
     "ep409": "R. Figueroa Martínez dan X. R. Nóvoa Rodríguez, \"Electrolytic sulphuric acid bath and method for tin "
              "electrorefining,\" European Patent 3 385 409 B1, 27 Nov. 2019.",
     "pycalphad": "R. Otis dan Z.-K. Liu, \"pycalphad: CALPHAD-based computational thermodynamics in Python,\" *J. Open "
                  "Res. Softw.*, vol. 5, no. 1, hlm. 1, 2017, doi: 10.5334/jors.140.",
     "nist": "U. R. Kattner, \"NIST solder database (NIST-solder.tdb),\" National Institute of Standards and Technology, "
-            "Gaithersburg, MD, USA, 2017. [Daring]. Tersedia: https://www.metallurgy.nist.gov/phase/solder/",
+            "Gaithersburg, MD, USA, 2017. [Daring]. Tersedia: https://www.metallurgy.nist.gov/phase/solder/ (diakses 6 Des. "
+            "2026).",
     "tao2000": "D. P. Tao, \"A new model of thermodynamics of liquid mixtures and its application to liquid alloys,\" "
-               "*Thermochim. Acta*, vol. 363, hlm. 105–113, 2000, doi: 10.1016/S0040-6031(00)00603-1.",
+               "*Thermochim. Acta*, vol. 363, no. 1–2, hlm. 105–113, 2000, doi: 10.1016/S0040-6031(00)00603-1.",
     "pp22": "Pemerintah Republik Indonesia, *Peraturan Pemerintah Nomor 22 Tahun 2021 tentang Penyelenggaraan "
             "Perlindungan dan Pengelolaan Lingkungan Hidup*, Jakarta, 2021.",
     "rockaway": "Rockaway Recycling, \"Scrap metal prices: 40–49% Sn solder; solder dross,\" Rockaway, NJ, USA. "
@@ -255,8 +256,16 @@ PUSTAKA = {
            "Perpajakan*, Jakarta, 2021.",
     "pmk72": "Menteri Keuangan Republik Indonesia, *Peraturan Menteri Keuangan Nomor 72 Tahun 2023 tentang Penyusutan "
              "Harta Berwujud dan/atau Amortisasi Harta Tak Berwujud untuk Keperluan Perpajakan*, Jakarta, 2023.",
-    "kepmen102": "Menteri Tenaga Kerja dan Transmigrasi Republik Indonesia, *Keputusan Menteri Nomor KEP.102/MEN/VI/2004 "
-                 "tentang Waktu Kerja Lembur dan Upah Kerja Lembur*, Jakarta, 2004.",
+    "pp35": "Pemerintah Republik Indonesia, *Peraturan Pemerintah Nomor 35 Tahun 2021 tentang Perjanjian Kerja Waktu "
+            "Tertentu, Alih Daya, Waktu Kerja dan Waktu Istirahat, dan Pemutusan Hubungan Kerja*, Lembaran Negara RI "
+            "Tahun 2021 Nomor 45.",
+    "permenlhk4": "Menteri Lingkungan Hidup dan Kehutanan Republik Indonesia, *Peraturan Menteri LHK Nomor 4 Tahun "
+                  "2021 tentang Daftar Usaha dan/atau Kegiatan yang Wajib Memiliki Analisis Mengenai Dampak Lingkungan "
+                  "Hidup, Upaya Pengelolaan Lingkungan Hidup dan Upaya Pemantauan Lingkungan Hidup atau Surat Pernyataan "
+                  "Kesanggupan Pengelolaan dan Pemantauan Lingkungan Hidup*, Berita Negara RI Tahun 2021 Nomor 267.",
+    "bi2026": "Pokja Kalkulator Hijau, *Kalkulator Hijau v2*, Bank Indonesia, Jakarta, Mei 2026, Lampiran 1. [Daring]. "
+              "Tersedia: https://www.bi.go.id/id/fungsi-utama/stabilitas-sistem-keuangan/Keuangan-Hijau/Documents/"
+              "Materi_Kalkulator_Hijau-2026.pdf (diakses 7 Des. 2026).",
     "osha": "U.S. Occupational Safety and Health Administration, \"Lead,\" 29 CFR 1910.1025. [Daring]. Tersedia: "
             "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1025 (diakses 6 Des. 2026).",
     "permenlhk6": "Menteri Lingkungan Hidup dan Kehutanan Republik Indonesia, *Peraturan Menteri LHK Nomor 6 Tahun 2021 "

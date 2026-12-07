@@ -127,8 +127,8 @@ ASUMSI = {
     "v_sel": (0.35, "V", "0,2-0,4 V, umumnya 0,35 V [@gb50919]"),
     "ce_er": (0.85, "fraksi", "efisiensi arus 80-85% di pabrik Tiongkok [@gb50919]"),
     "eta_rect": (0.95, "fraksi", "asumsi; efisiensi rectifier"),
-    "ef_grid": (0.87, "t CO2/MWh", "asumsi; faktor emisi jaringan Jawa-Bali yang lazim dikutip, belum "
-                "terverifikasi ke dokumen resmi"),
+    "ef_grid": (0.87, "t CO2/MWh", "Banten - Jamali 0,87 kgCO2e/kWh, data Faktor Emisi 2019 KESDM, combined "
+                "margin 50% OM + 50% BM [@bi2026]; emisi listrik tambahan terhadap L0 (gate-to-gate)"),
     # Ekonomi lintas level
     "p0": (0.55, "fraksi LME", "asumsi, belum ada kuotasi pembeli untuk REMIND. Lapak skrap AS membayar solder Sn-Pb "
            "bersih ~53-55% nilai Sn terkandung [@rockaway]; umpan REMIND lebih kotor (Al 10%, Cu 4,6%), jadi 55% "
@@ -157,8 +157,8 @@ ASUMSI = {
     "s2_daya_kw": (100, "kW", "spesifikasi penjual unit Pb-Sn 5-10 t/hari [@chmm]"),
     "s2_jam_panas": (6, "jam", "asumsi; pemanasan dari dingin ke suhu operasi pada daya penuh (rentang 4-10 jam)"),
     "s2_kru_bersama": (0, "0/1", "skenario: 1 = S2 dijalankan operator L1 dengan lembur, tanpa 2 operator tetap"),
-    "jam_kerja_bulan": (173, "jam", "upah sejam = 1/173 upah sebulan [@kepmen102]"),
-    "faktor_lembur": (2.0, "x", "jam lembur ke-1 1,5x, berikutnya 2x [@kepmen102]"),
+    "jam_kerja_bulan": (173, "jam", "upah sejam = 1/173 upah sebulan, PP 35/2021 Pasal 32 [@pp35]"),
+    "faktor_lembur": (2.0, "x", "jam lembur ke-1 1,5x, berikutnya 2x, PP 35/2021 Pasal 31 [@pp35]"),
 }
 
 # Parameter per level produk. Semua asumsi tim kecuali disebut lain.
@@ -1058,7 +1058,11 @@ def laporan():
              f"lembur US${n(kk['lembur'])}/th) alih-alih 2 operator tetap. NPV L2 "
              f"US${n(tea(p, 'L2', s)['npv'] / 1e6, 2)} → {n(tea(pk, 'L2', s)['npv'] / 1e6, 2)} juta, L3 "
              f"US${n(tea(p, 'L3', s)['npv'] / 1e6, 2)} → {n(tea(pk, 'L3', s)['npv'] / 1e6, 2)} juta. Base case tetap "
-             f"memakai 2 operator tetap S2 karena tungku vakum bersuhu ~{n(t_operasi(p) - 273.15)} °C dan uap Pb butuh operator terlatih K3.\n")
+             f"memakai 2 operator tetap S2 karena tungku vakum bersuhu ~{n(t_operasi(p) - 273.15)} °C dan uap Pb butuh operator terlatih K3. "
+             f"Skenario kru bersama hanya pembanding: satu kampanye ~{n(p['s2_jam_panas'] + kk['jam_jalan'], 1)} jam "
+             "melampaui batas lembur 4 jam/hari dan 18 jam/minggu (PP 35/2021 Pasal 26 [@pp35]). Pada base case "
+             "kedua operator S2 hadir bersama selama distilasi, pemanenan, dan pembersihan kondensor; pemanasan "
+             "berjalan otomatis dengan alarm jarak jauh, dan tidak ada kerja sendirian di tungku (Lampiran K).\n")
     rows = []
     for sk in (7.5, 15, 30, 60):
         k2 = kampanye(p, neraca(p, sk))
@@ -1069,15 +1073,20 @@ def laporan():
              f"CAPEX tambahan untuk S2 (belum dihitung sebagai pendapatan).\n")
 
     L.append(f"## 5. Tekno-ekonomi base case ({n(s, 1)} t solder/bulan, p0 = {pct(p['p0'], 0)})\n")
-    rows = []
+    biaya, hasil = [], []
     for lv in LEVEL:
         r = tea(p, lv, s)
-        rows.append((lv, pct(r["rec_sn"]), n(r["capex"]), n(r["wc"]), n(r["pend"] - r["pend_0"]), n(r["opex"]),
-                     n(r["dcf"]), n(r["npv_sebelum_pajak"]), n(r["npv"]), pct(irr(r["cf"]), 0), n(r["payback"], 1),
-                     n(r["opex_per_kg"], 2), n(r["biaya_level_per_kg"], 2)))
-    L.append(tabel(["Level", "Recovery Sn", "CAPEX (US$)", "Modal kerja (US$)", "ΔPendapatan (US$/th)",
-                    "OPEX (US$/th)", "ΔEBITDA (US$/th)", "NPV₁₀ sebelum pajak (US$)", "NPV₁₀ setelah pajak (US$)",
-                    "IRR setelah pajak", "Payback (th)", "OPEX/kg Sn (US$)", "Biaya terlevelisasi/kg Sn (US$)"], rows))
+        rb = lambda x: n(x / 1e3)
+        biaya.append((lv, pct(r["rec_sn"]), rb(r["capex"]), rb(r["wc"]), rb(r["pend"] - r["pend_0"]), rb(r["opex"]),
+                      rb(r["dcf"])))
+        hasil.append((lv, rb(r["npv_sebelum_pajak"]), rb(r["npv"]), pct(irr(r["cf"]), 0), n(r["payback"], 1),
+                      n(r["opex_per_kg"], 2), n(r["biaya_level_per_kg"], 2)))
+    L.append("**Biaya dan pendapatan** (US$ ribu):\n")
+    L.append(tabel(["Level", "Perolehan Sn", "CAPEX", "Modal kerja", "ΔPendapatan per tahun", "OPEX per tahun",
+                    "ΔEBITDA per tahun"], biaya))
+    L.append("\n**Hasil kelayakan** (NPV dalam US$ ribu, biaya per kg Sn dalam US$):\n")
+    L.append(tabel(["Level", "NPV₁₀ sebelum pajak", "NPV₁₀ setelah pajak", "IRR setelah pajak", "Payback (th)",
+                    "OPEX per kg Sn", "Biaya terlevelisasi per kg Sn"], hasil))
     L.append(f"\nSetelah pajak: PPh {pct(p['pajak'], 0)}, susut garis lurus {p['susut_tahun']} tahun (nilai buku sisa "
              f"dibebankan di tahun {p['umur']}), modal kerja "
              f"{n(p['modal_kerja_bulan'], 0)} bulan pendapatan L0 (keluar tahun 0, pulih tahun {p['umur']}). "

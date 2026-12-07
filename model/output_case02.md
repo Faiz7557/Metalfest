@@ -61,7 +61,7 @@
 | v_sel | 0,35 | V | 0,2-0,4 V, umumnya 0,35 V [@gb50919] |
 | ce_er | 0,85 | fraksi | efisiensi arus 80-85% di pabrik Tiongkok [@gb50919] |
 | eta_rect | 0,95 | fraksi | asumsi; efisiensi rectifier |
-| ef_grid | 0,87 | t CO2/MWh | asumsi; faktor emisi jaringan Jawa-Bali yang lazim dikutip, belum terverifikasi ke dokumen resmi |
+| ef_grid | 0,87 | t CO2/MWh | Banten - Jamali 0,87 kgCO2e/kWh, data Faktor Emisi 2019 KESDM, combined margin 50% OM + 50% BM [@bi2026]; emisi listrik tambahan terhadap L0 (gate-to-gate) |
 | p0 | 0,55 | fraksi LME | asumsi, belum ada kuotasi pembeli untuk REMIND. Lapak skrap AS membayar solder Sn-Pb bersih ~53-55% nilai Sn terkandung [@rockaway]; umpan REMIND lebih kotor (Al 10%, Cu 4,6%), jadi 55% cenderung batas atas. Rentang 40-90% di Monte Carlo agar mencakup kemungkinan REMIND sudah menerima di atas ambang kelayakan |
 | d_pay | 0 | poin | geser payable Sn semua level bersama (tornado) |
 | d_pay_L1 | 0 | poin | geser payable Sn L1 saja (Monte Carlo, acak bebas per level) |
@@ -81,8 +81,8 @@
 | s2_daya_kw | 100 | kW | spesifikasi penjual unit Pb-Sn 5-10 t/hari [@chmm] |
 | s2_jam_panas | 6 | jam | asumsi; pemanasan dari dingin ke suhu operasi pada daya penuh (rentang 4-10 jam) |
 | s2_kru_bersama | 0 | 0/1 | skenario: 1 = S2 dijalankan operator L1 dengan lembur, tanpa 2 operator tetap |
-| jam_kerja_bulan | 173 | jam | upah sejam = 1/173 upah sebulan [@kepmen102] |
-| faktor_lembur | 2 | x | jam lembur ke-1 1,5x, berikutnya 2x [@kepmen102] |
+| jam_kerja_bulan | 173 | jam | upah sejam = 1/173 upah sebulan, PP 35/2021 Pasal 32 [@pp35] |
+| faktor_lembur | 2 | x | jam lembur ke-1 1,5x, berikutnya 2x, PP 35/2021 Pasal 31 [@pp35] |
 
 | Level | Produk | Payable Sn | Payable Pb | CAPEX kumulatif (US$) | Operator | Supervisor | Lab + K3 + B3 (US$/th) | OPEX variabel (US$/t umpan) |
 |---|---|---|---|---|---|---|---|---|
@@ -219,7 +219,7 @@ Menahan tungku tetap panas di antara kampanye lebih boros: daya tahan ~30% × 10
 |---|---|---|---|---|---|---|
 | Biaya (US$/th) | 4.822 | 3.070 | 2.779 | 2.852 | 3.073 | 3.366 |
 
-Kurva datar di sekitar optimum: 2–4 kampanye/bulan berbeda ≤ US$291/th, jadi jadwal bisa mengikuti shift kerja. Skenario kru bersama: S2 dijalankan operator L1 dengan lembur (2 kampanye/bulan, lembur US$2.762/th) alih-alih 2 operator tetap. NPV L2 US$0,67 → 0,69 juta, L3 US$0,35 → 0,37 juta. Base case tetap memakai 2 operator tetap S2 karena tungku vakum bersuhu ~982 °C dan uap Pb butuh operator terlatih K3.
+Kurva datar di sekitar optimum: 2–4 kampanye/bulan berbeda ≤ US$291/th, jadi jadwal bisa mengikuti shift kerja. Skenario kru bersama: S2 dijalankan operator L1 dengan lembur (2 kampanye/bulan, lembur US$2.762/th) alih-alih 2 operator tetap. NPV L2 US$0,67 → 0,69 juta, L3 US$0,35 → 0,37 juta. Base case tetap memakai 2 operator tetap S2 karena tungku vakum bersuhu ~982 °C dan uap Pb butuh operator terlatih K3. Skenario kru bersama hanya pembanding: satu kampanye ~16,8 jam melampaui batas lembur 4 jam/hari dan 18 jam/minggu (PP 35/2021 Pasal 26 [@pp35]). Pada base case kedua operator S2 hadir bersama selama distilasi, pemanenan, dan pembersihan kondensor; pemanasan berjalan otomatis dengan alarm jarak jauh, dan tidak ada kerja sendirian di tungku (Lampiran K).
 
 | t solder/bulan | Utilisasi tungku | Kampanye/bulan | Jam distilasi/kampanye |
 |---|---|---|---|
@@ -232,11 +232,21 @@ Tungku 6 t/hari baru jenuh pada ~252 t solder/bulan. Kapasitas menganggur >90% p
 
 ## 5. Tekno-ekonomi base case (7,5 t solder/bulan, p0 = 55%)
 
-| Level | Recovery Sn | CAPEX (US$) | Modal kerja (US$) | ΔPendapatan (US$/th) | OPEX (US$/th) | ΔEBITDA (US$/th) | NPV₁₀ sebelum pajak (US$) | NPV₁₀ setelah pajak (US$) | IRR setelah pajak | Payback (th) | OPEX/kg Sn (US$) | Biaya terlevelisasi/kg Sn (US$) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| L1 | 79,1% | 132.500 | 73.048 | 266.687 | 73.956 | 192.732 | 956.476 | 614.074 | 60% | 1,8 | 2,39 | 3,15 |
-| L2 | 78,5% | 332.500 | 85.223 | 363.824 | 105.500 | 258.324 | 1.127.086 | 665.920 | 39% | 2,7 | 3,44 | 5,36 |
-| L3 | 76,5% | 632.500 | 85.223 | 414.861 | 164.333 | 250.528 | 783.042 | 348.923 | 21% | 4,2 | 5,50 | 9,25 |
+**Biaya dan pendapatan** (US$ ribu):
+
+| Level | Perolehan Sn | CAPEX | Modal kerja | ΔPendapatan per tahun | OPEX per tahun | ΔEBITDA per tahun |
+|---|---|---|---|---|---|---|
+| L1 | 79,1% | 132 | 73 | 267 | 74 | 193 |
+| L2 | 78,5% | 332 | 85 | 364 | 106 | 258 |
+| L3 | 76,5% | 632 | 85 | 415 | 164 | 251 |
+
+**Hasil kelayakan** (NPV dalam US$ ribu, biaya per kg Sn dalam US$):
+
+| Level | NPV₁₀ sebelum pajak | NPV₁₀ setelah pajak | IRR setelah pajak | Payback (th) | OPEX per kg Sn | Biaya terlevelisasi per kg Sn |
+|---|---|---|---|---|---|---|
+| L1 | 956 | 614 | 60% | 1,8 | 2,39 | 3,15 |
+| L2 | 1.127 | 666 | 39% | 2,7 | 3,44 | 5,36 |
+| L3 | 783 | 349 | 21% | 4,2 | 5,50 | 9,25 |
 
 Setelah pajak: PPh 22%, susut garis lurus 16 tahun (nilai buku sisa dibebankan di tahun 10), modal kerja 1 bulan pendapatan L0 (keluar tahun 0, pulih tahun 10). Analisis inkremental: rugi fiskal tahun awal dianggap mengurangi pajak grup REMIND. Semua NPV di §6–§10 adalah NPV setelah pajak.
 
