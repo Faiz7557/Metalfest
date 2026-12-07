@@ -34,7 +34,7 @@ Urutan prioritas mengikuti nilai informasi (EVPPI, Lampiran I). Nilai informasi 
 
 | Prioritas | Data | Nilai di model | Cara memperoleh | Alasan |
 |---|---|---|---|---|
-| 1 | p0 dan *payable* paduan L1 dari pembeli yang sama | p0 {=p0}, L1 {=pay_l1} (asumsi) | Penawaran tertulis 2–3 pembeli berizin untuk solder kasar dan paduan | EVPPI p0 US${=evppi_p0} ribu; indeks Sobol {=sobol_p0} untuk NPV L2; selisihnya menentukan G0 |
+| 1 | p0 dan *payable* paduan L1 dari pembeli yang sama | p0 {=p0}, L1 {=pay_l1} (asumsi) | Penawaran tertulis 2–3 pembeli berizin untuk solder kasar dan paduan | p0 cukup dari salinan faktur; *payable* paduan memberi EVPPI terbesar pada {=skala_real} t (Lampiran I); keduanya masuk uji gabungan G0 |
 | 2 | Skala: porsi *board* TV di umpan REMIND dan yield solder per ton board | ≤{=skala_real} t/bulan (batas atas); 2,5% (brief) | Neraca massa satu bulan di lini pembongkaran | Di bawah {=skala_min_l1} t/bulan tidak ada level layak; titik silang {=x12} dan {=x23} t/bulan |
 | 3 | Selisih *payable* crude tin terhadap paduan L1 | {=pay_l2} vs {=pay_l1} (asumsi) | Penawaran tertulis untuk kedua produk | Menentukan G1 (impas {=impas_pay} poin pada {=skala} t) |
 | 4 | Ag, Sb, Bi, As di solder | Ag 0,02% (inferensi); Sb, Bi, As belum diukur | ICP-OES, 3 sampel dari lot berbeda | Ag menentukan G2 dan nilai informasinya terbesar kedua pada 30 t; As dan Sb juga menentukan risiko arsin/stibin (Lampiran K) |

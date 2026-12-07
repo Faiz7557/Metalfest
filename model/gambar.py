@@ -120,7 +120,7 @@ def peta_keputusan(p):
             ly = sum(y for _, y in sel) / len(sel) if lv == "L0" else 40
             ax.text(10 ** (sum(x for x, _ in sel) / len(sel)), ly, lv,
                     ha="center", va="center", fontsize=9, weight="bold", color="#ffffff" if c >= 2 else TEKS)
-    for sk, lab, dy in ((m.S_REAL, f"realistis\n{angka(m.S_REAL, 'g')} t", -9), (7.5, f"brief\n{angka(7.5, 'g')} t", 7)):
+    for sk, lab, dy in ((m.S_REAL, f"historis\n{angka(m.S_REAL, 'g')} t", -9), (7.5, f"brief\n{angka(7.5, 'g')} t", 7)):
         ax.plot(sk, p["p0"] * 100, "o", ms=5, mfc="#ffffff", mec=TEKS, mew=1.1)
         ax.text(sk, p["p0"] * 100 + dy, lab, ha="center", va="center", fontsize=7, linespacing=1.0,
                 bbox=dict(boxstyle="round,pad=0.15", fc="#ffffff", ec="none", alpha=0.85))
@@ -333,7 +333,7 @@ def pemulihan_dross(p):
     a1.set_xlabel("% Sn umpan ke crude tin", fontsize=7)
     _gaya(a1, "(a) Recovery Sn L2")
     for ax, (s, lv), judul in ((a2, (7.5, "L2"), f"(b) NPV L2, skala brief {angka(7.5, 'g')} t/bulan"),
-                               (a3, (m.S_REAL, "L1"), f"(c) NPV L1, skala realistis {angka(m.S_REAL, 'g')} t/bulan")):
+                               (a3, (m.S_REAL, "L1"), f"(c) NPV L1, laju historis {angka(m.S_REAL, 'g')} t/bulan")):
         for y, (sk, _) in zip(ys, SKENARIO):
             for d, dy, c in ((0, 0.17, DIJUAL), (1, -0.17, B3)):
                 v = npv[(sk, s, lv, d)]
