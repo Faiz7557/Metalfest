@@ -1,6 +1,6 @@
 # Waterfall perubahan model Case 02 (7,5 t solder/bulan)
 
-> Dihasilkan `model/waterfall.py`. Perubahan diterapkan kumulatif, satu per langkah. Langkah 0 mereproduksi model lama (commit c14cef4), langkah 10 sama dengan `output_case02.md` sekarang (keduanya dijaga assert). Langkah 1-7 mengubah base case; langkah 8-10 hanya sebaran Monte Carlo. NPV setelah pajak, US$ juta; MC = Monte Carlo 10.000 iterasi, seed 42.
+> Dihasilkan `model/waterfall.py`. Perubahan diterapkan kumulatif, satu per langkah. Langkah 0 mereproduksi model lama (commit c14cef4), langkah 13 sama dengan `output_case02.md` sekarang (keduanya dijaga assert). Langkah 1-7 mengubah base case; langkah 8-13 hanya sebaran Monte Carlo dan kopel S2 (base case tetap). NPV setelah pajak, US$ juta; MC = Monte Carlo 10.000 iterasi, seed 42.
 
 | Langkah | Rec. Sn L2 | NPV L1 | NPV L2 | NPV L3 | Terbaik | Ambang p0 L2 | Silang L1-L2 (t) | Silang L2-L3 (t) | MC: L1 terbaik | MC: L2 terbaik | MC: L3 terbaik | MC: L0 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,9 +15,11 @@
 | 7b. Kredit dross dikalibrasi ke harga lapak US$2,4/kg (riset) | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 34% | 24% | 3% | 39% |
 | 8. MC: payable acak bebas per level (A3) | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 33% | 27% | 3% | 37% |
 | 9. MC: p0 40-90% (A5) | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 24% | 20% | 2% | 53% |
-| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3); tanpa unit pemulihan dross | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 26% | 13% | 3% | 59% |
-| 11a. Dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) = rute usulan = model sekarang | 78,5% | 0,61 | 0,67 | 0,35 | L2 | 65,4% | 6,3 | 76,8 | 33% | 24% | 6% | 37% |
-| 11b. Alternatif dari 10: pemulihan dross skenario b (natrium sulfida) | 81,1% | 0,70 | 0,77 | 0,45 | L2 | 67,0% | 6,1 | 72,5 | 34% | 26% | 8% | 33% |
+| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3); tanpa unit pemulihan dross | 69,5% | 0,18 | 0,20 | -0,13 | L2 | 58,2% | 7,0 | 93,9 | 26% | 13% | 3% | 58% |
+| 11a. Dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) = rute usulan | 78,5% | 0,61 | 0,67 | 0,35 | L2 | 65,4% | 6,3 | 76,8 | 33% | 23% | 7% | 37% |
+| 11b. Alternatif dari 10: pemulihan dross skenario b (natrium sulfida) | 81,1% | 0,70 | 0,77 | 0,45 | L2 | 67,0% | 6,1 | 72,5 | 33% | 26% | 8% | 33% |
+| 12. Dari 11a: MC pemulihan dross 40-90%, CAPEX pemisah, payable L1 55-90% (juri ronde 2) | 78,5% | 0,61 | 0,67 | 0,35 | L2 | 65,4% | 6,3 | 76,8 | 12% | 37% | 7% | 44% |
+| 13. Kopel S2: suhu dari tekanan, batas tungku 1.200 °C, Sn kondensat naik dengan suhu; MC tekanan 1-30 Pa = model sekarang | 78,5% | 0,61 | 0,67 | 0,35 | L2 | 65,4% | 6,3 | 76,8 | 15% | 31% | 8% | 46% |
 
 ## Kontribusi tiap langkah terhadap NPV L2
 
@@ -33,9 +35,11 @@
 | 7b. Kredit dross dikalibrasi ke harga lapak US$2,4/kg (riset) | -0,53 | -4 | 23 |
 | 8. MC: payable acak bebas per level (A3) | 0,00 | 3 | -2 |
 | 9. MC: p0 40-90% (A5) | 0,00 | -7 | 16 |
-| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3); tanpa unit pemulihan dross | 0,00 | -8 | 5 |
-| 11a. Dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) = rute usulan = model sekarang | 0,47 | 11 | -22 |
-| 11b. Alternatif dari 10: pemulihan dross skenario b (natrium sulfida) | 0,56 | 14 | -26 |
+| 10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3); tanpa unit pemulihan dross | 0,00 | -7 | 5 |
+| 11a. Dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) = rute usulan | 0,47 | 10 | -21 |
+| 11b. Alternatif dari 10: pemulihan dross skenario b (natrium sulfida) | 0,56 | 13 | -25 |
+| 12. Dari 11a: MC pemulihan dross 40-90%, CAPEX pemisah, payable L1 55-90% (juri ronde 2) | 0,00 | 14 | 7 |
+| 13. Kopel S2: suhu dari tekanan, batas tungku 1.200 °C, Sn kondensat naik dengan suhu; MC tekanan 1-30 Pa = model sekarang | 0,00 | -6 | 2 |
 
 ## Cek silang terhadap hitungan juri (model lama)
 
@@ -62,5 +66,7 @@
 4. **Skala dan potongan Pb (langkah 6-7) tidak mengubah apa pun pada 7,5 t,** karena keduanya bernilai netral di basis. Skala hanya menggeser titik silang L2-L3 menjauh. Pada varian apa pun titik silang itu ≥28 t solder/bulan, jauh di atas skala brief, sehingga L3 tidak relevan untuk REMIND sekarang.
 5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 37% ke 59%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 59% mencerminkan pilihan sebaran, bukan temuan tentang proses.
 6. **Pemulihan logam dari dross (11a, 11b) memulihkan sebagian besar kelayakan.** Pemisahan solder-dross 80% (US 6.666.370) menaikkan NPV L2 ke US$0,67 juta. Perlakuan natrium sulfida (US 4.033.761) menaikkan ke US$0,77 juta. Pada skala realistis 4,4 t, L1 kembali layak dengan ambang p0 61-63%, bahkan bila dross akhirnya diperlakukan sebagai limbah B3 (59-61%). CAPEX skenario b masih asumsi tim.
+8. **Mengacak asumsi kebaruan (langkah 12) menggeser peluang dari L1 ke L2 dan L0.** Payable paduan L1 kini 55-90% (batas bawah = harga lapak solder bersih), pemulihan pemisah dross 40-90%, dan CAPEX pemisah 0,5-2x. Peluang L1 terbaik turun dari 33% ke 12%, L2 naik dari 23% ke 37%, L0 naik dari 37% ke 44%. Base case tidak berubah; yang berubah adalah seberapa yakin rekomendasinya.
+9. **Kopel S2 (langkah 13) hampir tidak mengubah keputusan.** Tungku 10 Pa mencapai Pb 1% bila suhu dinaikkan ke ~1.146 °C (masih di bawah batas tungku 1.200 °C); biayanya energi dan sedikit Sn tambahan di kondensat. NPV L2 baru turun di bawah L1 di atas ~27 Pa. Bila tungku 10 Pa dijalankan pada 982 °C tanpa menaikkan suhu, Pb crude 5,5% dan L2 kalah dari L1: suhu operasi, bukan tekanan semata, yang menentukan.
 7. **Implementasi cocok dengan hitungan juri.** Payable acak bebas memberi 62% (juri 62%). Eksponen CAPEX 0,6 memberi silang L2-L3 36,2 t (juri 36-38 t).
 

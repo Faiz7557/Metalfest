@@ -11,7 +11,7 @@ BASE_BARU = m.base
 SEBARAN_BARU = dict(m.SEBARAN)
 
 # Parameter model lama (commit c14cef4) yang berbeda dari base sekarang.
-LAMA = dict(s2_p=2.0, s2_dt_industri=255, eta_vdf=0.29, s1_cu_ke_cu6sn5=0.80, s1_terbawa=0.0,
+LAMA = dict(s2_kopel=0, s2_p=2.0, s2_dt_industri=255, eta_vdf=0.29, s1_cu_ke_cu6sn5=0.80, s1_terbawa=0.0,
             s1_sn_per_lain=0.0, ramp=0, eksp_capex=0.0, eksp_operator=0.0, pen_pb=0.0, pay_dross_sn=0.40, s1_pulih_skenario=0)
 # Sebaran Monte Carlo lama, urutan kunci sama (menentukan urutan bilangan acak, seed 42).
 SEBARAN_LAMA = {
@@ -71,11 +71,21 @@ seb = sebaran_payable_bebas(seb)
 LANGKAH.append(("8. MC: payable acak bebas per level (A3)", dict(p), dict(seb)))
 seb = ganti(seb, p0=(0.40, 0.55, 0.90))
 LANGKAH.append(("9. MC: p0 40-90% (A5)", dict(p), dict(seb)))
-LANGKAH.append(("10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3); tanpa unit pemulihan dross", dict(s1_pulih_skenario=0), SEBARAN_BARU))
-LANGKAH.append(("11a. Dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) = rute usulan = model sekarang",
-                {}, SEBARAN_BARU))
+# Sebaran langkah 4 (sebelum juri ronde 2): payable L1 sempit, pemulihan dross dan tekanan S2 tidak diacak.
+SEBARAN_L4 = ganti(SEBARAN_BARU, d_pay_L1=(-0.05, 0.0, 0.03), s1_pulih_a=None, capex_pulih_a=None, s2_p=None,
+                   s2_sn_kondensat=(0.0005, 0.0073, 0.011))
+SEBARAN_L4 = {k: v for k, v in SEBARAN_L4.items()} | {"s1_dross_pulih": (0.2, 0.4, 0.7)}
+SEBARAN_L5A = ganti(SEBARAN_BARU, s2_p=None, s2_sn_kondensat=(0.0005, 0.0073, 0.011))
+LANGKAH.append(("10. MC: CAPEX 0,5-2x, rentang baru lain (B10, B3); tanpa unit pemulihan dross",
+                dict(s1_pulih_skenario=0, s2_kopel=0), SEBARAN_L4))
+LANGKAH.append(("11a. Dari 10: pemulihan dross skenario a (pemisahan solder-dross 80%) = rute usulan",
+                dict(s2_kopel=0), SEBARAN_L4))
 LANGKAH.append(("11b. Alternatif dari 10: pemulihan dross skenario b (natrium sulfida)",
-                dict(s1_pulih_skenario=2), SEBARAN_BARU))
+                dict(s1_pulih_skenario=2, s2_kopel=0), SEBARAN_L4))
+LANGKAH.append(("12. Dari 11a: MC pemulihan dross 40-90%, CAPEX pemisah, payable L1 55-90% (juri ronde 2)",
+                dict(s2_kopel=0), SEBARAN_L5A))
+LANGKAH.append(("13. Kopel S2: suhu dari tekanan, batas tungku 1.200 °C, Sn kondensat naik dengan suhu; MC tekanan "
+                "1-30 Pa = model sekarang", {}, SEBARAN_BARU))
 
 
 TEMUAN = """
@@ -88,6 +98,8 @@ TEMUAN = """
 4. **Skala dan potongan Pb (langkah 6-7) tidak mengubah apa pun pada 7,5 t,** karena keduanya bernilai netral di basis. Skala hanya menggeser titik silang L2-L3 menjauh. Pada varian apa pun titik silang itu ≥28 t solder/bulan, jauh di atas skala brief, sehingga L3 tidak relevan untuk REMIND sekarang.
 5. **Perubahan sebaran Monte Carlo (langkah 9-10) menaikkan peluang L0 dari 37% ke 59%.** Kenaikan ini datang dari batas atas p0 90% dan CAPEX 2× yang dipilih tim. Angka 59% mencerminkan pilihan sebaran, bukan temuan tentang proses.
 6. **Pemulihan logam dari dross (11a, 11b) memulihkan sebagian besar kelayakan.** Pemisahan solder-dross 80% (US 6.666.370) menaikkan NPV L2 ke US$0,67 juta. Perlakuan natrium sulfida (US 4.033.761) menaikkan ke US$0,77 juta. Pada skala realistis 4,4 t, L1 kembali layak dengan ambang p0 61-63%, bahkan bila dross akhirnya diperlakukan sebagai limbah B3 (59-61%). CAPEX skenario b masih asumsi tim.
+8. **Mengacak asumsi kebaruan (langkah 12) menggeser peluang dari L1 ke L2 dan L0.** Payable paduan L1 kini 55-90% (batas bawah = harga lapak solder bersih), pemulihan pemisah dross 40-90%, dan CAPEX pemisah 0,5-2x. Peluang L1 terbaik turun dari 33% ke 12%, L2 naik dari 23% ke 37%, L0 naik dari 37% ke 44%. Base case tidak berubah; yang berubah adalah seberapa yakin rekomendasinya.
+9. **Kopel S2 (langkah 13) hampir tidak mengubah keputusan.** Tungku 10 Pa mencapai Pb 1% bila suhu dinaikkan ke ~1.146 °C (masih di bawah batas tungku 1.200 °C); biayanya energi dan sedikit Sn tambahan di kondensat. NPV L2 baru turun di bawah L1 di atas ~27 Pa. Bila tungku 10 Pa dijalankan pada 982 °C tanpa menaikkan suhu, Pb crude 5,5% dan L2 kalah dari L1: suhu operasi, bukan tekanan semata, yang menentukan.
 7. **Implementasi cocok dengan hitungan juri.** Payable acak bebas memberi 62% (juri 62%). Eksponen CAPEX 0,6 memberi silang L2-L3 36,2 t (juri 36-38 t).
 """
 
@@ -123,6 +135,7 @@ def main():
     akhir = hasil[i10][1]
     assert abs(hasil[i10 + 1][1]["npv"]["L2"] - m.tea(BASE_BARU(), "L2", 7.5)["npv"]) < 1, hasil[i10 + 1]
     assert hasil[i10 - 1][1]["npv"] == akhir["npv"], "langkah 9 dan 10 harus berbeda hanya di sebaran MC"
+    assert hasil[-1][1]["npv"] == hasil[i10 + 1][1]["npv"], "langkah 12-13 hanya mengubah sebaran MC dan kopel S2"
 
     # Cek silang angka juri, keduanya terhadap model lama
     j1 = ukur(LAMA, sebaran_payable_bebas(SEBARAN_LAMA))["best"]
@@ -138,8 +151,9 @@ def main():
 
     L = ["# Waterfall perubahan model Case 02 (7,5 t solder/bulan)\n",
          "> Dihasilkan `model/waterfall.py`. Perubahan diterapkan kumulatif, satu per langkah. Langkah 0 "
-         "mereproduksi model lama (commit c14cef4), langkah 10 sama dengan `output_case02.md` sekarang (keduanya "
-         "dijaga assert). Langkah 1-7 mengubah base case; langkah 8-10 hanya sebaran Monte Carlo. "
+         "mereproduksi model lama (commit c14cef4), langkah 13 sama dengan `output_case02.md` sekarang (keduanya "
+         "dijaga assert). Langkah 1-7 mengubah base case; langkah 8-13 hanya sebaran Monte Carlo dan kopel S2 "
+         "(base case tetap). "
          "NPV setelah pajak, US$ juta; MC = Monte Carlo 10.000 iterasi, seed 42.\n",
          "| Langkah | Rec. Sn L2 | NPV L1 | NPV L2 | NPV L3 | Terbaik | Ambang p0 L2 | Silang L1-L2 (t) | "
          "Silang L2-L3 (t) | MC: L1 terbaik | MC: L2 terbaik | MC: L3 terbaik | MC: L0 |",
@@ -154,6 +168,8 @@ def main():
     for (lab, h), (_, g) in zip(hasil[1:], hasil):
         if lab.startswith("11"):   # alternatif: dibandingkan dengan langkah 10, bukan baris sebelumnya
             g = akhir
+        if lab.startswith("12"):   # lanjut dari 11a, bukan dari alternatif 11b
+            g = hasil[i10 + 1][1]
         L.append(f"| {lab} | {f((h['npv']['L2'] - g['npv']['L2']) / 1e6)} | "
                  f"{f((h['best']['L2'] - g['best']['L2']) * 100, 0)} | {f((h['best']['L0'] - g['best']['L0']) * 100, 0)} |")
     L.append("\n## Cek silang terhadap hitungan juri (model lama)\n")

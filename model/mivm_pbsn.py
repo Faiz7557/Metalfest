@@ -93,12 +93,15 @@ def w_residu(T, p_pa):
 
     0 bila T melebihi titik didih Sn murni pada p_pa (residu ikut menguap).
     """
-    if t_didih(1e-12, p_pa) <= T:
+    def p_gelembung(x):
+        gp, gs = gamma(x, T)
+        return x * gp * p_sat("pb", T) + (1 - x) * gs * p_sat("sn", T)
+    if p_gelembung(1e-12) >= p_pa:
         return 0.0
-    lo, hi = 1e-12, 1.0                 # t_didih turun bila x_Pb naik
+    lo, hi = 1e-12, 1.0                 # pada T tetap tekanan gelembung naik bila x_Pb naik
     for _ in range(200):
         mid = math.sqrt(lo * hi)
-        lo, hi = (mid, hi) if t_didih(mid, p_pa) > T else (lo, mid)
+        lo, hi = (mid, hi) if p_gelembung(mid) < p_pa else (lo, mid)
     return w_dari_x(math.sqrt(lo * hi))
 
 

@@ -16,6 +16,7 @@ ponytail: Ag dimodelkan sebagai skenario (tidak diukur di brief); Sb/Bi/As hanya
 sebagai batas toleransi spesifikasi, belum dilacak di neraca. Lacak bila hasil assay ICP tersedia.
 """
 import contextlib
+import functools
 import math
 import random
 import statistics
@@ -101,14 +102,20 @@ ASUMSI = {
                      "dross lapak berupa oksida, dross S1 kaya Cu6Sn5. Rentang 0-40% di Monte Carlo"),
     # S2 distilasi vakum 950-1.100 C, 1-20 Pa
     "s2_sn_kondensat": (0.0073, "fraksi massa", "industri tahap 1 (20 t, 0,5 Pa, 1.100-1.150 C): 0,61-0,85% Sn di kondensat Pb [@cn827]; "
-                        "eksperimen lab 0,085-0,35% pada 1.173-1.273 K dan 20 Pa [@kong2012]"),
+                        "eksperimen lab 0,085-0,35% pada 1.173-1.273 K dan 20 Pa [@kong2012]. Dipakai sebagai batas bawah "
+                        "(percikan); di atas 1.125 C naik sebanding rasio tekanan uap Sn/Pb"),
     "s2_pb_di_crude": (0.01, "fraksi massa", "target; titik industri Metallo [@us938]: crude Sn ~1% Pb pada "
-                       "982 C dan 1,2 Pa; rentang paten 0,6-10%. MIVM kesetimbangan memberi 0,65% di titik itu"),
+                       "982 C dan 1,2 Pa; rentang paten 0,6-10%. MIVM kesetimbangan memberi 0,65% di titik itu. Bila suhu yang "
+                       "dibutuhkan melebihi s2_t_maks, Pb = kesetimbangan MIVM pada (s2_t_maks - s2_dt_industri)"),
     "s2_dt_industri": (29, "K", "titik desain = titik industri Metallo 982 C, 1,2 Pa [@us938], yaitu suhu "
                        "kesetimbangan MIVM untuk 1% Pb (953 C) + 29 K. Koreksi 185-323 K dari paten paduan ber-Sb [@cn827] ("
                        "Sb 6-13%) hanya dipakai sebagai batas atas Monte Carlo (§3b)"),
-    "s2_p": (1.2, "Pa", "titik industri Metallo [@us938]; tungku industri Tiongkok 0,1-0,5 Pa [@cn827; @jia2013]. "
-             "Tungku penjual 10-30 Pa [@chmm] tidak mencapai ini, karena itu rentang CAPEX dilebarkan"),
+    "s2_p": (1.2, "Pa", "spesifikasi desain = titik industri Metallo [@us938]; tungku industri Tiongkok 0,1-0,5 Pa "
+             "[@cn827; @jia2013]. Tungku penjual 10-30 Pa [@chmm] butuh suhu lebih tinggi untuk Pb 1%: energi dan Sn "
+             "di kondensat naik, dibatasi s2_t_maks. Rentang 1-30 Pa (log-seragam) di Monte Carlo"),
+    "s2_t_maks": (1473.15, "K", "suhu maksimum tungku penjual 1.200 C [@dming]"),
+    "s2_kopel": (1, "0/1", "1 = suhu S2 dibatasi tungku dan Sn kondensat naik dengan suhu; 0 = perilaku model lama "
+                 "(dipakai waterfall dan uji konsistensi)"),
     # S3 elektrorefining sulfat
     "s3_sn_ke_katoda": (0.975, "fraksi", "asumsi setelah anode scrap didaur ulang"),
     # Energi
@@ -247,7 +254,7 @@ def neraca(p, solder_t_bulan):
 
     # S2: Pb menguap ke kondensat berkadar Sn tertentu; sisanya crude tin dengan Pb = target.
     # Diselesaikan tertutup: Sn_k = w_k/(1-w_k) * Pb_k, Pb_crude = w_c/(1-w_c) * Sn_crude.
-    wk, wc = p["s2_sn_kondensat"], p["s2_pb_di_crude"]
+    _, wc, wk = s2_kondisi(p)
     rk, rc = wk / (1 - wk), wc / (1 - wc)
     pb_k = (paduan["pb"] - rc * paduan["sn"]) / (1 - rc * rk)
     kondensat = dict.fromkeys(EL, 0.0) | {"sn": rk * pb_k, "pb": pb_k}
@@ -290,9 +297,39 @@ def panas(e, t1, t2):
     return cs * (tm - t1) + hf + cl * (t2 - tm)
 
 
+T_REF_KONDENSAT = 1398.15   # K, titik ukur s2_sn_kondensat (1.100-1.150 C) [@cn827]
+
+
+def _rasio_uap(T):
+    return mivm.p_sat("sn", T) / mivm.p_sat("pb", T)
+
+
+@functools.lru_cache(maxsize=4096)
+def _s2(pb_target, p_pa, dt, t_maks, sn_ref, kopel):
+    t = mivm.t_untuk_target(pb_target, p_pa) + dt
+    if not kopel:
+        return t, pb_target, sn_ref
+    pb = pb_target
+    if t > t_maks:                       # tungku tidak sanggup: Pb crude = kesetimbangan pada suhu maksimum
+        t = t_maks
+        pb = max(pb_target, mivm.w_residu(t - dt, p_pa))
+    sn_k = min(0.5, sn_ref * max(1.0, _rasio_uap(t) / _rasio_uap(T_REF_KONDENSAT)))
+    return t, pb, sn_k
+
+
+def s2_kondisi(p):
+    """(suhu operasi K, Pb di crude tin, Sn di kondensat) pada tekanan s2_p.
+
+    Suhu = kesetimbangan MIVM untuk target Pb + ΔT industri, dibatasi suhu maksimum tungku. Sn di kondensat:
+    data industri sebagai batas bawah (percikan), naik sebanding rasio tekanan uap Sn/Pb di atas suhu titik ukurnya.
+    """
+    return _s2(p["s2_pb_di_crude"], p["s2_p"], p["s2_dt_industri"], p["s2_t_maks"], p["s2_sn_kondensat"],
+               int(p["s2_kopel"]))
+
+
 def t_operasi(p):
-    """Suhu operasi S2 realistis (K) = batas kesetimbangan MIVM + koreksi empiris dari data industri."""
-    return mivm.t_untuk_target(p["s2_pb_di_crude"], p["s2_p"]) + p["s2_dt_industri"]
+    """Suhu operasi S2 realistis (K) = batas kesetimbangan MIVM + koreksi empiris, dibatasi suhu tungku."""
+    return s2_kondisi(p)[0]
 
 
 def energi(p, nb, teori=False):
@@ -364,8 +401,13 @@ def opex_tetap(p, lv, s):
 
 def pay_sn_level(p, lv):
     """Payable Sn level: nilai dasar + geser bersama + geser level sendiri − potongan Pb crude tin (L2)."""
-    pot = p["pen_pb"] * max(0.0, p["s2_pb_di_crude"] * 100 - 1) / 100 if lv == "L2" else 0.0
-    return min(LEVEL[lv]["pay_sn"] + p["d_pay"] + p["d_pay_" + lv] - pot, 0.995)
+    return min(pay_sn_mentah(p, lv), 0.995)
+
+
+def pay_sn_mentah(p, lv):
+    """Payable Sn sebelum batas 99,5% (untuk menandai impas yang butuh payable mustahil)."""
+    pot = p["pen_pb"] * max(0.0, s2_kondisi(p)[1] * 100 - 1) / 100 if lv == "L2" else 0.0
+    return LEVEL[lv]["pay_sn"] + p["d_pay"] + p["d_pay_" + lv] - pot
 
 
 def nilai_kini(cf, r):
@@ -454,7 +496,54 @@ def selisih_pay_impas(p, s, lv_a="L1", lv_b="L2"):
     f = lambda d: tea(dict(p, **{k: d}), lv_b, s)["npv"] - tea(p, lv_a, s)["npv"]
     a, b = f(0.0), f(0.01)
     d = -a / (b - a) * 0.01
+    if pay_sn_mentah(dict(p, **{k: d}), lv_b) > 0.995:
+        return None                      # butuh payable di atas 99,5%: tidak tercapai
     return pay_sn_level(dict(p, **{k: d}), lv_b) - pay_sn_level(p, lv_a)
+
+
+def _bisek(f, lo, hi, n=60):
+    """Akar f pada [lo, hi]; f(lo) dan f(hi) berlawanan tanda."""
+    for _ in range(n):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(lo) * f(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
+
+
+def ambang_payable_l1(p, s):
+    """Payable Sn paduan L1 (fraksi LME) di mana NPV L1 = 0. NPV linear terhadap payable."""
+    f = lambda d: tea(dict(p, d_pay_L1=d), "L1", s)["npv"]
+    a, b = f(0.0), f(0.01)
+    return pay_sn_mentah(p, "L1") - a / (b - a) * 0.01
+
+
+def pulih_min(p, lv, s):
+    """Pemulihan pemisah dross minimum agar NPV level >= 0. 0 bila layak tanpa pemulihan; None bila tidak pernah."""
+    f = lambda r: tea(dict(p, s1_pulih_a=r), lv, s)["npv"]
+    if f(0.0) >= 0:
+        return 0.0
+    if f(1.0) < 0:
+        return None
+    return _bisek(f, 0.0, 1.0)
+
+
+def tekanan_maks(p, s, hi=100.0):
+    """Tekanan S2 tertinggi (Pa) di mana NPV L2 masih >= NPV L1. None bila L2 sudah kalah pada 1 Pa; hi bila tidak pernah."""
+    f = lambda lp: tea(dict(p, s2_p=10 ** lp), "L2", s)["npv"] - tea(dict(p, s2_p=10 ** lp), "L1", s)["npv"]
+    if f(0.0) < 0:
+        return None
+    if f(math.log10(hi)) >= 0:
+        return hi
+    return 10 ** _bisek(f, 0.0, math.log10(hi))
+
+
+def skala_min(p, lv, lo=0.3, hi=60.0):
+    """Skala (t solder/bulan) terkecil di mana NPV level >= 0. None bila tidak ada di [lo, hi]."""
+    f = lambda x: tea(p, lv, x)["npv"]
+    if f(lo) >= 0:
+        return lo
+    if f(hi) < 0:
+        return None
+    return _bisek(f, lo, hi)
 
 
 def silang_skala(p, lv_a, lv_b, lo=0.5, hi=500.0):
@@ -501,16 +590,18 @@ SEBARAN = {
     "harga_pb": (1600, 1786, 2100),
     "p0": (0.40, 0.55, 0.90),               # tanpa kuotasi; batas atas di atas semua ambang kelayakan (§6)
     "w_v1": (0.0, 0.0, 1.0),                 # variasi umpan V1 vs Y2
-    "d_pay_L1": (-0.05, 0.0, 0.03),          # payable tiap level diacak bebas: selisih antarlevel ikut diuji
+    "d_pay_L1": (-0.30, 0.0, 0.05),          # payable L1 55-90%: mencakup harga lapak solder bersih [@rockaway]
     "d_pay_L2": (-0.05, 0.0, 0.03),
     "d_pay_L3": (-0.05, 0.0, 0.03),
     "m_capex": (0.5, 1.0, 2.0),              # estimasi kelas rendah (-50%/+100%)
     "m_opex": (0.8, 1.0, 1.3),
-    "s1_dross_pulih": (0.2, 0.4, 0.7),
+    "s1_pulih_a": (0.4, 0.8, 0.9),           # pemisah dross: angka 80-90% dari dross oksida [@us370], belum diuji
+    "capex_pulih_a": (6250, 12500, 25000),   # asumsi tim, -50%/+100%
     "s1_terbawa": (0.8, 1.5, 2.8),           # dross Cu industri: US 4.678.507, US 4.033.761
     "s1_sn_per_lain": (0.0, 1.0, 2.0),
     "pay_dross_sn": (0.0, 0.11, 0.40),       # 0 = tanpa kredit; 0,11 = harga lapak; 0,40 = asumsi lama
-    "s2_sn_kondensat": (0.0005, 0.0073, 0.011),  # Kong 2012 lab .. industri CN101570827B .. Pu 2018 (§11)
+    "s2_sn_kondensat": (0.004, 0.0073, 0.011),   # pada titik ukur 1.125 C; naik otomatis bila suhu lebih tinggi
+    "s2_p": (1.0, None, 30.0),                   # log-seragam: spesifikasi Metallo .. tungku penjual [@chmm]
     "s2_dt_industri": (0, 29, 323),              # kesetimbangan .. titik Metallo .. koreksi paten CN (§3b)
     "s2_pb_di_crude": (0.006, 0.01, 0.03),       # rentang Metallo 0,6-10%, dipotong 3% (potongan pen_pb)
     "s1_cu_sisa": (0.0005, 0.0016, 0.0086),      # dengan sulfur .. CALPHAD 250 C .. drossing 350 C (§3c)
@@ -534,7 +625,7 @@ def monte_carlo(s, n=10000, seed=42):
     for _ in range(n):
         p = base()
         for k, (a, m, b) in SEBARAN.items():
-            p[k] = rng.triangular(a, b, m)
+            p[k] = a * (b / a) ** rng.random() if m is None else rng.triangular(a, b, m)
             xs[k].append(p[k])
         hasil = {lv: tea(p, lv, s)["npv"] for lv in LEVEL}
         for lv, v in hasil.items():
@@ -544,7 +635,7 @@ def monte_carlo(s, n=10000, seed=42):
     out = {}
     for lv, ys in npv.items():
         q = statistics.quantiles(ys, n=10)
-        out[lv] = {"p10": q[0], "p50": statistics.median(ys), "p90": q[-1],
+        out[lv] = {"p10": q[0], "p50": statistics.median(ys), "p90": q[-1], "rata": statistics.fmean(ys),
                    "p_layak": sum(y > 0 for y in ys) / n}
     return out, {k: v / n for k, v in best.items()}, xs, npv
 
@@ -582,7 +673,10 @@ TORNADO = [  # (label, kunci, rendah, tinggi)
     ("Geser payable produk (poin)", "d_pay", -0.05, 0.03),
     ("Pengali CAPEX", "m_capex", 0.5, 2.0),
     ("Pengali OPEX tetap", "m_opex", 0.8, 1.3),
-    ("Logam dross oksida dipulihkan", "s1_dross_pulih", 0.2, 0.7),
+    ("Pemulihan pemisah dross", "s1_pulih_a", 0.4, 0.9),
+    ("CAPEX pemisah dross (US$)", "capex_pulih_a", 25000, 6250),
+    ("Tekanan S2 (Pa)", "s2_p", 30.0, 1.0),
+    ("Geser payable paduan L1 (poin)", "d_pay_L1", -0.30, 0.05),
     ("Lelehan terbawa dross (kg/kg padatan)", "s1_terbawa", 2.8, 0.8),
     ("Sn terikat Fe/Ni (kg/kg lain)", "s1_sn_per_lain", 2.0, 0.0),
     ("Kredit Sn dross Cu6Sn5 (fraksi LME)", "pay_dross_sn", 0.0, 0.40),
@@ -620,7 +714,7 @@ def asumsi_lama(p):
         for lv in simpan:
             LEVEL[lv]["pay_pb"] = 0.85
         yield dict(p, pajak=0.0, modal_kerja_bulan=0.0, x_ag=0.0, p0=0.60, bpjs=0.0, pay_dross_sn=0.0,
-                   s2_jam_panas=0, s2_kru_bersama=0, ramp=0, s2_dt_industri=255, s2_p=2.0,
+                   s2_jam_panas=0, s2_kru_bersama=0, ramp=0, s2_dt_industri=255, s2_p=2.0, s2_kopel=0,
                    eta_vdf=0.33, v_sel=0.30, ce_er=0.92, s1_pulih_skenario=0, eksp_capex=0.0, eksp_operator=0.0)
     finally:
         for lv, v in simpan.items():
@@ -707,6 +801,27 @@ def cek():
     pad = nb["paduan_S1"]
     assert abs(pad["cu"] / (pad["sn"] + pad["pb"] + pad["cu"]) - p["s1_cu_sisa"]) < 2e-4
     assert abs(nb["slime_S3"]["cu"] - pad["cu"]) < 1e-9 and nb["kondensat_S2"]["cu"] == 0
+    # (n) Kopel S2: titik desain = Metallo 982 C, Pb 1%, Sn kondensat = nilai industri; tekanan lebih tinggi
+    #     menaikkan suhu dan Sn kondensat; di atas suhu maksimum tungku Pb crude naik
+    t0, pb0, sk0 = s2_kondisi(base())
+    assert abs(t0 - 1255.15) < 1.5 and pb0 == base()["s2_pb_di_crude"] and sk0 == base()["s2_sn_kondensat"]
+    t10, pb10, sk10 = s2_kondisi(dict(base(), s2_p=10))
+    assert t10 > t0 and pb10 == pb0 and sk10 > sk0
+    assert s2_kondisi(dict(base(), s2_p=30))[1] > pb0 and s2_kondisi(dict(base(), s2_p=30))[0] == base()["s2_t_maks"]
+    # (o) Gerbang baru memberi NPV = 0 atau NPV L2 = L1 tepat di ambangnya
+    q = base()
+    for sk in (4.4, 7.5):
+        x = ambang_payable_l1(q, sk)
+        assert abs(tea(dict(q, d_pay_L1=x - LEVEL["L1"]["pay_sn"]), "L1", sk)["npv"]) < 1, sk
+        r = pulih_min(q, "L1", sk)
+        assert r is None or r == 0 or abs(tea(dict(q, s1_pulih_a=r), "L1", sk)["npv"]) < 1
+    pm = tekanan_maks(q, 7.5)
+    if pm and pm < 100:
+        qq = dict(q, s2_p=pm)
+        assert abs(tea(qq, "L2", 7.5)["npv"] - tea(qq, "L1", 7.5)["npv"]) < 1
+    # (p) Impas L3 vs L2 yang butuh payable >99,5% dilaporkan tidak tercapai, bukan angka terpotong
+    d23 = selisih_pay_impas(q, 7.5, "L2", "L3")
+    assert d23 is None or pay_sn_level(q, "L2") + d23 <= 0.995
 
 
 # ---------------------------------------------------------------------------
@@ -839,6 +954,20 @@ def laporan():
              f"dengan potongan payable (pen_pb). Sn di kondensat memakai data industri tahap 1 "
              f"({pct(p['s2_sn_kondensat'], 2)}, rentang 0,61–0,85%), bukan kesetimbangan ({pct(w_k, 3)}) atau eksperimen lab "
              f"(0,085–0,35% [@kong2012]), karena percikan dan entrainment pada throughput industri.\n")
+    L.append("**Tekanan tungku.** Model menghitung suhu dari tekanan: suhu = kesetimbangan MIVM untuk Pb "
+             f"{pct(p['s2_pb_di_crude'], 0)} + ΔT, dibatasi suhu maksimum tungku {n(p['s2_t_maks'] - 273.15)} °C "
+             "[@dming]. Di atas suhu titik ukur data industri (1.125 °C), Sn di kondensat naik sebanding rasio tekanan "
+             "uap Sn/Pb. Bila suhu yang dibutuhkan melebihi batas tungku, Pb di crude tin naik ke kesetimbangan pada "
+             "batas itu dan payable dipotong (pen_pb).\n")
+    rows = []
+    for pa in (1.2, 2, 5, 10, 20, 30):
+        tk, pbk, snk = s2_kondisi(dict(p, s2_p=pa))
+        pp = dict(p, s2_p=pa)
+        rows.append((n(pa, 1), n(tk - 273.15), pct(pbk, 2), pct(snk, 2), n(tea(pp, "L1", s)["npv"] / 1e6, 2),
+                     n(tea(pp, "L2", s)["npv"] / 1e6, 2), terbaik(pp, s)[0]))
+    L.append(tabel(["Tekanan (Pa)", "Suhu operasi (°C)", "Pb crude tin", "Sn kondensat", f"NPV L1 @{n(s, 1)} t",
+                    f"NPV L2 @{n(s, 1)} t", "Terbaik"], rows))
+    L.append("")
 
     L.append("## 3c. Kelarutan Cu di lelehan S1 (CALPHAD)\n")
     L.append("Cu sisa di lelehan setelah intermetalik Cu-Sn mengendap, komposisi lelehan setelah S0 "
@@ -1027,10 +1156,30 @@ def laporan():
     rows = []
     for a, b in (("L1", "L2"), ("L2", "L3")):
         rows.append((f"{b} vs {a}", f"{n((LEVEL[b]['pay_sn'] - LEVEL[a]['pay_sn']) * 100, 1)} poin",
-                     *[f"{n(selisih_pay_impas(p, sk, a, b) * 100, 1)} poin" for sk in (5, s, 15, 30)]))
+                     *[f"{n(x * 100, 1)} poin" if x is not None else "tidak tercapai"
+                       for x in (selisih_pay_impas(p, sk, a, b) for sk in (5, s, 15, 30))]))
     L.append(tabel(["Pasangan", "Selisih asumsi", "Impas @5 t", f"Impas @{n(s, 1)} t", "Impas @15 t", "Impas @30 t"], rows))
-    L.append("\nAturan keputusan: bangun tungku S2 hanya bila kuotasi tertulis pembeli untuk crude tin dan paduan L1 "
-             "berselisih minimal sebesar angka impas pada skala operasi.\n")
+    L.append("\nTidak tercapai = L3 butuh payable katode di atas 99,5% nilai Sn. Aturan keputusan: bangun tungku S2 "
+             "hanya bila kuotasi tertulis pembeli untuk crude tin dan paduan L1 berselisih minimal sebesar angka impas "
+             "pada skala operasi.\n")
+    L.append("**Syarat gerbang per skala.** Payable paduan L1 adalah asumsi; satu-satunya harga pasar yang dikutip, "
+             "harga lapak solder 40–49% Sn, setara ~53–55% nilai Sn [@rockaway], jauh di bawah asumsi L1. Karena NPV "
+             "inkremental bergantung pada selisih harga produk terhadap solder kasar, syarat L1 dinyatakan sebagai "
+             "selisih payable paduan L1 terhadap p0. Semua syarat dihitung dengan parameter lain pada nilai base.\n")
+    rows = []
+    for sk in (2.5, S_REAL, 5, 7.5, 15, 30):
+        pl1 = ambang_payable_l1(p, sk)
+        rm = pulih_min(p, "L1", sk)
+        tm = tekanan_maks(p, sk)
+        im = selisih_pay_impas(p, sk)
+        rows.append((n(sk, 1), pct(ambang_p0(p, "L1", sk)), pct(pl1), f"{n((pl1 - p['p0']) * 100, 1)} poin",
+                     pct(rm, 0) if rm is not None else "tidak layak", f"{n(im * 100, 1)} poin" if im is not None else "–",
+                     ("–" if tm is None else (">100" if tm >= 100 else n(tm, 1)))))
+    L.append(tabel(["Skala (t/bulan)", "Ambang p0 L1", "Payable L1 minimum", "Selisih L1 − p0 minimum",
+                    "Pemulihan dross minimum (L1)", "Selisih L2 − L1 minimum", "Tekanan S2 maks. agar L2 ≥ L1 (Pa)"], rows))
+    L.append(f"\nSelisih L1 − p0 minimum hampir tidak bergantung p0, karena kedua payable dikalikan Sn yang sama. "
+             f"Skala minimum L1 (NPV ≥ 0): {n(skala_min(p, 'L1'), 1)} t solder/bulan; L2: "
+             f"{n(skala_min(p, 'L2'), 1)} t. Tekanan maks. \"–\" = L2 tidak unggul atas L1 pada tekanan berapa pun.\n")
 
     L.append("## 7. Titik silang skala (p0 base)\n")
     rows = []
@@ -1047,7 +1196,7 @@ def laporan():
              "elektronik/bulan semua jenis (§12), sehingga tonase board TV sebenarnya kemungkinan di bawah 300 t; pada skala di bawah "
              "titik silang L1–L2, model memilih L1.\n")
     gap = rec["L2"][0] - rec["L3"][0]
-    L.append(f"\nTitik silang L2–L3 tidak bergantung p0 (p0 saling meniadakan), tetapi sangat peka terhadap "
+    L.append(f"\nTitik silang L2–L3 bergeser dengan p0 (§8) dan sangat peka terhadap "
              f"selisih recovery Sn L2 vs L3 (kini {n(gap * 100, 1)} poin):\n")
     for s3 in (0.985, 0.975, 0.96):
         x = silang_skala(dict(p, s3_sn_ke_katoda=s3), "L2", "L3")
@@ -1076,7 +1225,7 @@ def laporan():
                    [("Ag minimum agar L3 > L2", *[pct(a, 3) if a is not None else ">5%"
                                                    for a in (ambang_ag(p, sk) for sk in skala_ag)])]))
     L.append("\nAturan keputusan: assay Ag pada solder; bila kadarnya di atas ambang pada skala operasi, bangun S3 (L3); "
-             "bila di bawah, berhenti di L2. Ambang dihitung pada p0 base (titik silang L2–L3 tidak bergantung p0).\n")
+             "bila di bawah, berhenti di L2. Ambang dihitung pada p0 base.\n")
     kat, ump = nb["katoda_S3"]["sn"], sum(nb["umpan"].values())
     lolos_slime = 0.933
     ukur = {"Sb": "0,125% (2 lot)", "Bi": "<0,002–0,02%", "As": "tidak diukur"}
@@ -1110,11 +1259,13 @@ def laporan():
         mc, best, xs, ys = monte_carlo(sk)
         sampel[sk] = (xs, ys)
         L.append(f"## 9.{i + 1} Monte Carlo ({n(sk, 1)} t solder/bulan, 10.000 iterasi)\n")
-        L.append(tabel(["Level", "NPV P10 (US$ juta)", "P50", "P90", "Peluang NPV > 0", "Peluang jadi level terbaik"],
-                       [(lv, n(m["p10"] / 1e6, 2), n(m["p50"] / 1e6, 2), n(m["p90"] / 1e6, 2), pct(m["p_layak"], 0),
-                         pct(best[lv], 0)) for lv, m in mc.items()]))
-        L.append(f"\nPeluang tidak ada level layak (L0 terbaik): {pct(best['L0'], 0)}. "
-                 "Sebaran input: distribusi segitiga, saling bebas.\n")
+        L.append(tabel(["Level", "NPV P10 (US$ juta)", "P50", "P90", "Rata-rata", "Peluang NPV > 0",
+                        "Peluang jadi level terbaik"],
+                       [(lv, n(m["p10"] / 1e6, 2), n(m["p50"] / 1e6, 2), n(m["p90"] / 1e6, 2), n(m["rata"] / 1e6, 2),
+                         pct(m["p_layak"], 0), pct(best[lv], 0)) for lv, m in mc.items()]))
+        L.append(f"\nPeluang tidak ada level layak (L0 terbaik): {pct(best['L0'], 0)}. Level dengan rata-rata NPV "
+                 f"tertinggi: {max(mc, key=lambda lv: mc[lv]['rata'])}. Sebaran input: segitiga, kecuali tekanan S2 "
+                 "(log-seragam 1–30 Pa), saling bebas.\n")
 
     (xa, ya), (xb, yb) = sampel[s], sampel[30.0]
     beda = [b3 - b2 for b2, b3 in zip(yb["L2"], yb["L3"])]
@@ -1131,10 +1282,13 @@ def laporan():
              f"parameter acak (dummy) memberi EVPPI 0 pada kedua skala, jadi nilai > 0 bukan noise. Bila EVPPI kecil sementara S1 besar, parameter itu menentukan "
              f"besar NPV tetapi tidak mengubah keputusan level.\n")
 
-    L.append(f"## 10. Tornado NPV {lv_t} ({n(s, 1)} t solder/bulan)\n")
-    L.append(tabel(["Parameter", "Rendah", "Tinggi", "NPV rendah (US$ juta)", "NPV tinggi (US$ juta)", "Rentang"],
-                   [(lab, nilai_asumsi(lo), nilai_asumsi(hi), n(a / 1e6, 2), n(b / 1e6, 2), n(abs(b - a) / 1e6, 2))
-                    for lab, lo, hi, a, b in tornado(lv_t, s)]))
+    for i, (lv_x, sk) in enumerate(((lv_t, s), ("L1", S_REAL))):
+        L.append(f"## 10.{i + 1} Tornado NPV {lv_x} ({n(sk, 1)} t solder/bulan)\n")
+        L.append(tabel(["Parameter", "Rendah", "Tinggi", "NPV rendah (US$ juta)", "NPV tinggi (US$ juta)", "Rentang"],
+                       [(lab, nilai_asumsi(lo), nilai_asumsi(hi), n(a / 1e6, 2), n(b / 1e6, 2), n(abs(b - a) / 1e6, 2))
+                        for lab, lo, hi, a, b in tornado(lv_x, sk) if abs(b - a) >= 5e3]))
+        L.append("")
+    L.append("Baris dengan rentang < US$0,01 juta tidak ditampilkan.\n")
 
     L.append("\n## 11. Validasi terhadap data independen\n")
     g = mivm.gamma(0.5, mivm.T0)
@@ -1187,6 +1341,9 @@ def laporan():
         ("V_sel 0,30 V, CE 0,92 (151 kWh/t) alih-alih 0,35 V, 0,85", {"v_sel": 0.30, "ce_er": 0.92}),
         ("p0 = 60%", {"p0": 0.60}),
         ("p0 = 70%", {"p0": 0.70}),
+        ("Tungku penjual 10 Pa (suhu dinaikkan untuk Pb 1%)", {"s2_p": 10.0}),
+        ("Tungku penjual 30 Pa (suhu dibatasi 1.200 °C)", {"s2_p": 30.0}),
+        ("Tungku 10 Pa tanpa menaikkan suhu (982 °C)", {"s2_p": 10.0, "s2_t_maks": 1255.15}),
     ]
     rows = []
     for lab, d in skenario:
@@ -1264,7 +1421,19 @@ def angka_naskah(mc=True):
         "n_param": str(len(SEBARAN)), "biaya_b3": n(p["biaya_b3"]),
         "turun_b3": n((ambang_p0(p, "L2", s) - ambang_p0(pb3, "L2", s)) * 100, 1),
         "ag_ambang": pct(ambang_ag(p, s) or 0, 3),
+        "pay_l1_min": pct(ambang_payable_l1(p, s)), "pay_l1_min_real": pct(ambang_payable_l1(p, S_REAL)),
+        "sel_l1_min": n((ambang_payable_l1(p, s) - p["p0"]) * 100, 1),
+        "sel_l1_min_real": n((ambang_payable_l1(p, S_REAL) - p["p0"]) * 100, 1),
+        "pulih_min_l1_real": pct(pulih_min(p, "L1", S_REAL) or 0, 0),
+        "pulih_min_l1": pct(pulih_min(p, "L1", s) or 0, 0),
+        "skala_min_l1": n(skala_min(p, "L1"), 1),
+        "sn_kondensat": pct(s2_kondisi(p)[2], 2), "t_s2_maks": n(p["s2_t_maks"] - 273.15),
+        "t_s2_10pa": n(s2_kondisi(dict(p, s2_p=10))[0] - 273.15),
+        "npv_l2_10pa": n(tea(dict(p, s2_p=10), "L2", s)["npv"] / 1e6, 2),
+        "npv_l2_10pa_982": n(tea(dict(p, s2_p=10, s2_t_maks=1255.15), "L2", s)["npv"] / 1e6, 2),
     }
+    pm = tekanan_maks(p, s)
+    a["p_maks"] = "–" if pm is None else (">100" if pm >= 100 else n(pm, 1))
     for lv in LEVEL:
         r, k = t[lv], lv.lower()
         a |= {f"capex_{k}": n(r["capex"] / 1e3), f"npv_{k}": n(r["npv"] / 1e6, 2), f"irr_{k}": pct(irr(r["cf"]), 0),
@@ -1291,6 +1460,9 @@ def angka_naskah(mc=True):
     if mc:
         _, best, xs, npv = monte_carlo(s)
         a |= {f"mc_{k.lower()}": pct(v, 0) for k, v in best.items()}
+        rata = {lv: statistics.fmean(npv[lv]) for lv in LEVEL}
+        a |= {f"mc_rata_{lv.lower()}": n(v / 1e6, 2) for lv, v in rata.items()}
+        a["mc_terbaik_rata"] = max(rata, key=rata.get) if max(rata.values()) > 0 else "L0"
         ys = [npv[lv] for lv in LEVEL]
         a |= {"evpi": n(evpi(ys) / 1e3), "evppi_p0": n(evppi(xs["p0"], ys) / 1e3),
               "sobol_p0": n(sobol1(xs["p0"], npv["L2"]), 2)}
