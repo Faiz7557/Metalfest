@@ -157,6 +157,9 @@ def tabel(doc, header, rows, size=9, lebar=None, satu_blok=False):
             p.paragraph_format.line_spacing = 1.0
             p.paragraph_format.keep_with_next = satu_blok
             tulis(p, str(s), size, bold=(row is t.rows[0]))
+    ulang = OxmlElement("w:tblHeader")   # baris judul diulang bila tabel pindah halaman
+    ulang.set(qn("w:val"), "true")
+    t.rows[0]._tr.get_or_add_trPr().append(ulang)
     return t
 
 
@@ -187,9 +190,9 @@ def bangun_inti(doc, nomor):
         if jenis == "h1":
             if i:
                 par(doc)
-            par(doc, b[1], WD_ALIGN_PARAGRAPH.LEFT, bold=True)
+            par(doc, b[1], WD_ALIGN_PARAGRAPH.LEFT, bold=True).paragraph_format.keep_with_next = True
         elif jenis == "h2":
-            par(doc, b[1], WD_ALIGN_PARAGRAPH.LEFT, bold=True, italic=True)
+            par(doc, b[1], WD_ALIGN_PARAGRAPH.LEFT, bold=True, italic=True).paragraph_format.keep_with_next = True
         elif jenis == "p":
             par(doc, ganti_sitasi(b[1], nomor), indent=0.75)
         elif jenis == "fig":
@@ -204,6 +207,7 @@ def bangun_inti(doc, nomor):
     p = par(doc, "", WD_ALIGN_PARAGRAPH.LEFT)
     tulis(p, "Kata Kunci: ", bold=True)
     tulis(p, "; ".join(C.KATA_KUNCI))
+    kolom(doc.add_section(WD_SECTION.CONTINUOUS), 1)   # Word menyeimbangkan dua kolom di halaman terakhir isi
 
 
 def bangun_pustaka(doc, nomor):
@@ -239,7 +243,8 @@ def ganti_rujukan_seksi(s):
     s = re.sub(r"Lampiran ([A-Z])( dan |–)Lampiran ([A-Z])\b", r"Lampiran \1\2\3", s)
     # bilangan negatif dari teks model: tanda minus U+2212
     s = re.sub(r"(?<=\d)-(?=\d)", "–", s)   # rentang angka: en dash
-    s = s.replace(">=", "≥").replace("<=", "≤").replace(" x ", " × ")
+    s = s.replace(">=", "≥").replace("<=", "≤").replace(" x ", " × ").replace("->", "→")
+    s = re.sub(r"(\d) ([CF])\b(?![\w-])", "\\1 °\\2", s)   # 593 C -> 593 °C
     return re.sub(r"(?<![\w.,])-(?=\d)", "−", s)
 
 
@@ -276,11 +281,14 @@ def md_ke_docx(doc, baris_list, nomor):
                     blok.append(sel)
                 i += 1
             n = len(blok[0])
-            if n >= 9:   # tabel lebar dari model: huruf lebih kecil, margin sel sempit
+            pendek = sum(len(x) for r in blok for x in r) < 1200   # tabel pendek tidak dipecah halaman
+            if blok[0][0] == "Parameter" and n == 4:   # tabel asumsi: kolom sumber paling lebar
+                tabel(doc, blok[0], blok[1:], 8.5, [3.4, 2.0, 2.8, 7.3], satu_blok=pendek)
+            elif n >= 9:   # tabel lebar dari model: huruf lebih kecil, margin sel sempit
                 w = 15.5 / (n + 1)   # kolom pertama (label baris) dua kali lebih lebar
-                tabel(doc, blok[0], blok[1:], 7, [2 * w] + [w] * (n - 1))
+                tabel(doc, blok[0], blok[1:], 7, [2 * w] + [w] * (n - 1), satu_blok=pendek)
             else:
-                tabel(doc, blok[0], blok[1:], 8.5)
+                tabel(doc, blok[0], blok[1:], 8.5, satu_blok=pendek)
             par(doc)
             continue
         if b.startswith("### "):
@@ -380,7 +388,57 @@ def cek_pdf(pdf):
     # hitung kata gaya Word: semua teks halaman isi (judul, identitas, caption, tabel, kata kunci)
     n_pdf = sum(hitung_ketat(d[i].get_text()) for i in range(hal_pustaka))
     assert n_pdf <= BATAS_KATA, f"kata di halaman isi {n_pdf} > {BATAS_KATA}"
+    cek_angka_judul(d, hal_pustaka, pdf)
     return hal_pustaka, len(d), fonts, n_pdf
+
+
+def _rapat(s):
+    """Teks PDF tanpa spasi/baris baru, supaya angka yang terpotong baris tetap cocok."""
+    return re.sub(r"\s+", "", s)
+
+
+def cek_angka_judul(d, hal_pustaka, pdf):
+    # angka naskah: JSON harus lebih baru dari model, dan setiap nilai {=kunci} tampil di halaman isi
+    js = ROOT / "model" / "angka_naskah.json"
+    assert js.stat().st_mtime >= (ROOT / "model" / "case02_model.py").stat().st_mtime, \
+        "angka_naskah.json lebih tua dari case02_model.py: jalankan model dulu"
+    isi = _rapat(" ".join(d[i].get_text() for i in range(hal_pustaka)))
+    hilang = [k for k in C.KUNCI_NASKAH if _rapat(C._ANGKA[k].replace("-", "−")) not in isi]
+    assert not hilang, f"nilai JSON tidak ditemukan di halaman isi: {hilang}"
+    # judul halaman 1 = judul di nama file (titik dua dibuang karena Windows)
+    assert C.JUDUL.replace(":", "") == C.JUDUL_FILE and pdf.name.startswith(C.JUDUL_FILE)
+    assert _rapat(C.JUDUL).lower() in _rapat(d[0].get_text()).lower(), "judul halaman 1 beda dengan C.JUDUL"
+
+
+def laporan_font(pdf):
+    """Ukuran huruf per jenis teks: badan, tabel, caption (halaman isi) dan lampiran."""
+    import pymupdf
+    from collections import Counter
+    d = pymupdf.open(pdf)
+    hal_pustaka = next(i for i, pg in enumerate(d) if "DAFTAR PUSTAKA" in pg.get_text())
+    jenis = {"badan": Counter(), "tabel": Counter(), "caption": Counter(), "lampiran": Counter()}
+    for i, pg in enumerate(d):
+        kotak = [t.bbox for t in pg.find_tables()] if i < hal_pustaka else []
+        for blok in pg.get_text("dict")["blocks"]:
+            for ln in blok.get("lines", []):
+                teks = "".join(sp["text"] for sp in ln["spans"]).strip()
+                for sp in ln["spans"]:
+                    if not sp["text"].strip():
+                        continue
+                    if i > hal_pustaka:
+                        k = "lampiran"
+                    elif i == hal_pustaka:
+                        continue
+                    elif any(pymupdf.Rect(b).contains(pymupdf.Point(sp["origin"])) for b in kotak):
+                        k = "tabel"
+                    elif re.match(r"(Gambar|Tabel) \d+\.", teks) or re.match(r"(Gambar|Tabel) \d+\.",
+                                                                                "".join(s["text"] for s in blok["lines"][0]["spans"])):
+                        k = "caption"
+                    else:
+                        k = "badan"
+                    jenis[k][round(sp["size"] * 2) / 2] += len(sp["text"])
+    for k, c in jenis.items():
+        print(f"  font {k:8}: " + ", ".join(f"{s:g} pt ({n} huruf)" for s, n in sorted(c.items(), key=lambda x: -x[1])))
 
 
 def main():
@@ -404,7 +462,9 @@ def main():
         print("peringatan docx2pdf:", type(e).__name__)
     assert pdf_path.exists() and pdf_path.stat().st_mtime >= docx_path.stat().st_mtime, "PDF gagal dibuat"
     hal, total, fonts, n_pdf = cek_pdf(pdf_path)
-    print(f"OK: {n_kata} kata naskah, {n_pdf} kata halaman isi, isi {hal} halaman (total {total}), {len(nomor)} pustaka, font {sorted(fonts)}")
+    print(f"OK: {n_kata} kata naskah, {n_pdf} kata halaman isi, isi {hal} halaman (total {total}), {len(nomor)} pustaka, "
+          f"{len(C.KUNCI_NASKAH)} angka JSON cocok, font {sorted(fonts)}")
+    laporan_font(pdf_path)
     print(pdf_path)
 
 

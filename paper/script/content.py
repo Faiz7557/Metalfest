@@ -77,6 +77,8 @@ ISI = [
       ["Klorinasi, Harris", "garam selektif", "reagen, residu Pb"],
       ["Elektrorefining langsung", "PbSO_{4} tak larut", "slime Pb ~50%"]],
      "Distilasi dipilih karena tanpa reagen dan Pb keluar sebagai produk."),
+    ("fig", "diagram_alir_kolom.png",
+     "Gambar 1. Diagram alir S0–S3 dengan pemisah *dross* dan neraca massa (kg/bulan) pada {=skala} t solder/bulan."),
     ("p", "Pada S0 (Gambar 1), solder dilelehkan pada 250–350 °C dan Al serta Fe padat diangkat sebagai skim. Di "
           "S1, lelehan didinginkan ke ~250 °C agar Cu mengendap sebagai Cu_{6}Sn_{5}, lalu sulfur mengikat Cu sisa; "
           "distilasi menuntut Ni, Fe, Zn, Al ≤0,1% dan Cu ≤0,5% [@us938]. Padatan *dross* membawa lelehan ~1,5 kg/kg "
@@ -86,8 +88,6 @@ ISI = [
           "{=p_s2} Pa, titik industri yang menghasilkan *crude tin* ber-Pb 1,0% [@us938]. Di S3, anode *crude tin* "
           "larut dalam elektrolit sulfat, Pb tertahan sebagai PbSO_{4} di lumpur anode [@gb50919], dan Sn >99,9% "
           "terdeposit di katode [@kim2014]."),
-    ("fig", "diagram_alir_kolom.png",
-     "Gambar 1. Diagram alir S0–S3 dengan pemisah *dross* dan neraca massa (kg/bulan) pada {=skala} t solder/bulan."),
     ("h2", "2.2 Model dan data"),
     ("p", "Neraca massa disusun per unsur. Kelarutan Cu di S1 dihitung dengan CALPHAD (pycalphad [@pycalphad], "
           "basis data solder NIST [@nist]). Kadar Pb di *crude tin* dihitung dengan *molecular interaction volume "
@@ -135,6 +135,7 @@ ISI = [
           "menuntut kapasitas jauh lebih besar."),
     ("h2", "3.3 Aturan keputusan"),
     ("fig", "pohon_keputusan.png", "Gambar 3. Aturan keputusan investasi; semua ambang dihitung model."),
+    ("fig", "peta_keputusan.png", "Gambar 4. Level dengan NPV tertinggi per skala dan p_{0} (L0: tidak ada level layak)."),
     ("p", "Gambar 3 merangkum keputusan. Lapak skrap membayar solder Sn-Pb bersih ~53–55% nilai Sn [@rockaway]; "
           "solder REMIND lebih kotor, sehingga p_{0} kemungkinan di bawah ambang. REMIND mengolah ~3.500 t limbah "
           "elektronik semua jenis dalam 20 bulan [@remind2025], jadi solder realistis ≤{=skala_real} t/bulan. Di "
@@ -143,7 +144,6 @@ ISI = [
           "dan L3 pada {=mc_l0}, {=mc_l1}, {=mc_l2}, dan {=mc_l3} iterasi, terutama karena p_{0}. Ag di atas "
           "{=ag_ambang} menggeser pilihan ke L3; acuan 0,02% berasal dari satu lot solder elektronik [@ferrell1976]. "
           "Umpan yang bergeser ke solder bebas timbal menuntut keputusan ditinjau tiap tahun."),
-    ("fig", "peta_keputusan.png", "Gambar 4. Level dengan NPV tertinggi per skala dan p_{0} (L0: tidak ada level layak)."),
     ("h2", "3.4 Energi, lingkungan, dan K3"),
     ("p", "Intensitas rute L2 {=kwh_t_sn} kWh dan {=tco2_t_sn} t CO_{2} per ton Sn, dengan biaya listrik hanya "
           "{=listrik_pct} nilai Sn; {=logam_jual} logam umpan menjadi produk jual. Unit ini memerlukan perubahan "
@@ -277,5 +277,7 @@ LAMPIRAN = [
     ("L", "Peta Jalan dan Gerbang Keputusan", ["md:EA/lampiran/Lampiran_L_peta_jalan.md", "fig:peta_jalan.png"]),
 ]
 
+# kunci angka yang dipakai naskah (dicek ulang terhadap teks PDF di build.py)
+KUNCI_NASKAH = sorted(set(PLACEHOLDER.findall(ABSTRAK + repr(ISI))))
 ABSTRAK = _isi(ABSTRAK)
 ISI = _isi(ISI)
