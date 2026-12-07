@@ -985,7 +985,7 @@ def laporan():
         rows.append((f"{T} K ({T - 273} °C)", n(gp, 3), n(gs, 3), f"{mivm.beta_pb(x_pad, T):.2e}".replace(".", ","),
                      *[pct(mivm.w_residu(T, pp), 2) for pp in (2, 5, 10)]))
     L.append(tabel(["Suhu", "γ_Pb", "γ_Sn", "β_Pb (umpan S2)", "Pb residu @2 Pa", "@5 Pa", "@10 Pa"], rows))
-    L.append("\nβ_Pb = γ_Pb·p*_Pb / (γ_Sn·p*_Sn) ≫ 1: Pb terkonsentrasi di uap, Sn di residu. "
+    L.append("\nβ_Pb = γ_Pb·p*_Pb / (γ_Sn·p*_Sn) jauh di atas 1: Pb terkonsentrasi di uap, Sn di residu. "
              "Pb residu = komposisi kesetimbangan (garis gelembung) pada suhu dan tekanan itu.\n")
     rows = [(f"{nilai_asumsi(pp)} Pa", *[f"{round(mivm.t_untuk_target(w, pp))} K ({round(mivm.t_untuk_target(w, pp)) - 273} °C)"
                           for w in (0.05, 0.01, 0.001, 0.0005)]) for pp in (1.2, 2, 5, 10)]
@@ -1071,7 +1071,7 @@ def laporan():
                     for k, (b, t, cmp) in basis.items()]))
     t_op = t_operasi(p)
     L.append(f"\nTeoretis: S0-S1 = panas sensibel + lebur umpan 25 → {round(p['t_leleh']) - 273} °C; S2 = panas paduan "
-             f"{round(p['t_leleh']) - 273} → {round(t_op) - 273} °C (suhu operasi realistis §3b = MIVM + ΔT industri) + penguapan kondensat "
+             f"{round(p['t_leleh']) - 273} → {round(t_op) - 273} °C (suhu operasi desain §3b = MIVM + ΔT industri) + penguapan kondensat "
              f"(ΔH_uap Pb {n(mivm.dh_uap('pb', t_op), 1)} kJ/mol dari persamaan tekanan uap); S3 = 451,6 Ah/kg Sn × "
              f"{n(p['v_sel'], 2)} V. Selisih terhadap pembanding: S2 "
              f"{beda(en['S2 distilasi vakum'] / basis['S2 distilasi vakum'][1] / 600 - 1)} terhadap uji industri 600 "
@@ -1145,20 +1145,30 @@ def laporan():
              f"CAPEX tambahan untuk S2 (belum dihitung sebagai pendapatan).\n")
 
     L.append(f"## 5. Tekno-ekonomi base case ({n(s, 1)} t solder/bulan, p0 = {pct(p['p0'], 0)})\n")
-    biaya, hasil = [], []
+    biaya, hasil, pend = [], [], []
+    rb = lambda x: n(x / 1e3)
     for lv in LEVEL:
         r = tea(p, lv, s)
-        rb = lambda x: n(x / 1e3)
         biaya.append((lv, pct(r["rec_sn"]), rb(r["capex"]), rb(r["wc"]), rb(r["pend"] - r["pend_0"]), rb(r["opex"]),
                       rb(r["dcf"])))
+        sn_kg = r["opex"] / r["opex_per_kg"]          # kg Sn terjual per tahun
         hasil.append((lv, rb(r["npv_sebelum_pajak"]), rb(r["npv"]), pct(irr(r["cf"]), 0), n(r["payback"], 1),
-                      n(r["opex_per_kg"], 2), n(r["biaya_level_per_kg"], 2)))
+                      n(r["opex_per_kg"], 2), n(r["biaya_level_per_kg"], 2),
+                      n(r["biaya_level_per_kg"] + r["pend_0"] / sn_kg, 2), n(r["pend"] / sn_kg, 2)))
+        pend.append((lv, rb(r["pend_rinci"]["sn"]), rb(r["pend_rinci"]["pb"]), rb(r["pend_rinci"]["dross"]),
+                     rb(r["pend_rinci"]["ag"]), rb(r["pend"]), rb(r["pend_0"]), rb(r["pend"] - r["pend_0"])))
     L.append("**Biaya dan pendapatan** (US$ ribu):\n")
     L.append(tabel(["Level", "Perolehan Sn", "CAPEX", "Modal kerja", "ΔPendapatan per tahun", "OPEX per tahun",
                     "ΔEBITDA per tahun"], biaya))
+    L.append("\n**Pendapatan per sumber** (US$ ribu/tahun; L0 = solder kasar dijual pada p0):\n")
+    L.append(tabel(["Level", "Sn", "Pb", "Dross S1", "Ag (slime)", "Total", "L0", "ΔPendapatan"], pend))
     L.append("\n**Hasil kelayakan** (NPV dalam US$ ribu, biaya per kg Sn dalam US$):\n")
     L.append(tabel(["Level", "NPV₁₀ sebelum pajak", "NPV₁₀ setelah pajak", "IRR setelah pajak", "Payback (th)",
-                    "OPEX per kg Sn", "Biaya terlevelisasi per kg Sn"], hasil))
+                    "OPEX per kg Sn", "Biaya terlevelisasi per kg Sn", "Biaya penuh per kg Sn",
+                    "Penerimaan per kg Sn"], hasil))
+    L.append(f"\nBiaya terlevelisasi = (OPEX + anuitas CAPEX) per kg Sn terjual, **tanpa biaya umpan**. Biaya penuh "
+             f"menambahkan biaya peluang umpan, yaitu nilai solder kasar yang tidak lagi dijual pada p0; penerimaan "
+             f"mencakup Sn, Pb, kredit dross, dan Ag. Harga Sn US${n(p['harga_sn'])}/t, Pb US${n(p['harga_pb'])}/t.\n")
     L.append(f"\nSetelah pajak: PPh {pct(p['pajak'], 0)}, susut garis lurus {p['susut_tahun']} tahun (nilai buku sisa "
              f"dibebankan di tahun {p['umur']}), modal kerja "
              f"{n(p['modal_kerja_bulan'], 0)} bulan pendapatan L0 (keluar tahun 0, pulih tahun {p['umur']}). "
@@ -1194,8 +1204,8 @@ def laporan():
     L.append(tabel(["Skenario", "Dross", "Rec. Sn L1", "Rec. Sn L2", "NPV L1", "NPV L2", "NPV L3",
                     f"Terbaik @{n(s, 1)} t", "Ambang p0 L1", "Ambang p0 L2", "Silang L1-L2 (t)",
                     "Terbaik @4,4 t", "Ambang p0 L1 @4,4 t"], rows))
-    L.append(f"\nNPV dalam US$ juta. 4,4 t solder/bulan = skala realistis REMIND (~175 t limbah elektronik/bulan semua "
-             f"jenis [@remind2025], yield 2,5%). CAPEX pemulihan: a US${n(p['capex_pulih_a'])} (asumsi tim), b US${n(p['capex_pulih_b'])} "
+    L.append(f"\nNPV dalam US$ juta. 4,4 t solder/bulan = laju historis REMIND bila semua limbah elektronik adalah "
+             f"board TV (~175 t/bulan semua jenis [@remind2025], yield 2,5%). CAPEX pemulihan: a US${n(p['capex_pulih_a'])} (asumsi tim), b US${n(p['capex_pulih_b'])} "
              f"(asumsi tim). Skenario b: reagen {n(p['na2s_per_kg'], 3)} kg Na2S/kg dross pada US${n(p['harga_na2s'])}/t "
              f"+ pemanasan {n(p['kwh_per_kg_b'], 2)} kWh/kg. Sn terikat Cu6Sn5 tidak dikredit di kedua skenario.\n")
     lv_b, v_b = terbaik(p, s)
@@ -1258,6 +1268,14 @@ def laporan():
              f"pada pemulihan 80% dan {n(kemiringan[0.4], 2)} poin pada 40%.\n")
     L.append(f"Tabel baca cepat: payable paduan L1 minimum (% nilai Sn; Pb dibayar {pct(LEVEL['L1']['pay_pb'], 0)} "
              "LME) menurut p0 dan pemulihan pemisah dross; parameter lain base. \"–\" = butuh payable di atas 99,5%.\n")
+    pd_ = neraca(p, s)["paduan_S1"]
+    fsn, fpb = pd_["sn"] / sum(pd_.values()), pd_["pb"] / sum(pd_.values())
+    nilai_kg = lambda x: fsn * x * p["harga_sn"] / 1000 + fpb * LEVEL["L1"]["pay_pb"] * p["harga_pb"] / 1000
+    L.append(f"Basis kuotasi: payable paduan = % nilai Sn di paduan, ditambah Pb dibayar "
+             f"{pct(LEVEL['L1']['pay_pb'], 0)} LME. Ekuivalen per kg paduan L1 (Sn {pct(fsn)}, Pb {pct(fpb)}): payable "
+             f"{pct(LEVEL['L1']['pay_sn'], 0)} = US${n(nilai_kg(LEVEL['L1']['pay_sn']), 2)}/kg paduan, dan tiap 1 poin "
+             f"payable = US${n(fsn * 0.01 * p['harga_sn'] / 1000, 3)}/kg. Kuotasi per kg paduan tanpa kredit Pb "
+             "terpisah dikonversi dengan angka ini sebelum dibaca pada tabel.\n")
     for sk in (S_REAL, s):
         for b3, lab in ((0, "dross dijual"), (1, "dross limbah B3 berbiaya")):
             L.append(f"**{n(sk, 1)} t solder/bulan, {lab}**\n")
@@ -1405,7 +1423,7 @@ def laporan():
     L.append(f"\nS1 = indeks Sobol orde-1, porsi varians output yang dijelaskan parameter itu sendiri. EVPPI = kenaikan "
              f"harapan NPV bila nilai parameter itu diketahui pasti sebelum memilih level (L0–L3). EVPI semua parameter: "
              f"US${n(evpi(vr))} @{n(S_REAL, 1)} t, US${n(evpi(va))} @{n(s, 1)} t, US${n(evpi(vb))} @30 t. EVPPI tidak "
-             f"aditif: jumlahnya dapat melebihi EVPI. Estimasi binning 20 bin dari sampel §9.1–9.3; parameter acak (dummy) "
+             f"aditif: jumlahnya dapat melebihi EVPI. Estimasi binning 20 bin dari sampel §9.1, §9.2, dan §9.3; parameter acak (dummy) "
              f"memberi EVPPI 0, jadi nilai > 0 bukan noise. Bila EVPPI kecil sementara S1 besar, parameter itu menentukan "
              f"besar NPV tetapi tidak mengubah keputusan level.\n")
 
@@ -1504,9 +1522,12 @@ def laporan():
          f"CAPEX L2 = {pct(capex['L2'] / 1.3e6, 0)}, L3 = {pct(capex['L3'] / 1.3e6, 0)} dari putaran itu",
          "[@remind2025]"),
         ("Rencana REMIND", "fasilitas pemurnian hidro- dan pirometalurgi dalam 1–3 tahun",
-         "unit solder ke Sn sejalan rencana itu", "[@remind2025]"),
-        ("Limbah elektronik diolah", "~3.500 t (Sep 2023–Mei 2025) ≈ 175 t/bulan, semua jenis",
-         "brief 300 t board/bulan ≈ 1,7× laju rata-rata itu; skala realistis ≤4,4 t solder/bulan", "[@remind2025]"),
+         "dana itu untuk pemisahan fisik; CAPEX L2–L3 butuh pendanaan tambahan yang memang direncanakan REMIND. "
+         "Jendela 1–3 tahun dihitung sejak Mei 2025: L1 dapat masuk, L2–L3 kemungkinan di luarnya (Lampiran L.3)", "[@remind2025]"),
+        ("Limbah elektronik diolah", "~3.500 t (Sep 2023–Mei 2025) ≈ 175 t/bulan, semua jenis; target 6.000 t pada "
+         "akhir 2025 (≈357 t/bulan)",
+         "laju historis ≈ 4,4 t solder/bulan bila semua board TV (porsi board menarik ke bawah); target 6.000 t setara "
+         "≈ 8,9 t solder/bulan, di atas titik silang L1–L2 (§7)", "[@remind2025]"),
         ("Yield solder dari board", "2,5%, belum diukur di REMIND", "skala di §7–§8 dihitung untuk rentang lebar",
          "[@brief]"),
         ("Pembeli domestik", "belum ada kuotasi tertulis",
@@ -1623,6 +1644,9 @@ def angka_naskah(mc=True):
         a |= {"mc_real_l0": pct(br["L0"], 0), "mc_real_rata_l1": n(mr["L1"]["rata"] / 1e6, 2),
               "mc_real_med_l1": n(mr["L1"]["p50"] / 1e6, 2), "mc_real_layak_l1": pct(mr["L1"]["p_layak"], 0),
               "evpi_real": n(evpi([nr[lv] for lv in LEVEL]) / 1e3)}
+        # EVPPI pada skala historis, untuk urutan data Fase 0 (Lampiran L.2)
+        a |= {f"evppi_real_{k.lower()}": n(evppi(xr[k], [nr[lv] for lv in LEVEL]) / 1e3)
+              for k in ("d_pay_L1", "m_capex", "pay_dross_sn", "s1_pulih_a", "d_pay_L2", "s1_terbawa")}
         v = nilai_fase0(S_REAL, xr, nr, tetap)
         a |= {"nilai_f0_real": n(v["nilai"] / 1e3), "p_rugi_f0_real": pct(v["p_rugi"], 0)}
     return a

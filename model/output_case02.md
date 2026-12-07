@@ -132,7 +132,7 @@ Koefisien aktivitas Pb-Sn dari MIVM [@tao2000] dengan parameter Tabel 5 dan teka
 | 1323 K (1050 °C) | 1,587 | 1,095 | 1,18e+04 | 0,44% | 1,11% | 2,23% |
 | 1373 K (1100 °C) | 1,570 | 1,096 | 7,97e+03 | 0,23% | 0,60% | 1,22% |
 
-β_Pb = γ_Pb·p*_Pb / (γ_Sn·p*_Sn) ≫ 1: Pb terkonsentrasi di uap, Sn di residu. Pb residu = komposisi kesetimbangan (garis gelembung) pada suhu dan tekanan itu.
+β_Pb = γ_Pb·p*_Pb / (γ_Sn·p*_Sn) jauh di atas 1: Pb terkonsentrasi di uap, Sn di residu. Pb residu = komposisi kesetimbangan (garis gelembung) pada suhu dan tekanan itu.
 
 | Tekanan | Pb 5% | Pb 1% | Pb 0,1% | Pb 0,05% (LME) |
 |---|---|---|---|---|
@@ -188,7 +188,7 @@ Cek konsistensi: biner Cu-Sn dengan database yang sama memberi Cu cair 0,89% pad
 | S2 distilasi vakum | t paduan S1 | 164,1 | 28% | 597 | ~600 (tungku industri >10 t/hari [@jia2013]); ≤950 (penjual [@chmm]); 792–850 dua tahap [@cn827] | 38.843 | 2.369 |
 | S3 elektrorefining | t katode | 158,0 | 81% | 196 | 180–220 DC, elektrolit asam [@mysteel]; 151 [@kim2014] | 5.846 | 357 |
 
-Teoretis: S0-S1 = panas sensibel + lebur umpan 25 → 350 °C; S2 = panas paduan 350 → 982 °C (suhu operasi realistis §3b = MIVM + ΔT industri) + penguapan kondensat (ΔH_uap Pb 183,6 kJ/mol dari persamaan tekanan uap); S3 = 451,6 Ah/kg Sn × 0,35 V. Selisih terhadap pembanding: S2 -1% terhadap uji industri 600 (η_vdf dikalibrasi ke sana), S3 -2% terhadap titik tengah 200. Biaya listrik total US$38,6/t umpan (L3), dihitung langsung di OPEX (bukan lagi bagian OPEX variabel tetap), sehingga ketidakpastian η_vdf, V_sel, dan CE ikut ke NPV. Bila lelehan datang panas dari tungku pembongkaran board (ST1), energi S0-S1 (12.316 kWh/th) dapat dihemat sebagian besar.
+Teoretis: S0-S1 = panas sensibel + lebur umpan 25 → 350 °C; S2 = panas paduan 350 → 982 °C (suhu operasi desain §3b = MIVM + ΔT industri) + penguapan kondensat (ΔH_uap Pb 183,6 kJ/mol dari persamaan tekanan uap); S3 = 451,6 Ah/kg Sn × 0,35 V. Selisih terhadap pembanding: S2 -1% terhadap uji industri 600 (η_vdf dikalibrasi ke sana), S3 -2% terhadap titik tengah 200. Biaya listrik total US$38,6/t umpan (L3), dihitung langsung di OPEX (bukan lagi bagian OPEX variabel tetap), sehingga ketidakpastian η_vdf, V_sel, dan CE ikut ke NPV. Bila lelehan datang panas dari tungku pembongkaran board (ST1), energi S0-S1 (12.316 kWh/th) dapat dihemat sebagian besar.
 
 
 | Level | Listrik (kWh/th) | Emisi proses tambahan (t CO2/th) | Intensitas (kWh/t Sn jual) | Intensitas (t CO2/t Sn jual) | Sn+Pb umpan ke produk jual |
@@ -240,13 +240,24 @@ Tungku 6 t/hari baru jenuh pada ~252 t solder/bulan. Kapasitas menganggur >90% p
 | L2 | 78,5% | 332 | 85 | 364 | 106 | 258 |
 | L3 | 76,5% | 632 | 85 | 415 | 164 | 251 |
 
+**Pendapatan per sumber** (US$ ribu/tahun; L0 = solder kasar dijual pada p0):
+
+| Level | Sn | Pb | Dross S1 | Ag (slime) | Total | L0 | ΔPendapatan |
+|---|---|---|---|---|---|---|---|
+| L1 | 1.072 | 37 | 35 | 0 | 1.143 | 877 | 267 |
+| L2 | 1.163 | 42 | 35 | 0 | 1.240 | 877 | 364 |
+| L3 | 1.195 | 42 | 35 | 19 | 1.291 | 877 | 415 |
+
 **Hasil kelayakan** (NPV dalam US$ ribu, biaya per kg Sn dalam US$):
 
-| Level | NPV₁₀ sebelum pajak | NPV₁₀ setelah pajak | IRR setelah pajak | Payback (th) | OPEX per kg Sn | Biaya terlevelisasi per kg Sn |
-|---|---|---|---|---|---|---|
-| L1 | 956 | 614 | 60% | 1,8 | 2,39 | 3,15 |
-| L2 | 1.127 | 666 | 39% | 2,7 | 3,44 | 5,36 |
-| L3 | 783 | 349 | 21% | 4,2 | 5,50 | 9,25 |
+| Level | NPV₁₀ sebelum pajak | NPV₁₀ setelah pajak | IRR setelah pajak | Payback (th) | OPEX per kg Sn | Biaya terlevelisasi per kg Sn | Biaya penuh per kg Sn | Penerimaan per kg Sn |
+|---|---|---|---|---|---|---|---|---|
+| L1 | 956 | 614 | 60% | 1,8 | 2,39 | 3,15 | 31,54 | 37,02 |
+| L2 | 1.127 | 666 | 39% | 2,7 | 3,44 | 5,36 | 33,98 | 40,49 |
+| L3 | 783 | 349 | 21% | 4,2 | 5,50 | 9,25 | 38,60 | 43,24 |
+
+Biaya terlevelisasi = (OPEX + anuitas CAPEX) per kg Sn terjual, **tanpa biaya umpan**. Biaya penuh menambahkan biaya peluang umpan, yaitu nilai solder kasar yang tidak lagi dijual pada p0; penerimaan mencakup Sn, Pb, kredit dross, dan Ag. Harga Sn US$40.825/t, Pb US$1.786/t.
+
 
 Setelah pajak: PPh 22%, susut garis lurus 16 tahun (nilai buku sisa dibebankan di tahun 10), modal kerja 1 bulan pendapatan L0 (keluar tahun 0, pulih tahun 10). Analisis inkremental: rugi fiskal tahun awal dianggap mengurangi pajak grup REMIND. Semua NPV di §6–§10 adalah NPV setelah pajak.
 
@@ -273,7 +284,7 @@ Level optimum skenario dross B3: **L2** (NPV US$0,51 juta).
 | b. Natrium sulfida (94% lelehan terbawa) | dijual | 81,7% | 81,1% | 0,70 | 0,77 | 0,45 | L2 | 65,7% | 67,0% | 6,1 | L1 | 62,6% |
 | b. Natrium sulfida (94% lelehan terbawa) | B3 | 81,7% | 81,1% | 0,57 | 0,63 | 0,32 | L2 | 63,6% | 64,9% | 6,0 | L1 | 60,5% |
 
-NPV dalam US$ juta. 4,4 t solder/bulan = skala realistis REMIND (~175 t limbah elektronik/bulan semua jenis [@remind2025], yield 2,5%). CAPEX pemulihan: a US$12.500 (asumsi tim), b US$40.000 (asumsi tim). Skenario b: reagen 0,195 kg Na2S/kg dross pada US$518/t + pemanasan 0,25 kWh/kg. Sn terikat Cu6Sn5 tidak dikredit di kedua skenario.
+NPV dalam US$ juta. 4,4 t solder/bulan = laju historis REMIND bila semua limbah elektronik adalah board TV (~175 t/bulan semua jenis [@remind2025], yield 2,5%). CAPEX pemulihan: a US$12.500 (asumsi tim), b US$40.000 (asumsi tim). Skenario b: reagen 0,195 kg Na2S/kg dross pada US$518/t + pemanasan 0,25 kWh/kg. Sn terikat Cu6Sn5 tidak dikredit di kedua skenario.
 
 
 Level optimum base case: **L2** (NPV US$0,67 juta). Nilai 10 poin payable Sn ≈ US$159.378/tahun.
@@ -324,6 +335,8 @@ Tidak tercapai = L3 butuh payable katode di atas 99,5% nilai Sn. Aturan keputusa
 **Gerbang G0 (L1): uji gabungan.** Bangun L1 bila NPV L1 ≥ 0 setelah semua data Fase 0 dimasukkan sekaligus: skala, p0 dari faktur, kuotasi paduan, pemulihan uji lab, harga dross, dan penawaran CAPEX. Ambang yang dihitung satu per satu tidak boleh digabung dengan "dan". Pada 4,4 t, payable paduan 76,8% (ambang bila pemulihan 80%) dan pemulihan 43% (ambang bila payable 85%) bersama-sama memberi NPV L1 US$-0,22 juta. Payable paduan juga tidak sejajar dengan p0: p0 dikalikan seluruh Sn umpan, sedangkan payable paduan hanya Sn yang masuk paduan, sehingga tiap kenaikan p0 1 poin menuntut payable paduan naik 1,28 poin pada pemulihan 80% dan 1,45 poin pada 40%.
 
 Tabel baca cepat: payable paduan L1 minimum (% nilai Sn; Pb dibayar 60% LME) menurut p0 dan pemulihan pemisah dross; parameter lain base. "–" = butuh payable di atas 99,5%.
+
+Basis kuotasi: payable paduan = % nilai Sn di paduan, ditambah Pb dibayar 60% LME. Ekuivalen per kg paduan L1 (Sn 47,5%, Pb 52,4%): payable 85% = US$17,03/kg paduan, dan tiap 1 poin payable = US$0,194/kg. Kuotasi per kg paduan tanpa kredit Pb terpisah dikonversi dengan angka ini sebelum dibaca pada tabel.
 
 **4,4 t solder/bulan, dross dijual**
 
@@ -536,7 +549,7 @@ Baris terakhir memakai sebaran p0 segitiga 40–55–90% seperti versi sebelumny
 | harga_ag | 0,00 | 0 | 0,00 | 0 | 0,01 | 0 |
 | pay_ag_slime | 0,00 | 0 | 0,00 | 0 | 0,01 | 0 |
 
-S1 = indeks Sobol orde-1, porsi varians output yang dijelaskan parameter itu sendiri. EVPPI = kenaikan harapan NPV bila nilai parameter itu diketahui pasti sebelum memilih level (L0–L3). EVPI semua parameter: US$100.138 @4,4 t, US$94.609 @7,5 t, US$192.513 @30 t. EVPPI tidak aditif: jumlahnya dapat melebihi EVPI. Estimasi binning 20 bin dari sampel §9.1–9.3; parameter acak (dummy) memberi EVPPI 0, jadi nilai > 0 bukan noise. Bila EVPPI kecil sementara S1 besar, parameter itu menentukan besar NPV tetapi tidak mengubah keputusan level.
+S1 = indeks Sobol orde-1, porsi varians output yang dijelaskan parameter itu sendiri. EVPPI = kenaikan harapan NPV bila nilai parameter itu diketahui pasti sebelum memilih level (L0–L3). EVPI semua parameter: US$100.138 @4,4 t, US$94.609 @7,5 t, US$192.513 @30 t. EVPPI tidak aditif: jumlahnya dapat melebihi EVPI. Estimasi binning 20 bin dari sampel §9.1, §9.2, dan §9.3; parameter acak (dummy) memberi EVPPI 0, jadi nilai > 0 bukan noise. Bila EVPPI kecil sementara S1 besar, parameter itu menentukan besar NPV tetapi tidak mengubah keputusan level.
 
 ## 9.6 Nilai data Fase 0 (aturan gabungan)
 
@@ -626,8 +639,8 @@ Energi dan parameter elektrolisis menggeser NPV kurang dari US$0,05 juta dan tid
 | Fakta | Nilai | Implikasi ke model | Sumber |
 |---|---|---|---|
 | Pendanaan REMIND (Mei 2025) | US$1,3 juta | CAPEX L2 = 25%, L3 = 48% dari putaran itu | [@remind2025] |
-| Rencana REMIND | fasilitas pemurnian hidro- dan pirometalurgi dalam 1–3 tahun | unit solder ke Sn sejalan rencana itu | [@remind2025] |
-| Limbah elektronik diolah | ~3.500 t (Sep 2023–Mei 2025) ≈ 175 t/bulan, semua jenis | brief 300 t board/bulan ≈ 1,7× laju rata-rata itu; skala realistis ≤4,4 t solder/bulan | [@remind2025] |
+| Rencana REMIND | fasilitas pemurnian hidro- dan pirometalurgi dalam 1–3 tahun | dana itu untuk pemisahan fisik; CAPEX L2–L3 butuh pendanaan tambahan yang memang direncanakan REMIND. Jendela 1–3 tahun dihitung sejak Mei 2025: L1 dapat masuk, L2–L3 kemungkinan di luarnya (Lampiran L.3) | [@remind2025] |
+| Limbah elektronik diolah | ~3.500 t (Sep 2023–Mei 2025) ≈ 175 t/bulan, semua jenis; target 6.000 t pada akhir 2025 (≈357 t/bulan) | laju historis ≈ 4,4 t solder/bulan bila semua board TV (porsi board menarik ke bawah); target 6.000 t setara ≈ 8,9 t solder/bulan, di atas titik silang L1–L2 (§7) | [@remind2025] |
 | Yield solder dari board | 2,5%, belum diukur di REMIND | skala di §7–§8 dihitung untuk rentang lebar | [@brief] |
 | Pembeli domestik | belum ada kuotasi tertulis | p0 dan payable L1–L3 tetap asumsi; kuotasi adalah data pertama yang dicari | asumsi tim |
 | Ekspor | Permendag 5 dan 6/2026 mengubah syarat ekspor komoditas strategis | asumsi jual domestik; ekspor = risiko regulasi | [@hukumonline2026] |

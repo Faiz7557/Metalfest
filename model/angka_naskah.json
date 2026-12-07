@@ -145,6 +145,12 @@
  "mc_real_med_l1": "-0,05",
  "mc_real_layak_l1": "43%",
  "evpi_real": "100",
+ "evppi_real_d_pay_l1": "58",
+ "evppi_real_m_capex": "20",
+ "evppi_real_pay_dross_sn": "12",
+ "evppi_real_s1_pulih_a": "10",
+ "evppi_real_d_pay_l2": "3",
+ "evppi_real_s1_terbawa": "3",
  "nilai_f0_real": "89",
  "p_rugi_f0_real": "10%"
 }

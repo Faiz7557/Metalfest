@@ -233,9 +233,22 @@ def seksi_model():
     return seksi
 
 
+def _seksi_ke_sub():
+    """§ model -> nomor sub-bagian lampiran (mis. "8" -> "G.3"), mengikuti urutan sumber di C.LAMPIRAN."""
+    sub = {}
+    for kode, _, sumber in C.LAMPIRAN:
+        model = [x.split(":", 1)[1].rstrip(".") for x in sumber if x.startswith("model:")]
+        sub |= {k: f"{kode}.{i}" for i, k in enumerate(model, 1)}
+    return sub
+
+
 def ganti_rujukan_seksi(s):
+    sub = _seksi_ke_sub()
+
     def f(m):
         k = m.group(1)
+        if k in sub:
+            return "Lampiran " + sub[k]
         return "Lampiran " + SEKSI_KE_LAMPIRAN.get(k, SEKSI_KE_LAMPIRAN.get(k.split(".")[0], "?"))
     s = re.sub(r"§(\d+[a-z]?(?:\.\d)?)", f, s)
     # "Lampiran G dan Lampiran G" -> "Lampiran G"; "Lampiran F–Lampiran I" -> "Lampiran F–I"
