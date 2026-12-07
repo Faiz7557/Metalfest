@@ -198,23 +198,21 @@ def ambang_maks(p, s):
     return max(m.ambang_p0(p, lv, s) for lv in m.LEVEL)
 
 
-SKALA_POHON = (2.5, m.S_REAL, 7.5, 15, 30)
+SKALA_POHON = (m.S_REAL, 7.5, 15, 30)
 
 
-def ambang_gerbang(p):
-    """Ambang tiap gerbang per skala (parameter lain pada base). Dipakai pohon keputusan dan dicek ke JSON."""
-    out = {}
-    for sk in SKALA_POHON:
-        im = m.selisih_pay_impas(p, sk)
-        out[sk] = {"l1": m.ambang_payable_l1(p, sk) - p["p0"], "pulih": m.pulih_min(p, "L1", sk),
-                   "l2": im, "ag": m.ambang_ag(p, sk)}
-    return out
+def tabel_gerbang(p):
+    """Tabel baca cepat gerbang (parameter lain pada base): A = payable paduan L1 minimum menurut p0 x pemulihan
+    dross (4,4 t, dross dijual); B = selisih crude tin - paduan minimum (G1, rentang tekanan) dan ambang Ag (G2)."""
+    a = {(p0, r): m.payable_l1_min(p, m.S_REAL, p0, r) for p0 in m.P0_GRID for r in m.PULIH_GRID}
+    b = {sk: {"g1": [m.selisih_l2_min(p, sk, t) for t in (m.TEKANAN_GRID[0], m.TEKANAN_GRID[-1])],
+              "ag": m.ambang_ag(p, sk)} for sk in SKALA_POHON}
+    return a, b
 
 
 def pohon_keputusan(p):
-    """Gambar 3 naskah (satu kolom): Fase 0 lalu gerbang G0-G2, dengan tabel ambang per skala."""
-    amb = ambang_gerbang(p)
-    smin, pmaks = m.skala_min(p, "L1"), m.tekanan_maks(p, 7.5)
+    """Gambar 3 naskah (satu kolom): Fase 0 lalu gerbang G0-G2 sebagai uji gabungan, dengan tabel baca cepat."""
+    tab_a, tab_b = tabel_gerbang(p)
     W, H = 3.05, 5.1
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -248,45 +246,53 @@ def pohon_keputusan(p):
         ax.text((xa + wa / 2 + xb - wb / 2) / 2, ya + 0.03, "tidak", ha="center", va="bottom", fontsize=7)
 
     xc, wc, xr, wr = 1.04, 2.0, 2.72, 0.6
-    pc = lambda v: angka(v * 100, ".1f")
-    f0 = node(W / 2, 4.9, 2.95, ["Fase 0: ukur skala, minta kuotasi pembeli,", "uji lab pemisah dross"],
-              fc="#f2f2f2", ec=ABU2)
-    q1 = node(xc, 4.35, wc, [f"Skala ≥{angka(smin, '.1f')} t solder/bulan?"])
-    q2 = node(xc, 3.77, wc, ["G0: payable paduan L1 − p0 dan", "pemulihan dross ≥ tabel?"])
-    l1 = daun(xc, 3.21, wc, "L1", "L1: kettle + pemisah dross")
-    q3 = node(xc, 2.65, wc, ["G1: crude tin − paduan L1 ≥ tabel,",
-                            f"tungku ≤{angka(pmaks, '.1f')} Pa pada ≤{angka(p['s2_t_maks'] - 273.15)} °C?"])
-    l2 = daun(xc, 2.09, wc, "L2", "L2: + distilasi vakum S2")
-    q4 = node(xc, 1.53, wc, ["G2: Ag ≥ tabel; Sb, Bi, As", "di bawah batas LME?"])
-    l3 = daun(xc, 1.01, wc, "L3", "L3: + elektrorefining S3")
-    for a_, b_ in ((f0, q1),):
-        turun(a_, b_, None)
-    for a_, b_ in ((q1, q2), (q2, l1), (q3, l2), (q4, l3)):
+    f0 = node(W / 2, 4.88, 2.95, ["Fase 0: faktur p0, skala, kuotasi paduan dan crude tin,",
+                                  "harga dross, uji lab pemisah, penawaran tungku"], fc="#f2f2f2", ec=ABU2)
+    q1 = node(xc, 4.36, wc, ["G0: NPV L1 ≥ 0 dengan semua", "data Fase 0? (baca cepat: tabel A)"])
+    l1 = daun(xc, 3.90, wc, "L1", "L1: kettle + pemisah dross")
+    q2 = node(xc, 3.44, wc, ["G1: crude tin (uji distilasi) − paduan", "≥ tabel B pada jaminan tungku?"])
+    l2 = daun(xc, 2.98, wc, "L2", "L2: + distilasi vakum S2")
+    q3 = node(xc, 2.52, wc, ["G2: Ag ≥ tabel B; Sb, Bi, As", "sesuai spesifikasi pembeli?"])
+    l3 = daun(xc, 2.06, wc, "L3", "L3: + elektrorefining S3")
+    turun(f0, q1, None)
+    for a_, b_ in ((q1, l1), (q2, l2), (q3, l3)):
         turun(a_, b_)
-    turun(l1, q3, "beroperasi"), turun(l2, q4, "beroperasi")
-    for q, lv, teks in ((q1, "L0", "L0"), (q2, "L0", "L0"), (q3, "L1", "tetap L1"), (q4, "L2", "tetap L2")):
+    turun(l1, q2, "beroperasi"), turun(l2, q3, "beroperasi")
+    for q, lv, teks in ((q1, "L0", "L0"), (q2, "L1", "tetap L1"), (q3, "L2", "tetap L2")):
         kanan(q, daun(xr, q[1], wr, lv, teks))
 
-    # tabel ambang per skala (parameter lain pada base)
-    kol = [1.27 + 0.355 * i for i in range(len(SKALA_POHON))]
-    baris = [("Skala (t/bulan)", [angka(sk, "g") for sk in SKALA_POHON]),
-             ("G0: L1 − p0 (poin)", [pc(amb[sk]["l1"]) for sk in SKALA_POHON]),
-             ("G0: pemulihan dross", [angka(amb[sk]["pulih"] * 100) + "%" if amb[sk]["pulih"] is not None else "–"
-                                      for sk in SKALA_POHON]),
-             ("G1: crude − L1 (poin)", [pc(amb[sk]["l2"]) if amb[sk]["l2"] is not None else "–"
-                                       for sk in SKALA_POHON]),
-             ("G2: Ag (%)", [angka(amb[sk]["ag"] * 100, ".2f") if amb[sk]["ag"] is not None else "–"
-                             for sk in SKALA_POHON])]
-    y0 = 0.66
-    for i, (lab, sel) in enumerate(baris):
-        y = y0 - i * 0.135
-        ax.text(0.06, y, lab, ha="left", va="center", fontsize=7, weight="bold" if i == 0 else "normal")
-        for x, t in zip(kol, sel):
-            ax.text(x, y, t, ha="center", va="center", fontsize=7, weight="bold" if i == 0 else "normal")
-    ax.plot([0.06, W - 0.06], [y0 - 0.068] * 2, color=ABU2, lw=0.6)
+    def tabel(y, judul, kepala, baris, x0, dx, tebal=()):
+        for j, t in enumerate(judul):
+            ax.text(0.06, y - j * lh, t, ha="left", va="center", fontsize=7, weight="bold" if j == 0 else "normal")
+        y -= len(judul) * lh + 0.03
+        for i, (lab, sel) in enumerate([kepala] + baris):
+            yy = y - i * 0.13
+            b = "bold" if i == 0 or lab in tebal else "normal"
+            ax.text(0.06, yy, lab, ha="left", va="center", fontsize=7, weight=b)
+            for k, t in enumerate(sel):
+                ax.text(x0 + dx * k, yy, t, ha="center", va="center", fontsize=7, weight=b)
+        ax.plot([0.06, W - 0.06], [y - 0.065] * 2, color=ABU2, lw=0.6)
+        return y - len(baris) * 0.13
+
+    pc = lambda v: "–" if v is None else angka(v * 100, ".1f")
+    base_p0 = f"p0 {angka(p['p0'] * 100)}%"
+    y = tabel(1.83, [f"A. G0 pada {angka(m.S_REAL, 'g')} t, dross dijual",
+                     "payable paduan L1 minimum (% nilai Sn; Pb 60% LME)"],
+              ("pemulihan", [angka(r * 100) + "%" for r in m.PULIH_GRID]),
+              [(f"p0 {angka(p0 * 100)}%", [pc(tab_a[(p0, r)]) if tab_a[(p0, r)] else ">99,5"
+                                                 for r in m.PULIH_GRID]) for p0 in m.P0_GRID],
+              0.95, 0.37, tebal=(base_p0,))
+    t1, t2 = m.TEKANAN_GRID[0], m.TEKANAN_GRID[-1]
+    naik = max(tab_b[sk]["g1"][1] - tab_b[sk]["g1"][0] for sk in SKALA_POHON)
+    tabel(y - 0.17, ["B. G1 dan G2 menurut skala",
+                    f"G1 pada tungku {angka(t1, 'g')} Pa; naik ≤{pc(naik)} poin pada {angka(t2, 'g')} Pa"],
+          ("skala (t/bulan)", [angka(sk, "g") for sk in SKALA_POHON]),
+          [("G1: crude − paduan, poin", [pc(tab_b[sk]["g1"][0]) for sk in SKALA_POHON]),
+           ("G2: Ag, %", [angka(tab_b[sk]["ag"] * 100, ".3f") for sk in SKALA_POHON])],
+          1.6, 0.4)
     fig.savefig(OUT / "pohon_keputusan.png", dpi=300)
     plt.close(fig)
-    return amb, smin, pmaks
+    return tab_a, tab_b
 
 
 ABU, ABU2 = "#9a9a9a", "#cfcfcf"
@@ -348,7 +354,8 @@ def pemulihan_dross(p):
     return rec, npv
 
 
-PENDEK = {"p0": "p0 solder kasar 40–77%", "harga_sn": "harga Sn 36–49 rb US$/t",
+_t = next(t for t in m.TORNADO if t[1] == "p0")                    # rentang p0 dari model, bukan ketikan
+PENDEK = {"p0": f"p0 solder kasar {angka(_t[2] * 100)}–{angka(_t[3] * 100)}%", "harga_sn": "harga Sn 36–49 rb US$/t",
           "d_pay": "payable produk −5/+3 poin", "m_capex": "CAPEX ×0,5–2", "m_opex": "OPEX tetap ×0,8–1,3",
           "s1_dross_pulih": "oksida dross pulih 20–70%", "s1_terbawa": "lelehan terbawa 0,8–2,8",
           "s1_sn_per_lain": "Sn terikat Fe/Ni 0–2", "pay_dross_sn": "kredit Sn dross 0–40%",
@@ -363,8 +370,9 @@ def ketidakpastian(p):
     a1, a2, a3 = (f.subplots() for f in fig.subfigures(3, 1, height_ratios=[1.15, 1.1, 1.15]))
     # (a) peluang tiap level terbaik (Monte Carlo)
     skala = [2, 3, 5, 7.5, 10, 15, 20, 30, 50, 100]
-    _, best75, _, npv = m.monte_carlo(7.5)
-    peluang = [best75 if sk == 7.5 else m.monte_carlo(sk, n=2000)[1] for sk in skala]
+    tetap = {"p0": p["p0"]}                              # p0 dari faktur REMIND (Lampiran I 9.4: kepekaan p0)
+    _, best75, _, npv = m.monte_carlo(7.5, tetap=tetap)
+    peluang = [best75 if sk == 7.5 else m.monte_carlo(sk, n=2000, tetap=tetap)[1] for sk in skala]
     lv_urut = ("L0", "L1", "L2", "L3")
     ys = [[b[lv] * 100 for b in peluang] for lv in lv_urut]
     assert all(abs(sum(b.values()) - 1) < 1e-9 for b in peluang)
@@ -383,7 +391,7 @@ def ketidakpastian(p):
     a1.set_xscale("log"), a1.set_xlim(2, 100), a1.set_ylim(0, 100)
     a1.set_xticks([2, 5, 10, 20, 50, 100], ["2", "5", "10", "20", "50", "100"])
     a1.set_xlabel("Skala (t solder kasar/bulan)", fontsize=7), a1.set_ylabel("% iterasi", fontsize=7)
-    _gaya(a1, "(a) Peluang tiap level menjadi terbaik (Monte Carlo)")
+    _gaya(a1, f"(a) Peluang tiap level terbaik (Monte Carlo, p0 {angka(p['p0'] * 100)}%)")
 
     # (b) sebaran NPV pada 7,5 t
     semua = sorted(v / 1e6 for lv in ("L1", "L2", "L3") for v in npv[lv])
@@ -429,21 +437,21 @@ def ketidakpastian(p):
 
 def peta_jalan(p):
     """Gambar L.1: Gantt implementasi bertahap + gerbang keputusan (sumber: Lampiran L, tabel L.1 dan L.3)."""
-    sel = m.ambang_payable_l1(p, m.S_REAL) - p["p0"]
-    pulih = m.pulih_min(p, "L1", m.S_REAL)
-    impas, pmaks = m.selisih_pay_impas(p, 7.5), m.tekanan_maks(p, 7.5)
-    gerbang = [(3, "G0", f"skala ≥{angka(m.skala_min(p, 'L1'), '.1f')} t; L1 − p0 ≥{angka(sel * 100, '.1f')} "
-                         f"poin; pemulihan dross ≥{angka(pulih * 100)}% ({angka(m.S_REAL, 'g')} t); izin terbit"),
-               (9, "G1", f"crude tin − L1 ≥{angka(impas * 100, '.1f')} poin (7,5 t); "
-                         f"tungku ≤{angka(pmaks, '.1f')} Pa pada ≤{angka(p['s2_t_maks'] - 273.15)} °C"),
-               (21, "G2", f"Ag ≥{angka(m.ambang_ag(p, 7.5) * 100, '.3f')}% (pada 7,5 t); Sb, Bi, As di bawah batas")]
+    g1 = {sk: m.selisih_l2_min(p, sk, p["s2_p"]) for sk in (m.S_REAL, 7.5)}
+    ag = m.ambang_ag(p, 7.5)
+    gerbang = [(12, "G0", "NPV L1 ≥ 0 dengan semua data Fase 0 (baca cepat: tabel A Gambar 3); "
+                          "persetujuan lingkungan (AMDAL) terbit"),
+               (18, "G1", f"crude tin (uji distilasi) − paduan ≥{angka(g1[m.S_REAL] * 100, '.1f')} poin pada "
+                          f"{angka(m.S_REAL, 'g')} t ({angka(g1[7.5] * 100, '.1f')} pada 7,5 t), pada jaminan vendor tungku"),
+               (30, "G2", f"Ag ≥{angka(ag * 100, '.3f')}% pada 7,5 t (per skala: tabel B Gambar 3); "
+                          "Sb, Bi, As sesuai spesifikasi pembeli")]
     cx = {lv: m.capex_level(p, lv, 7.5) for lv in m.LEVEL}
     # (label, mulai bangun, selesai bangun, akhir operasi, warna, CAPEX kumulatif, posisi label CAPEX (x, dy, ha))
-    baris = [("Assay, izin", 0, 3, None, ABU, None, None),
-             ("L1 kettle + pemisah", 3, 6, 27, LEVEL_WARNA["L1"], cx["L1"], (6.3, -0.33, "left")),
-             ("L2 tungku S2", 9, 15, 27, LEVEL_WARNA["L2"], cx["L2"], (15.3, -0.33, "left")),
-             ("Pilot sel S3", 15, 21, None, ABU2, None, None),
-             ("L3 sel S3", 21, 27, None, LEVEL_WARNA["L3"], cx["L3"], (20.6, 0, "right"))]
+    baris = [("Fase 0: data, izin", 0, 12, None, ABU, None, None),
+             ("L1 kettle + pemisah", 12, 15, 36, LEVEL_WARNA["L1"], cx["L1"], (15.3, -0.33, "left")),
+             ("L2 tungku S2", 18, 24, 36, LEVEL_WARNA["L2"], cx["L2"], (24.3, -0.33, "left")),
+             ("Pilot sel S3", 24, 30, None, ABU2, None, None),
+             ("L3 sel S3", 30, 36, None, LEVEL_WARNA["L3"], cx["L3"], (29.6, 0, "right"))]
     fig, ax = plt.subplots(figsize=(6.1, 3.0), layout="constrained")
     for i, (lab, a, b, op, c, capex, pos) in enumerate(baris):
         y = len(baris) - 1 - i
@@ -456,23 +464,26 @@ def peta_jalan(p):
         if capex:
             ax.text(pos[0], y + pos[1], f"CAPEX US${angka(capex / 1e3)} rb", fontsize=7, color=TEKS,
                     va="center", ha=pos[2])
+    ax.text(6, len(baris) - 1, "AMDAL: G0 bulan 12" + chr(10) + "(jalur cepat UKL-UPL: bulan 3)", ha="center", va="center",
+            fontsize=7, color=TEKS, linespacing=1.0)
     for x, g, _ in gerbang:
         ax.axvline(x, color=TEKS, lw=0.6, ls=(0, (2, 2)), zorder=0)
         ax.text(x, len(baris) - 0.45, g, ha="center", va="bottom", fontsize=7, weight="bold",
                 bbox=dict(boxstyle="round,pad=0.12", fc="#ffffff", ec=TEKS, lw=0.6))
-    ax.text(0.4, -1.1, chr(10).join(f"{g}: {syarat}" for _, g, syarat in gerbang), fontsize=7, color=TEKS,
-            va="center", linespacing=1.25, zorder=3,
-            bbox=dict(boxstyle="round,pad=0.3", fc="#ffffff", ec=ABU2, lw=0.6))
+    kotak_g = ax.text(-0.2, -1.1, chr(10).join(f"{g}: {syarat}" for _, g, syarat in gerbang), fontsize=7, color=TEKS,
+                      va="center", linespacing=1.25, zorder=3, transform=mtransforms.blended_transform_factory(
+                          ax.transAxes, ax.transData), bbox=dict(boxstyle="round,pad=0.3", fc="#ffffff", ec=ABU2, lw=0.6))
+    kotak_g.set_in_layout(False)                      # kotak syarat boleh melebar ke bawah label sumbu y
     ax.set_yticks(range(len(baris)), [r[0] for r in reversed(baris)], fontsize=7)
-    ax.set_xlim(0, 27), ax.set_ylim(-1.75, len(baris) + 0.05)
-    ax.set_xticks([0, 3, 6, 9, 15, 21, 27])
+    ax.set_xlim(0, 36), ax.set_ylim(-1.75, len(baris) + 0.05)
+    ax.set_xticks([0, 3, 12, 15, 18, 24, 30, 36])
     ax.set_xlabel("Bulan sejak keputusan memulai Fase 0", fontsize=7)
     _gaya(ax, "Peta jalan bertahap dan gerbang keputusan")
     ax.spines["left"].set_visible(False), ax.tick_params(axis="y", length=0)
     fig.savefig(OUT / "peta_jalan.png", dpi=300)
     plt.close(fig)
     assert [g[0] for g in gerbang] == sorted(g[0] for g in gerbang)
-    return sel, pulih
+    return g1, ag
 
 
 if __name__ == "__main__":
@@ -483,14 +494,13 @@ if __name__ == "__main__":
     nb = diagram_alir(p, 7.5)
     diagram_alir_kolom(p, 7.5, nb)
     # angka di gambar = angka naskah (angka_naskah.json), dengan pembulatan yang sama
-    amb, smin, pmaks = pohon_keputusan(p)
-    assert angka(smin, ".1f") == js["skala_min_l1"] and angka(pmaks, ".1f") == js["p_maks"]
-    assert angka(amb[7.5]["l1"] * 100, ".1f") == js["sel_l1_min"]
-    assert angka(amb[m.S_REAL]["l1"] * 100, ".1f") == js["sel_l1_min_real"]
-    assert angka(amb[m.S_REAL]["pulih"] * 100) + "%" == js["pulih_min_l1_real"]
-    assert angka(amb[7.5]["pulih"] * 100) + "%" == js["pulih_min_l1"]
-    assert angka(amb[7.5]["l2"] * 100, ".1f") == js["impas_pay"]
-    assert angka(amb[7.5]["ag"] * 100, ".3f") + "%" == js["ag_ambang"]
+    tab_a, tab_b = pohon_keputusan(p)
+    assert angka(tab_a[(p["p0"], 0.4)] * 100, ".1f") + "%" == js["pay_g0_real_40"]
+    assert angka(tab_a[(p["p0"], 0.8)] * 100, ".1f") + "%" == js["pay_g0_real_80"]
+    assert angka(tab_b[m.S_REAL]["g1"][0] * 100, ".1f") == js["sel_l2_real_12"]
+    assert angka(tab_b[7.5]["g1"][0] * 100, ".1f") == js["impas_pay"]
+    assert angka(tab_b[7.5]["g1"][1] * 100, ".1f") == js["sel_l2_30"]
+    assert angka(tab_b[7.5]["ag"] * 100, ".3f") + "%" == js["ag_ambang"]
     rec, npv = pemulihan_dross(p)
     assert angka(rec[1] * 100, ".1f") + "%" == js["rec_l2"] and angka(rec[0] * 100, ".1f") + "%" == js["rec_l2_tanpa"]
     assert angka(rec[2] * 100, ".1f") + "%" == js["rec_l2_b"]
@@ -499,8 +509,9 @@ if __name__ == "__main__":
     assert angka(npv[(1, m.S_REAL, "L1", 0)], ".2f") == js["npv_real_l1"]
     best75 = ketidakpastian(p)
     assert all(angka(v * 100) + "%" == js["mc_" + k.lower()] for k, v in best75.items())
-    sel, pulih = peta_jalan(p)
-    assert angka(sel * 100, ".1f") == js["sel_l1_min_real"] and angka(pulih * 100) + "%" == js["pulih_min_l1_real"]
+    g1, ag = peta_jalan(p)
+    assert angka(g1[m.S_REAL] * 100, ".1f") == js["sel_l2_real_12"] and angka(g1[7.5] * 100, ".1f") == js["impas_pay"]
+    assert angka(ag * 100, ".3f") + "%" == js["ag_ambang"]
     z, skala, p0s = peta_keputusan(p)
     # self-check: neraca tertutup; sel peta di dekat base sama dengan terbaik() langsung
     keluar = sum(sum(nb[k].values()) for k in ("skim_S0", "dross_S1", "kondensat_S2", "katoda_S3", "slime_S3"))
