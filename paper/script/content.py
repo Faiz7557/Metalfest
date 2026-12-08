@@ -34,14 +34,14 @@ AFILIASI = ["^{1}Teknologi Sains Data, Fakultas Teknologi Maju dan Multidisiplin
 
 ABSTRAK = (
     "PT Daur Material Indonesia (REMIND) menjual solder kasar Sn-Pb dari *board* TV apa adanya, padahal Sn "
-    "menyumbang 96% nilai Sn+Pb-nya. Fluks tidak memisahkan Sn dari Pb yang larut dalam satu fasa cair. Rute "
+    "menyumbang 96% nilai Sn+Pb-nya. Rute "
     "*liquation* (S0), *drossing* Cu_{6}Sn_{5} dengan pemisah *dross* (S1), distilasi vakum (S2), dan "
-    "elektrorefining sulfat (S3) diuji secara termodinamika dan tekno-ekonomi (Monte Carlo). Pada {=skala_real} t solder/bulan, nilai kini bersih (NPV) paduan bersih (L1) "
+    "elektrorefining sulfat (S3) diuji secara termodinamika dan tekno-ekonomi (Monte Carlo). Pada {=skala_real} t solder/bulan, nilai kini bersih (NPV) paduan Sn-Pb (L1) "
     "US${=npv_real_l1} juta, tetapi mediannya US${=mc_real_med_l1} juta karena *payable* paduan, pemulihan *dross*, "
-    "dan harga *dross* belum diukur; data Fase 0 bernilai ≤US${=nilai_f0_real} ribu. Aturannya “data dulu, "
-    "baru bangun”: *kettle* L1, atau paket L1+L2, hanya bila NPV-nya ≥0 dengan semua data Fase 0 (pada "
+    "dan harga *dross* belum diukur; data uji awal (Fase 0) bernilai ≤US${=nilai_f0_real} ribu. Aturannya “data dahulu, "
+    "baru bangun”: bangun L1 (atau L1 dan L2 sekaligus) hanya bila NPV-nya ≥0 dengan semua data Fase 0 (pada "
     "*payable* solder kasar {=p0}, pemulihan {=pulih_a}, dan *dross* dijual, paduan dibayar ≥{=pay_g0_real_80} nilai Sn); tungku *crude tin* "
-    "{=sn_crude}% Sn (L2) bila kuotasinya ≥{=sel_l2_real_12} poin di atas paduan."
+    "{=sn_crude}% Sn (L2) bila pembeli membayar *crude tin* ≥{=sel_l2_real_12} poin *payable* di atas paduan."
 )
 
 KATA_KUNCI = ["aturan keputusan", "*crude tin*", "distilasi vakum", "*dross*", "solder Sn-Pb"]
@@ -90,7 +90,7 @@ ISI = [
           "model* (MIVM) Pb-Sn [@tao2000; @gao2018], yang memberi {=pb_mivm_metallo}% Pb pada titik industri itu. "
           "*Dross* S1 diserahkan ke "
           "pemanfaat limbah B3 berizin [@pp22] dengan kompensasi US${=kredit_dross_kg}/kg, setara harga lapak *dross* "
-          "solder AS [@rockaway]; skenario tanpa kompensasi berbiaya Rp{=biaya_b3}/kg ditampilkan berdampingan. "
+          "solder AS [@rockaway_dross]; skenario tanpa kompensasi berbiaya Rp{=biaya_b3}/kg ditampilkan berdampingan. "
           "Kelayakan dihitung inkremental terhadap L0 dengan belanja modal (CAPEX), biaya operasi (OPEX), pajak 22%, "
           "dan masa naik produksi. Sebanyak {=n_param} parameter tak pasti diuji dengan Monte Carlo 10.000 iterasi (Lampiran I)."),
 
@@ -129,16 +129,16 @@ ISI = [
           "[@rockaway]."),
     ("h2", "3.3 Aturan keputusan"),
     ("p", "Setiap gerbang (Gambar 3) adalah satu uji gabungan: bangun bila NPV ≥ 0 dengan semua data Fase 0 "
-          "sekaligus. Ambang tunggal tidak boleh digabung: *payable* paduan {=pay_g0_real_80} dan pemulihan "
+          "sekaligus. G0 mendahului L1, G1 mendahului L2, dan G2 mendahului L3; pra-gerbang G0a menyaring data sebelum "
+          "AMDAL (Gambar 6). Ambang tunggal tidak boleh digabung: *payable* paduan {=pay_g0_real_80} dan pemulihan "
           "{=pulih_min_l1_real}, masing-masing di ambangnya, bersama memberi NPV L1 "
           "US${=gab_npv_real} juta pada {=skala_real} t/bulan. Laju historis REMIND (~3.500 t limbah elektronik dalam "
-          "20 bulan [@remind2025]) setara ~{=skala_real} t solder/bulan bila semuanya *board* TV; porsi *board* TV "
-          "menarik skala ke bawah, target 6.000 t pada akhir 2025 [@remind2025] (~8,9 t solder/bulan) ke atas. Di "
+          "20 bulan [@remind2025]) setara ~{=skala_real} t solder/bulan bila semuanya *board* TV. Di "
           "bawah {=skala_min_l1} t/bulan tidak ada level yang layak, pada {=skala_real} t/bulan L1 optimum, dan L2 "
           "unggul di atas {=x12} t/bulan (Gambar 4), sehingga pertumbuhan dapat meloloskan G1."),
     ("p", "Batas tungku {=t_s2_maks} °C berasal dari listing tungku lab lain [@dming] (asumsi konservatif). Pada "
           "10 Pa suhu harus naik ke {=t_s2_10pa} °C (NPV L2 US${=npv_l2_10pa} juta); pada {=t_s2} °C *crude tin* "
-          "membawa lebih banyak Pb (US${=npv_l2_10pa_982} juta). Maka G1 memakai tekanan dan suhu jaminan "
+          "membawa lebih banyak Pb (US${=npv_l2_10pa_982} juta). Karena itu, G1 memakai tekanan dan suhu jaminan "
           "vendor."),
     ("fig", "pohon_keputusan.png", "Gambar 3. Aturan keputusan bergerbang (sumber: Lampiran L)."),
     ("fig", "peta_keputusan.png", "Gambar 4. Level dengan NPV tertinggi per skala dan p_{0} (L0: tidak ada level layak)."),
@@ -147,23 +147,23 @@ ISI = [
           "(US${=mc_rata_l2} juta); pada {=skala_real} t/bulan, NPV L1 hanya {=mc_real_layak_l1} berpeluang positif, "
           "tetapi pada p_{0} 50% L2 rata-rata positif dan pada 60% peluang L0 {=p0s60_real_l0} (Lampiran I.4). "
           "Nilai data Fase 0, yaitu batas atas biayanya, US${=nilai_f0_real} ribu pada {=skala_real} t/bulan, terbesar dari "
-          "*payable* paduan dan CAPEX (Gambar 5). Ag di atas ambang tabel B ({=ag_ambang_real} pada {=skala_real} t, {=ag_ambang} pada {=skala} t) "
+          "*payable* paduan dan CAPEX (Gambar 5). Ag di atas ambang panel B ({=ag_ambang_real} pada {=skala_real} t, {=ag_ambang} pada {=skala} t) "
           "menggeser pilihan ke L3; acuan 0,02% dari satu lot solder elektronik [@ferrell1976]."),
     ("fig", "nilai_data.png", "Gambar 5. Nilai data Fase 0 (Lampiran I.5 dan I.6)."),
     ("h2", "3.4 Energi, lingkungan, dan K3"),
-    ("p", "Intensitas rute L2 {=kwh_t_sn} kWh dan {=tco2_t_sn} t CO_{2} per ton Sn, dengan biaya listrik hanya "
+    ("p", "Listrik tambahan L2 {=kwh_t_sn} kWh dan {=tco2_t_sn} t CO_{2} per ton Sn, biayanya "
           "{=listrik_pct} nilai Sn; {=logam_jual} Sn+Pb umpan menjadi produk jual. Unit ini memerlukan perubahan "
           "Persetujuan Lingkungan, kemungkinan besar melalui AMDAL (Lampiran K; Gambar 6), dan Surat Kelayakan Operasional (SLO) instalasi pengendali emisi [@pp22]. "
-          "*Baghouse* menargetkan Pb 5 mg/Nm^{3} [@permenlh4]. Paparan Pb, tertinggi saat pembersihan kondensor, "
+          "*Baghouse* menargetkan Pb 5 mg/Nm^{3} (acuan tambang [@permenlh4]). Paparan Pb, tertinggi saat pembersihan kondensor, "
           "dipantau terhadap nilai ambang batas 0,05 mg/m^{3} [@permenaker5]. *Dross* ber-Al "
           "yang basah dapat melepaskan arsin dan stibin, sehingga disimpan kering (Lampiran K)."),
 
-    ("fig", "peta_jalan_kolom.png", "Gambar 6. Peta jalan bergerbang (Lampiran L.1)."),
+    ("fig", "peta_jalan_kolom.png", "Gambar 6. Peta jalan bergerbang (Lampiran L.1; arsir: bersyarat)."),
     ("h1", "4. KESIMPULAN"),
     ("p", "(1) Fluks tidak memisahkan Sn dan Pb yang larut dalam satu fasa cair. (2) Pada asumsi dasar, L2 "
           "optimum pada {=skala} t/bulan (NPV US${=npv_l2} juta, IRR {=irr_l2}), L1 pada {=skala_real} t/bulan, dan L3 "
-          "baru unggul pada puluhan t/bulan (Lampiran G.2, I.3). (3) Pada laju historis REMIND, NPV L1 lebih dari separuh berpeluang negatif; "
-          "REMIND sebaiknya menjalankan Fase 0 dulu (uji lab, kuotasi tertulis, faktur, assay; Lampiran L.2) "
+          "baru unggul pada puluhan t/bulan (Lampiran G.2, I.3). (3) Pada laju historis REMIND, peluang NPV L1 negatif lebih dari 50%; "
+          "REMIND sebaiknya menjalankan Fase 0 dahulu (uji lab, kuotasi tertulis, faktur, assay; Lampiran L.2) "
           "dan membangun hanya bila uji gabungan Gambar 3 lolos."),
 ]
 
@@ -204,7 +204,9 @@ PUSTAKA = {
                "*Thermochim. Acta*, vol. 363, no. 1–2, hlm. 105–113, 2000, doi: 10.1016/S0040-6031(00)00603-1.",
     "pp22": "Pemerintah Republik Indonesia, *Peraturan Pemerintah Nomor 22 Tahun 2021 tentang Penyelenggaraan "
             "Perlindungan dan Pengelolaan Lingkungan Hidup*, Jakarta, 2021.",
-    "rockaway": "Rockaway Recycling, \"Scrap metal prices: 40–49% Sn solder; solder dross,\" Rockaway, NJ, USA. "
+    "rockaway_dross": "Rockaway Recycling, \"Solder dross/drippings: current scrap prices,\" Rockaway, NJ, USA. "
+                      "[Daring]. Tersedia: https://rockawayrecycling.com/metal/solder-dross/ (diakses 8 Des. 2026).",
+    "rockaway": "Rockaway Recycling, \"40–49% Sn solder: current scrap prices,\" Rockaway, NJ, USA. "
                 "[Daring]. Tersedia: https://rockawayrecycling.com/metal/40-49-sn-solder/ (diakses 6 Des. 2026).",
     "remind2025": "REMIND, \"REMIND secures US$1.3 million to revolutionize e-waste recycling,\" remind.co.id, "
                   "23 Mei 2025. [Daring]. Tersedia: https://remind.co.id/news/remind-secures-us1-3-million-to-"

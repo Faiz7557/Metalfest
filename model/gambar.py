@@ -108,7 +108,7 @@ def peta_keputusan(p):
     skala = [10 ** (a + i * (b - a) / 59) for i in range(60)]
     p0s = [0.35 + i * 0.55 / 44 for i in range(45)]
     z = [[KODE[m.terbaik(dict(p, p0=q), s)[0]] for s in skala] for q in p0s]
-    fig, ax = plt.subplots(figsize=(3.05, 3.5), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.05, 3.1), layout="constrained")
     ax.pcolormesh(skala, [q * 100 for q in p0s], z, cmap=ListedColormap(list(LEVEL_WARNA.values())),
                   vmin=-0.5, vmax=3.5, shading="nearest", edgecolors="face")
     ax.set_xscale("log")
@@ -202,7 +202,7 @@ SKALA_POHON = (m.S_REAL, 7.5, 15, 30)
 
 
 def _tepi_g0(p, s, pulih):
-    """Parameter base, tetapi pemulihan = pulih dan payable paduan tepat di ambang G0 (tabel A, p0 base)."""
+    """Parameter base, tetapi pemulihan = pulih dan payable paduan tepat di ambang G0 (panel A, p0 base)."""
     return dict(p, s1_pulih_a=pulih, d_pay_L1=m.payable_l1_min(p, s, p["p0"], pulih) - m.pay_sn_mentah(p, "L1"))
 
 
@@ -219,7 +219,7 @@ def tabel_gerbang(p):
 def pohon_keputusan(p):
     """Gambar 3 naskah (satu kolom): Fase 0 lalu gerbang G0-G2 sebagai uji gabungan, dengan tabel baca cepat."""
     tab_a, tab_b = tabel_gerbang(p)
-    W, H, BAWAH = 3.05, 5.1, 0.2                                       # BAWAH: ruang baris G1 pemulihan 40%
+    W, H, BAWAH = 3.05, 5.1, 0.45                                      # BAWAH: ruang baris G1 pemulihan 40%
     fig = plt.figure(figsize=(W, H + BAWAH))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W), ax.set_ylim(-BAWAH, H), ax.axis("off")
@@ -254,11 +254,11 @@ def pohon_keputusan(p):
     xc, wc, xr, wr = 1.04, 2.0, 2.72, 0.6
     f0 = node(W / 2, 4.88, 2.95, ["Fase 0: faktur p0, skala, kuotasi paduan dan crude tin,",
                                   "harga dross, uji lab pemisah, penawaran tungku"], fc="#f2f2f2", ec=ABU2)
-    q1 = node(xc, 4.36, wc, ["G0: NPV L1, atau paket L1+L2, ≥ 0", "dengan semua data Fase 0? (tabel A)"])
+    q1 = node(xc, 4.36, wc, ["G0: NPV L1, atau paket L1+L2, ≥ 0", "dengan semua data Fase 0? (panel A)"])
     l1 = daun(xc, 3.90, wc, "L1", "L1: kettle + pemisah dross")
-    q2 = node(xc, 3.44, wc, ["G1: crude tin (uji distilasi) − paduan", "≥ tabel B pada jaminan tungku?"])
+    q2 = node(xc, 3.44, wc, ["G1: crude tin (uji distilasi) − paduan", "≥ panel B pada jaminan tungku?"])
     l2 = daun(xc, 2.98, wc, "L2", "L2: + distilasi vakum S2")
-    q3 = node(xc, 2.52, wc, ["G2: Ag ≥ tabel B; Sb, Bi, As", "sesuai spesifikasi pembeli?"])
+    q3 = node(xc, 2.52, wc, ["G2: Ag ≥ panel B; Sb, Bi, As", "sesuai spesifikasi pembeli?"])
     l3 = daun(xc, 2.06, wc, "L3", "L3: + elektrorefining S3")
     turun(f0, q1, None)
     for a_, b_ in ((q1, l1), (q2, l2), (q3, l3)):
@@ -269,35 +269,38 @@ def pohon_keputusan(p):
     for q, lv, teks in ((q1, "L0", "L0"), (q2, "L1", "tetap L1"), (q3, "L2", "tetap L2")):
         kanan(q, daun(xr, q[1], wr, lv, teks))
 
+    fs, lh8, rh = 8, 0.143, 0.149                                       # panel baca cepat 8 pt
+
     def tabel(y, judul, kepala, baris, x0, dx, tebal=()):
         for j, t in enumerate(judul):
-            ax.text(0.06, y - j * lh, t, ha="left", va="center", fontsize=7, weight="bold" if j == 0 else "normal")
-        y -= len(judul) * lh + 0.03
+            ax.text(0.06, y - j * lh8, t, ha="left", va="center", fontsize=fs, weight="bold" if j == 0 else "normal")
+        y -= len(judul) * lh8 + 0.03
         for i, (lab, sel) in enumerate([kepala] + baris):
-            yy = y - i * 0.13
+            yy = y - i * rh
             b = "bold" if i == 0 or lab in tebal else "normal"
-            ax.text(0.06, yy, lab, ha="left", va="center", fontsize=7, weight=b)
+            ax.text(0.06, yy, lab, ha="left", va="center", fontsize=fs, weight=b)
             for k, t in enumerate(sel):
-                ax.text(x0 + dx * k, yy, t, ha="center", va="center", fontsize=7, weight=b)
-        ax.plot([0.06, W - 0.06], [y - 0.065] * 2, color=ABU2, lw=0.6)
-        return y - len(baris) * 0.13
+                ax.text(x0 + dx * k, yy, t, ha="center", va="center", fontsize=fs, weight=b)
+        ax.plot([0.06, W - 0.06], [y - rh / 2] * 2, color=ABU2, lw=0.6)
+        return y - len(baris) * rh
 
     pc = lambda v: "–" if v is None else angka(v * 100, ".1f")
     base_p0 = f"p0 {angka(p['p0'] * 100)}%"
-    y = tabel(1.83, [f"A. G0 pada {angka(m.S_REAL, 'g')} t, dross dijual",
-                     "payable paduan L1 minimum (% nilai Sn; Pb 60% LME)"],
-              ("pemulihan", [angka(r * 100) + "%" for r in m.PULIH_GRID]),
-              [(f"p0 {angka(p0 * 100)}%", [pc(tab_a[(p0, r)]) if tab_a[(p0, r)] else ">99,5"
-                                                 for r in m.PULIH_GRID]) for p0 in m.P0_GRID],
-              0.95, 0.37, tebal=(base_p0,))
+    p0_a, pulih_a = (0.50, 0.55, 0.60), (0.4, 0.6, 0.8, 0.9)           # ringkas; tabel penuh di Lampiran G.1
+    y = tabel(1.83, [f"Panel A. G0 pada {angka(m.S_REAL, 'g')} t, dross dijual",
+                     "payable paduan L1 minimum, % nilai Sn"],
+              ("pemulihan", [angka(r * 100) + "%" for r in pulih_a]),
+              [(f"p0 {angka(p0 * 100)}%", [pc(tab_a[(p0, r)]) if tab_a[(p0, r)] else ">99,5" for r in pulih_a])
+               for p0 in p0_a], 1.15, 0.55, tebal=(base_p0,))
     t1, t2 = m.TEKANAN_GRID[0], m.TEKANAN_GRID[-1]
     naik = math.ceil(max(tab_b[sk]["g1"][1] - tab_b[sk]["g1"][0] for sk in SKALA_POHON) * 1000) / 1000  # bulat ke atas
-    tabel(y - 0.17, ["B. G1 dan G2 menurut skala",
-                    f"G1: selisih net (setelah potongan Pb) pada {angka(t1, 'g')} Pa, paduan",
-                    f"{angka(m.pay_sn_mentah(p, 'L1') * 100)}%, pemulihan {angka(p['s1_pulih_a'] * 100)}%; "
+    tabel(y - 0.17, ["Panel B. G1 dan G2 menurut skala",
+                    "G1: selisih neto setelah potongan Pb;",
+                    f"basis {angka(t1, 'g')} Pa, paduan {angka(m.pay_sn_mentah(p, 'L1') * 100)}%, pemulihan "
+                    f"{angka(p['s1_pulih_a'] * 100)}%;",
                     f"naik ≤{pc(naik)} poin pada {angka(t2, 'g')} Pa"],
           ("skala (t/bulan)", [angka(sk, "g") for sk in SKALA_POHON]),
-          [("G1: crude − paduan, poin", [pc(tab_b[sk]["g1"][0]) for sk in SKALA_POHON]),
+          [("G1, poin", [pc(tab_b[sk]["g1"][0]) for sk in SKALA_POHON]),
            ("G1 bila pemulihan 40%", [pc(tab_b[sk]["g1_40"]) for sk in SKALA_POHON]),
            ("G2: Ag, %", [angka(tab_b[sk]["ag"] * 100, ".3f") for sk in SKALA_POHON])],
           1.6, 0.4)
@@ -450,20 +453,28 @@ def ketidakpastian(p):
 def peta_jalan_kolom(p):
     """Gambar 6 naskah (satu kolom): Gantt ringkas Gambar L.1 tanpa kotak syarat (syarat gerbang ada di Gambar 3)."""
     cx = {lv: m.capex_level(p, lv, 7.5) for lv in m.LEVEL}
-    baris = [("Fase 0: data", 0, 6, None, ABU, None), ("Fase 0: AMDAL", 6, 18, None, ABU2, None),
+    baris = [("Fase 0: data", 0, 6, None, ABU, None), ("Fase 0: izin (AMDAL)", 6, 18, None, ABU2, None),
              ("L1 kettle", 18, 21, 44, LEVEL_WARNA["L1"], cx["L1"]), ("L2 tungku S2", 26, 32, 44, LEVEL_WARNA["L2"], cx["L2"]),
              ("pilot sel S3", 32, 38, None, ABU2, None), ("L3 sel S3", 38, 44, None, LEVEL_WARNA["L3"], cx["L3"])]
-    fig, ax = plt.subplots(figsize=(3.05, 3.9), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.05, 3.4), layout="constrained")
     for i, (lab, a, b, op, c, capex) in enumerate(baris):
         y = len(baris) - 1 - i
         l3 = lab.startswith("L3")
         ax.barh(y, b - a, left=a, height=0.55, color="#ffffff" if l3 else c, edgecolor=c, hatch="////" if l3 else None,
                 lw=0.8)
         if op:
-            ax.barh(y, op - b, left=b, height=0.22, color=c, alpha=0.45, lw=0)
+            slo = 2 if lab.startswith("L1") else 0          # SLO ~2 bulan sebelum operasi L1
+            if slo:
+                ax.barh(y, slo, left=b, height=0.22, color="#ffffff", edgecolor=TEKS2, lw=0.5)
+                ax.text(b + 1, y + 0.17, "SLO", fontsize=7, color=TEKS2, ha="center", va="bottom")
+            ax.barh(y, op - b - slo, left=b + slo, height=0.22, color=c, alpha=0.45, lw=0)
         if capex:
-            ax.text(a - 0.5 if l3 else b + 0.5, y - (0 if l3 else 0.36), f"US${angka(capex / 1e3)} rb", fontsize=7,
-                    ha="right" if l3 else "left", va="center", color=TEKS)
+            ax.text(a - 0.5 if l3 else a, y - (0 if l3 else 0.4), f"US${angka(capex / 1e3)} ribu", fontsize=7,
+                    ha="right" if l3 else "left", va="center", color=TEKS, zorder=3,
+                    bbox=dict(boxstyle="square,pad=0.05", fc="#ffffff", ec="none"))
+    ax.text(0.5, 0.6, "batang tebal: bangun" + chr(10) + "batang tipis: operasi" + chr(10) + "label: CAPEX kumulatif",
+            fontsize=7, color=TEKS2, va="center", linespacing=1.2, zorder=3,
+            bbox=dict(boxstyle="square,pad=0.15", fc="#ffffff", ec="none"))
     for x, g in ((6, "G0a"), (18, "G0"), (26, "G1"), (38, "G2")):
         ax.axvline(x, color=TEKS, lw=0.6, ls=(0, (2, 2)), zorder=0)
         ax.text(x, len(baris) - 0.45, g, ha="center", va="bottom", fontsize=7, weight="bold",
@@ -471,7 +482,7 @@ def peta_jalan_kolom(p):
     ax.set_yticks(range(len(baris)), [r[0] for r in reversed(baris)], fontsize=7)
     ax.set_xlim(0, 44), ax.set_ylim(-0.6, len(baris) + 0.15)
     ax.set_xticks([0, 6, 18, 26, 38, 44])
-    ax.set_xlabel("Bulan sejak mulai Fase 0 (UKL-UPL: G0 bulan 9)", fontsize=7)
+    ax.set_xlabel("Bulan sejak mulai Fase 0", fontsize=7)
     _gaya(ax, " ")
     ax.spines["left"].set_visible(False), ax.tick_params(axis="y", length=0)
     fig.savefig(OUT / "peta_jalan_kolom.png", dpi=300)
@@ -483,12 +494,12 @@ def peta_jalan(p):
     g1 = {sk: m.selisih_l2_min(p, sk, p["s2_p"]) for sk in (m.S_REAL, 7.5)}
     ag, ag_real = m.ambang_ag(p, 7.5), m.ambang_ag(p, m.S_REAL)
     gerbang = [(6, "G0a", "pra-gerbang: uji gabungan dengan data 0a–0e; konsultan AMDAL dikontrak hanya bila lolos"),
-               (18, "G0", "NPV L1, atau paket L1+L2, ≥ 0 dengan semua data Fase 0 (tabel A Gambar 3); "
-                          "persetujuan lingkungan (AMDAL) terbit"),
+               (18, "G0", "NPV L1 atau paket L1+L2 ≥ 0, semua data Fase 0 (panel A Gambar 3); "
+                          "Persetujuan Lingkungan dan Teknis terbit"),
                (26, "G1", f"crude tin (uji distilasi) − paduan ≥{angka(g1[m.S_REAL] * 100, '.1f')} poin pada "
                           f"{angka(m.S_REAL, 'g')} t ({angka(g1[7.5] * 100, '.1f')} pada 7,5 t), pada jaminan vendor tungku"),
                (38, "G2", f"Ag ≥{angka(ag_real * 100, '.3f')}% pada {angka(m.S_REAL, 'g')} t ({angka(ag * 100, '.3f')}% "
-                          "pada 7,5 t; tabel B Gambar 3); Sb, Bi, As sesuai spesifikasi pembeli")]
+                          "pada 7,5 t; panel B Gambar 3); Sb, Bi, As sesuai spesifikasi pembeli")]
     cx = {lv: m.capex_level(p, lv, 7.5) for lv in m.LEVEL}
     # (label, mulai, selesai bangun, akhir operasi, warna, CAPEX kumulatif, posisi label CAPEX (x, dy, ha))
     # Jadwal = Lampiran L.1: data 0-6, AMDAL 6-18, L1 bangun 18-21 + SLO ~2 bulan, G1 26, L2 26-32, pilot S3 32-38, G2 38
@@ -505,7 +516,11 @@ def peta_jalan(p):
         ax.barh(y, b - a, left=a, height=0.55, color="#ffffff" if bersyarat else c, edgecolor=c,
                 hatch="////" if bersyarat else None, lw=0.8)
         if op:
-            ax.barh(y, op - b, left=b, height=0.22, color=c, alpha=0.45, lw=0)
+            slo = 2 if lab.startswith("L1") else 0          # SLO ~2 bulan sebelum operasi L1 (Lampiran L.1)
+            if slo:
+                ax.barh(y, slo, left=b, height=0.22, color="#ffffff", edgecolor=TEKS2, lw=0.5)
+                ax.text(b + 1, y + 0.17, "SLO", fontsize=7, color=TEKS2, ha="center", va="bottom")
+            ax.barh(y, op - b - slo, left=b + slo, height=0.22, color=c, alpha=0.45, lw=0)
             ax.text(op, y + 0.17, "operasi", fontsize=7, color=TEKS2, ha="right", va="bottom")
         if capex:
             ax.text(pos[0], y + pos[1], f"CAPEX US${angka(capex / 1e3)} rb", fontsize=7, color=TEKS,
@@ -548,9 +563,9 @@ def nilai_data(js):
         a1.text(v + 1, i, angka(v, "g"), va="center", fontsize=7)
     a1.set_yticks(y, [lab for lab, _ in nilai], fontsize=7)
     a1.set_xlim(0, max(v for _, v in nilai) * 1.2)
-    a1.set_xlabel("EVPPI, US$ ribu (abu: biaya data 0a–0d)", fontsize=7)
+    a1.set_xlabel("US$ ribu (abu-abu: biaya data)", fontsize=7)
     _gaya(a1, f"(a) Nilai tiap data Fase 0, {angka(m.S_REAL, 'g')} t/bulan", koma="x")
-    aturan = [("bangun sekarang", "f0_sekarang", ABU), ("data Fase 0 dulu", "f0_aturan", LEVEL_WARNA["L2"]),
+    aturan = [("bangun sekarang", "f0_sekarang", ABU), ("data Fase 0 dahulu", "f0_aturan", LEVEL_WARNA["L2"]),
               ("informasi sempurna", "f0_sempurna", ABU2)]
     for j, (sk, suf) in enumerate(((m.S_REAL, "_real"), (7.5, ""))):
         for k, (lab, kunci, c) in enumerate(aturan):

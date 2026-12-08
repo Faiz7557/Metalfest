@@ -134,7 +134,7 @@ def par(doc, s="", align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=None, bold=False, ital
     return p
 
 
-def tabel(doc, header, rows, size=9, lebar=None, satu_blok=False):
+def tabel(doc, header, rows, size=9, lebar=None, satu_blok=False, utuh=False):
     t = doc.add_table(rows=1, cols=len(header))
     t.style = "Table Grid"
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -157,6 +157,9 @@ def tabel(doc, header, rows, size=9, lebar=None, satu_blok=False):
             p.paragraph_format.line_spacing = 1.0
             p.paragraph_format.keep_with_next = satu_blok
             tulis(p, str(s), size, bold=(row is t.rows[0]))
+    if utuh:                             # baris tidak terbelah di dua halaman (tabel gerbang L.1, bahaya K.2)
+        for r in t.rows:
+            r._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
     ulang = OxmlElement("w:tblHeader")   # baris judul diulang bila tabel pindah halaman
     ulang.set(qn("w:val"), "true")
     t.rows[0]._tr.get_or_add_trPr().append(ulang)
@@ -297,6 +300,10 @@ def md_ke_docx(doc, baris_list, nomor):
             pendek = sum(len(x) for r in blok for x in r) < 1200   # tabel pendek tidak dipecah halaman
             if blok[0][0] == "Parameter" and n == 4:   # tabel asumsi: kolom sumber paling lebar
                 tabel(doc, blok[0], blok[1:], 8.5, [3.4, 2.0, 2.8, 7.3], satu_blok=pendek)
+            elif blok[0][0] == "Fase" and n == 5:   # L.1: kolom gerbang paling lebar
+                tabel(doc, blok[0], blok[1:], 8.5, [1.55, 2.0, 3.4, 1.9, 6.65], utuh=True)
+            elif blok[0][0] == "Unit" and n == 4:   # K.2: kolom pengendalian paling lebar
+                tabel(doc, blok[0], blok[1:], 8.5, [2.8, 3.4, 2.8, 6.5], utuh=True)
             elif n >= 9:   # tabel lebar dari model: huruf lebih kecil, margin sel sempit
                 w = 15.5 / (n + 1)   # kolom pertama (label baris) dua kali lebih lebar
                 tabel(doc, blok[0], blok[1:], 7, [2 * w] + [w] * (n - 1), satu_blok=pendek)

@@ -75,6 +75,8 @@ ASUMSI = {
                        "oksida yang dipulihkan dengan pengepresan; Sn di Cu6Sn5 tidak pulih dengan cara ini"),
     "dross_b3": (0, "0/1", "skenario: 1 = dross S1 diserahkan ke pengelola limbah B3 berizin tanpa kompensasi (kredit 0 + "
                  "biaya_b3); 0 = diserahkan ke pemanfaat limbah B3 berizin dengan kompensasi pay_dross_sn (base)"),
+    "biaya_amdal": (650e6, "Rp", "asumsi tim: dokumen AMDAL industri kecil Rp0,3–1 miliar (perkiraan, belum ada "
+                    "penawaran; diminta di langkah 0e). Dibayar setelah pra-gerbang G0a, ~12 bulan sebelum konstruksi L1"),
     "biaya_b3": (4900, "Rp/kg dross", "pengolahan minimal Rp4.000/kg [@kemenlh2026] + angkut ~Rp900/kg (asumsi tim, belum "
                  "terverifikasi); perlu penawaran pengelola berizin. Massa dross = logam saja (reagen tidak "
                  "dihitung), jadi biaya ini batas bawah"),
@@ -97,7 +99,7 @@ ASUMSI = {
     "capex_pulih_b": (40e3, "US$", "asumsi tim: kettle besi tuang kedua + pembakar + kap isap, ~1/3 CAPEX "
                       "S0-S1; rentang 20-80 rb di tornado"),
     "pay_dross_sn": (0.11, "fraksi LME","dikalibrasi ke harga lapak dross solder US$1,10/lb = US$2,43/kg "
-                     "[@rockaway]: pada base, kredit per kg dross S1 = US$2,4. Dross "
+                     "[@rockaway_dross]: pada base, kredit per kg dross S1 = US$2,4. Dross "
                      "diserahkan ke pemanfaat limbah B3 berizin (PP 22/2021 Pasal 297) [@pp22]. Pembanding tidak setara: "
                      "dross lapak berupa oksida, dross S1 kaya Cu6Sn5. Rentang 0-40% di Monte Carlo"),
     # S2 distilasi vakum 950-1.100 C, 1-20 Pa
@@ -562,6 +564,25 @@ def payable_l1_min(p, s, p0, pulih, b3=0):
     pemulihan pemisah dross, dan status dross diketahui bersama. None bila butuh payable di atas 99,5%."""
     x = ambang_payable_l1(dict(p, p0=p0, s1_pulih_a=pulih, dross_b3=b3), s)
     return x if x <= 0.995 else None
+
+
+def biaya_amdal_usd(p):
+    """Biaya dokumen AMDAL (US$) dinilai pada saat konstruksi L1: dibayar ~12 bulan sebelumnya (bulan 6-18)."""
+    return p["biaya_amdal"] / p["kurs"] * (1 + p["wacc"])
+
+
+def payable_g0a_min(p, s, pulih):
+    """Pra-gerbang G0a: payable paduan L1 minimum agar NPV L1 juga menutup biaya AMDAL yang belum dikeluarkan."""
+    q = dict(p, s1_pulih_a=pulih)
+    f = lambda d: tea(dict(q, d_pay_L1=d), "L1", s)["npv"] - biaya_amdal_usd(p)
+    a, b = f(0.0), f(0.01)
+    return pay_sn_mentah(q, "L1") - a / (b - a) * 0.01
+
+
+def npv_bulan0(p, lv, s, biaya=None):
+    """NPV dilihat dari bulan 0 jalur AMDAL: arus kas mulai bulan 18, dokumen AMDAL dibayar ~bulan 12."""
+    b = p["biaya_amdal"] if biaya is None else biaya
+    return tea(p, lv, s)["npv"] / (1 + p["wacc"]) ** 1.5 - b / p["kurs"] / (1 + p["wacc"])
 
 
 def selisih_l2_min(p, s, tekanan):
@@ -1272,7 +1293,10 @@ def laporan():
              f"payable {pct(LEVEL['L1']['pay_sn'], 0)}) bersama-sama memberi NPV L1 US${n(gab / 1e6, 2)} juta. Payable "
              "paduan juga tidak sejajar dengan p0: p0 dikalikan seluruh Sn umpan, sedangkan payable paduan hanya Sn yang "
              f"masuk paduan, sehingga tiap kenaikan p0 1 poin menuntut payable paduan naik {n(kemiringan[0.8], 2)} poin "
-             f"pada pemulihan 80% dan {n(kemiringan[0.4], 2)} poin pada 40%.\n")
+             f"pada pemulihan 80% dan {n(kemiringan[0.4], 2)} poin pada 40%. Pra-gerbang G0a menambahkan biaya dokumen "
+             f"AMDAL yang belum dikeluarkan (asumsi tim Rp{n(p['biaya_amdal'] / 1e9, 2)} miliar): pada {n(S_REAL, 1)} t "
+             f"dan pemulihan 80%, payable paduan minimum naik dari {pct(payable_l1_min(p, S_REAL, p['p0'], 0.8))} ke "
+             f"{pct(payable_g0a_min(p, S_REAL, 0.8))}.\n")
     L.append(f"Tabel baca cepat: payable paduan L1 minimum (% nilai Sn; Pb dibayar {pct(LEVEL['L1']['pay_pb'], 0)} "
              "LME) menurut p0 dan pemulihan pemisah dross; parameter lain base. \"–\" = butuh payable di atas 99,5%.\n")
     pd_ = neraca(p, s)["paduan_S1"]
@@ -1534,7 +1558,8 @@ def laporan():
          "[@remind2025]"),
         ("Rencana REMIND", "fasilitas pemurnian hidro- dan pirometalurgi dalam 1–3 tahun",
          "dana itu untuk pemisahan fisik; CAPEX L2–L3 butuh pendanaan tambahan yang memang direncanakan REMIND. "
-         "Jendela 1–3 tahun dihitung sejak Mei 2025: L1 dapat masuk, L2–L3 kemungkinan di luarnya (Lampiran L.3)", "[@remind2025]"),
+         "Jendela 1–3 tahun dihitung sejak Mei 2025 (berakhir ~Mei 2028): pada jalur AMDAL, L1 beroperasi ~akhir 2028, "
+         "di luar jendela; hanya jalur UKL-UPL yang masuk (Lampiran L.3)", "[@remind2025]"),
         ("Limbah elektronik diolah", "~3.500 t (Sep 2023–Mei 2025) ≈ 175 t/bulan, semua jenis; target 6.000 t pada "
          "akhir 2025 (≈357 t/bulan)",
          "laju historis ≈ 4,4 t solder/bulan bila semua board TV (porsi board menarik ke bawah); target 6.000 t setara "
@@ -1596,6 +1621,9 @@ def angka_naskah(mc=True):
         "turun_b3": n((ambang_p0(p, "L2", s) - ambang_p0(pb3, "L2", s)) * 100, 1),
         "ag_ambang": pct(ambang_ag(p, s) or 0, 3),
         "ag_ambang_real": pct(ambang_ag(p, S_REAL) or 0, 3),
+        "pay_g0a_real_80": pct(payable_g0a_min(p, S_REAL, 0.8)),          # Lampiran L.1 (G0a)
+        "npv0_real_l1_lo": n(npv_bulan0(p, "L1", S_REAL, 1e9) / 1e6, 2),
+        "npv0_real_l1_hi": n(npv_bulan0(p, "L1", S_REAL, 0.3e9) / 1e6, 2),
         "pay_l1_min": pct(ambang_payable_l1(p, s)), "pay_l1_min_real": pct(ambang_payable_l1(p, S_REAL)),
         "sel_l1_min": n((ambang_payable_l1(p, s) - p["p0"]) * 100, 1),
         "sel_l1_min_real": n((ambang_payable_l1(p, S_REAL) - p["p0"]) * 100, 1),
