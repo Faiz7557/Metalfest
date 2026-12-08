@@ -145,7 +145,7 @@ ASUMSI = {
     "m_capex": (1.0, "x", "pengali CAPEX (Monte Carlo/tornado); estimasi kelas rendah, rentang 0,5-2"),
     "eksp_capex": (0.6, "-", "aturan six-tenths untuk CAPEX S0-S1 dan S3 terhadap skala (basis 7,5 t solder/bulan). "
                    "CAPEX tungku S2 tetap: satu tungku baru jenuh jauh di atas skala REMIND (§4b)"),
-    "eksp_operator": (0.25, "-", "asumsi; jumlah operator sebanding skala^0,25 (basis 7,5 t solder/bulan)"),
+    "eksp_operator": (0.25, "-", "asumsi; jumlah operator sebanding skala^{0,25} (basis 7,5 t solder/bulan)"),
     "ramp": (1, "0/1", "1 = tahun 1 memakai masa naik produksi per level (LEVEL ramp1), 0 = penuh sejak tahun 1"),
     "m_opex": (1.0, "x", "pengali OPEX tetap (Monte Carlo/tornado)"),
     "rawat": (0.05, "fraksi CAPEX/tahun", "asumsi tim"),
@@ -703,7 +703,7 @@ def nilai_fase0(s, xs, npv, tetap=None):
     dengan membangun sekarang (level terbaik rata-rata, L0 bila semua negatif) dan dengan informasi sempurna."""
     lvs = list(LEVEL)
     dasar = dict(base(), **(tetap or {}))
-    hasil, bangun, rugi = [], 0, 0
+    hasil, bangun, rugi, paket, rugi_paket = [], 0, 0, 0, 0
     for i in range(len(npv[lvs[0]])):
         q = dict(dasar, **{k: xs[k][i] for k in FASE0})
         est = {lv: tea(q, lv, s)["npv"] for lv in lvs}
@@ -712,11 +712,15 @@ def nilai_fase0(s, xs, npv, tetap=None):
         if est[lv] > 0:
             bangun += 1
             rugi += v < 0
+            if est["L1"] <= 0:                     # jalur paket: L1 saja rugi, L1+L2(+L3) diajukan sekaligus
+                paket += 1
+                rugi_paket += v < 0
         hasil.append(v)
     ys = [npv[lv] for lv in lvs]
     sekarang, aturan = _nilai_sekarang(ys), statistics.fmean(hasil)
     return {"sekarang": sekarang, "aturan": aturan, "sempurna": sekarang + evpi(ys), "nilai": aturan - sekarang,
-            "p_bangun": bangun / len(hasil), "p_rugi": rugi / bangun if bangun else 0.0}
+            "p_bangun": bangun / len(hasil), "p_rugi": rugi / bangun if bangun else 0.0,
+            "p_paket": paket / len(hasil), "p_rugi_paket": rugi_paket / paket if paket else 0.0}
 
 
 TORNADO = [  # (label, kunci, rendah, tinggi)
@@ -1432,15 +1436,19 @@ def laporan():
     for sk in (S_REAL, s):
         v = nilai_fase0(sk, *sampel[sk], tetap)
         rows.append((n(sk, 1), n(v["sekarang"] / 1e3), n(v["aturan"] / 1e3), n(v["sempurna"] / 1e3),
-                     n(v["nilai"] / 1e3), pct(v["p_bangun"], 0), pct(v["p_rugi"], 0)))
+                     n(v["nilai"] / 1e3), pct(v["p_bangun"], 0), pct(v["p_rugi"], 0), pct(v["p_paket"], 0),
+                     pct(v["p_rugi_paket"], 0)))
     L.append(tabel(["Skala (t/bulan)", "Bangun sekarang (US$ rb)", "Data Fase 0 lalu uji gabungan (US$ rb)",
                     "Informasi sempurna (US$ rb)", "Nilai data Fase 0 (US$ rb)", "Peluang membangun",
-                    "Peluang rugi bila membangun"], rows))
+                    "Peluang rugi bila membangun", "Peluang jalur paket", "Peluang rugi jalur paket"], rows))
     L.append("\nHarapan NPV pada p0 base. Bangun sekarang = level dengan rata-rata NPV tertinggi (L0 bila semua negatif). "
              "Uji gabungan: besaran yang diukur di Fase 0 (" + ", ".join(FASE0) + ") diketahui, parameter lain base, lalu "
              "dipilih level dengan NPV tertinggi bila positif. Peluang rugi sisa berasal dari besaran yang tidak diukur "
              "(harga Sn, OPEX, Sn di kondensat, dan lainnya). Nilai data Fase 0 adalah batas atas biaya Fase 0 yang masih "
-             "menguntungkan.\n")
+             "menguntungkan. Jalur paket = NPV L1 < 0 tetapi level lain positif, sehingga L1 dan L2 (atau L3) "
+             "diajukan sekaligus (Gambar 3, Lampiran L.1). Nilai data adalah batas atas, karena Fase 0 dianggap mengukur "
+             "tanpa galat: pemulihan dari uji lab 50–100 kg disamakan dengan skala penuh, dan penawaran CAPEX dengan biaya "
+             "akhir. Karena itu peluang rugi sisa adalah batas bawah.\n")
 
     for i, (lv_x, sk) in enumerate(((lv_t, s), ("L1", S_REAL))):
         L.append(f"## 10.{i + 1} Tornado NPV {lv_x} ({n(sk, 1)} t solder/bulan)\n")
@@ -1584,6 +1592,7 @@ def angka_naskah(mc=True):
         "n_param": str(len(SEBARAN) - 1), "biaya_b3": n(p["biaya_b3"]),   # p0 dipatok di Monte Carlo
         "turun_b3": n((ambang_p0(p, "L2", s) - ambang_p0(pb3, "L2", s)) * 100, 1),
         "ag_ambang": pct(ambang_ag(p, s) or 0, 3),
+        "ag_ambang_real": pct(ambang_ag(p, S_REAL) or 0, 3),
         "pay_l1_min": pct(ambang_payable_l1(p, s)), "pay_l1_min_real": pct(ambang_payable_l1(p, S_REAL)),
         "sel_l1_min": n((ambang_payable_l1(p, s) - p["p0"]) * 100, 1),
         "sel_l1_min_real": n((ambang_payable_l1(p, S_REAL) - p["p0"]) * 100, 1),
@@ -1648,7 +1657,15 @@ def angka_naskah(mc=True):
         a |= {f"evppi_real_{k.lower()}": n(evppi(xr[k], [nr[lv] for lv in LEVEL]) / 1e3)
               for k in ("d_pay_L1", "m_capex", "pay_dross_sn", "s1_pulih_a", "d_pay_L2", "s1_terbawa")}
         v = nilai_fase0(S_REAL, xr, nr, tetap)
-        a |= {"nilai_f0_real": n(v["nilai"] / 1e3), "p_rugi_f0_real": pct(v["p_rugi"], 0)}
+        a |= {"nilai_f0_real": n(v["nilai"] / 1e3), "p_rugi_f0_real": pct(v["p_rugi"], 0),
+              "p_paket_f0_real": pct(v["p_paket"], 0), "p_rugi_paket_f0_real": pct(v["p_rugi_paket"], 0)}
+        # kepekaan p0 pada skala historis (sama dengan Lampiran I.4: 4.000 iterasi per baris)
+        for x in (0.50, 0.60):
+            mc_x, best_x, _, _ = monte_carlo(S_REAL, n=4000, tetap={"p0": x})
+            rata_x = {lv: v["rata"] for lv, v in mc_x.items()}
+            lv_x = max(rata_x, key=rata_x.get)
+            a[f"p0s{round(x * 100)}_real_kep"] = f"{lv_x} US${n(rata_x[lv_x] / 1e6, 2)} juta" if rata_x[lv_x] > 0 else "L0"
+            a[f"p0s{round(x * 100)}_real_l0"] = pct(best_x["L0"], 0)
     return a
 
 

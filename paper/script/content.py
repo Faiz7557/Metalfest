@@ -36,11 +36,11 @@ ABSTRAK = (
     "PT Daur Material Indonesia (REMIND) menjual solder kasar Sn-Pb dari *board* TV apa adanya, padahal Sn "
     "menyumbang 96% nilai Sn+Pb-nya. Fluks tidak memisahkan Sn dari Pb yang larut dalam satu fasa cair. Rute "
     "*liquation* (S0), *drossing* Cu_{6}Sn_{5} dengan pemisah *dross* (S1), distilasi vakum (S2), dan "
-    "elektrorefining sulfat (S3) diuji secara termodinamika dan tekno-ekonomi dengan Monte Carlo. Pada {=skala_real} t solder/bulan, nilai kini bersih (NPV) paduan Sn-Pb bersih (L1) "
+    "elektrorefining sulfat (S3) diuji secara termodinamika dan tekno-ekonomi (Monte Carlo). Pada {=skala_real} t solder/bulan, nilai kini bersih (NPV) paduan bersih (L1) "
     "US${=npv_real_l1} juta, tetapi mediannya US${=mc_real_med_l1} juta karena *payable* paduan, pemulihan *dross*, "
-    "dan harga *dross* belum diukur; data itu bernilai US${=nilai_f0_real} ribu. Hasilnya aturan “data dulu, baru "
-    "bangun”: *kettle* L1 hanya bila NPV L1 ≥0 dengan semua data Fase 0 sekaligus (pada *payable* solder "
-    "kasar {=p0} dan pemulihan {=pulih_a}, paduan dibayar ≥{=pay_g0_real_80} nilai Sn); tungku *crude tin* "
+    "dan harga *dross* belum diukur; data Fase 0 bernilai ≤US${=nilai_f0_real} ribu. Aturannya “data dulu, "
+    "baru bangun”: *kettle* L1, atau paket L1+L2, hanya bila NPV-nya ≥0 dengan semua data Fase 0 (pada "
+    "*payable* solder kasar {=p0}, pemulihan {=pulih_a}, dan *dross* dijual, paduan dibayar ≥{=pay_g0_real_80} nilai Sn); tungku *crude tin* "
     "{=sn_crude}% Sn (L2) bila kuotasinya ≥{=sel_l2_real_12} poin di atas paduan."
 )
 
@@ -141,17 +141,18 @@ ISI = [
     ("fig", "peta_keputusan.png", "Gambar 4. Level dengan NPV tertinggi per skala dan p_{0} (L0: tidak ada level layak)."),
     ("p", "Batas tungku {=t_s2_maks} °C berasal dari listing tungku lab lain [@dming] (asumsi konservatif). Pada "
           "10 Pa suhu harus naik ke {=t_s2_10pa} °C (NPV L2 US${=npv_l2_10pa} juta); pada {=t_s2} °C *crude tin* "
-          "membawa lebih banyak Pb (US${=npv_l2_10pa_982} juta). Maka G1 memakai tekanan dan suhu maksimum jaminan "
-          "vendor serta kuotasi *crude tin* hasil uji distilasi."),
-    ("p", "Monte Carlo memakai p_{0} = {=p0} dari faktur (kepekaan: Lampiran I). Pada {=skala} t/bulan, L0–L3 "
+          "membawa lebih banyak Pb (US${=npv_l2_10pa_982} juta). Maka G1 memakai tekanan dan suhu jaminan "
+          "vendor."),
+    ("p", "Monte Carlo memakai p_{0} = {=p0} (asumsi; dibaca dari faktur di Fase 0). Pada {=skala} t/bulan, L0–L3 "
           "terpilih pada {=mc_l0}, {=mc_l1}, {=mc_l2}, dan {=mc_l3} iterasi, dan rata-rata NPV L2 tertinggi "
-          "(US${=mc_rata_l2} juta); pada {=skala_real} t/bulan, NPV L1 hanya {=mc_real_layak_l1} berpeluang positif. "
-          "Nilai data Fase 0, yaitu batas atas biayanya, US${=nilai_f0_real} ribu pada {=skala_real} t/bulan. Ag di atas ambang tabel B ({=ag_ambang} pada {=skala} t/bulan) "
+          "(US${=mc_rata_l2} juta); pada {=skala_real} t/bulan, NPV L1 hanya {=mc_real_layak_l1} berpeluang positif, "
+          "tetapi pada p_{0} 50% L2 rata-rata positif dan pada 60% peluang L0 {=p0s60_real_l0} (Lampiran I.4). "
+          "Nilai data Fase 0, yaitu batas atas biayanya, US${=nilai_f0_real} ribu pada {=skala_real} t/bulan. Ag di atas ambang tabel B ({=ag_ambang_real} pada {=skala_real} t, {=ag_ambang} pada {=skala} t) "
           "menggeser pilihan ke L3; acuan 0,02% dari satu lot solder elektronik [@ferrell1976]."),
     ("h2", "3.4 Energi, lingkungan, dan K3"),
     ("p", "Intensitas rute L2 {=kwh_t_sn} kWh dan {=tco2_t_sn} t CO_{2} per ton Sn, dengan biaya listrik hanya "
           "{=listrik_pct} nilai Sn; {=logam_jual} Sn+Pb umpan menjadi produk jual. Unit ini memerlukan perubahan "
-          "Persetujuan Lingkungan melalui AMDAL (Lampiran K) dan Surat Kelayakan Operasional (SLO) instalasi pengendali emisi [@pp22]. "
+          "Persetujuan Lingkungan, kemungkinan besar melalui AMDAL (Lampiran K), dan Surat Kelayakan Operasional (SLO) instalasi pengendali emisi [@pp22]. "
           "*Baghouse* menargetkan Pb 5 mg/Nm^{3} [@permenlh4]. Paparan Pb, tertinggi saat pembersihan kondensor, "
           "dipantau terhadap nilai ambang batas 0,05 mg/m^{3} [@permenaker5]. *Dross* ber-Al "
           "yang basah dapat melepaskan arsin dan stibin, sehingga disimpan kering (Lampiran K)."),
@@ -160,9 +161,8 @@ ISI = [
     ("p", "(1) Fluks tidak memisahkan Sn dan Pb yang larut dalam satu fasa cair. (2) Pada asumsi dasar, L2 "
           "optimum pada {=skala} t/bulan (NPV US${=npv_l2} juta, IRR {=irr_l2}), L1 pada {=skala_real} t/bulan, dan L3 "
           "baru di atas {=x23} t/bulan. (3) Pada laju historis REMIND, NPV L1 lebih dari separuh berpeluang negatif; "
-          "REMIND sebaiknya menjalankan Fase 0 dulu (peleburan uji 50–100 kg, uji distilasi contoh, kuotasi tertulis "
-          "paduan, *crude tin*, dan *dross*, faktur p_{0}, porsi *board* TV, assay Ag, Sb, Bi, As) dan membangun hanya "
-          "bila uji gabungan Gambar 3 lolos."),
+          "REMIND sebaiknya menjalankan Fase 0 dulu (uji lab, kuotasi tertulis, faktur, assay; Lampiran L.2) "
+          "dan membangun hanya bila uji gabungan Gambar 3 lolos."),
 ]
 
 # Daftar pustaka IEEE (hanya yang disitasi yang dicetak). Metadata jurnal dicek ke Crossref, paten ke Google

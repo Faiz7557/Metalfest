@@ -70,7 +70,7 @@
 | pen_pb | 1 | poin payable / 1% Pb | asumsi; potongan payable Sn crude tin L2 per 1% Pb di atas 1%, tanpa kuotasi pembeli |
 | m_capex | 1 | x | pengali CAPEX (Monte Carlo/tornado); estimasi kelas rendah, rentang 0,5-2 |
 | eksp_capex | 0,6 | - | aturan six-tenths untuk CAPEX S0-S1 dan S3 terhadap skala (basis 7,5 t solder/bulan). CAPEX tungku S2 tetap: satu tungku baru jenuh jauh di atas skala REMIND (§4b) |
-| eksp_operator | 0,25 | - | asumsi; jumlah operator sebanding skala^0,25 (basis 7,5 t solder/bulan) |
+| eksp_operator | 0,25 | - | asumsi; jumlah operator sebanding skala^{0,25} (basis 7,5 t solder/bulan) |
 | ramp | 1 | 0/1 | 1 = tahun 1 memakai masa naik produksi per level (LEVEL ramp1), 0 = penuh sejak tahun 1 |
 | m_opex | 1 | x | pengali OPEX tetap (Monte Carlo/tornado) |
 | rawat | 0,05 | fraksi CAPEX/tahun | asumsi tim |
@@ -553,12 +553,12 @@ S1 = indeks Sobol orde-1, porsi varians output yang dijelaskan parameter itu sen
 
 ## 9.6 Nilai data Fase 0 (aturan gabungan)
 
-| Skala (t/bulan) | Bangun sekarang (US$ rb) | Data Fase 0 lalu uji gabungan (US$ rb) | Informasi sempurna (US$ rb) | Nilai data Fase 0 (US$ rb) | Peluang membangun | Peluang rugi bila membangun |
-|---|---|---|---|---|---|---|
-| 4,4 | 0 | 89 | 100 | 89 | 61% | 10% |
-| 7,5 | 343 | 412 | 437 | 70 | 95% | 5% |
+| Skala (t/bulan) | Bangun sekarang (US$ rb) | Data Fase 0 lalu uji gabungan (US$ rb) | Informasi sempurna (US$ rb) | Nilai data Fase 0 (US$ rb) | Peluang membangun | Peluang rugi bila membangun | Peluang jalur paket | Peluang rugi jalur paket |
+|---|---|---|---|---|---|---|---|---|
+| 4,4 | 0 | 89 | 100 | 89 | 61% | 10% | 21% | 20% |
+| 7,5 | 343 | 412 | 437 | 70 | 95% | 5% | 36% | 9% |
 
-Harapan NPV pada p0 base. Bangun sekarang = level dengan rata-rata NPV tertinggi (L0 bila semua negatif). Uji gabungan: besaran yang diukur di Fase 0 (d_pay_L1, d_pay_L2, d_pay_L3, s1_pulih_a, s1_terbawa, pay_dross_sn, m_capex, capex_pulih_a, s2_p, x_ag, w_v1) diketahui, parameter lain base, lalu dipilih level dengan NPV tertinggi bila positif. Peluang rugi sisa berasal dari besaran yang tidak diukur (harga Sn, OPEX, Sn di kondensat, dan lainnya). Nilai data Fase 0 adalah batas atas biaya Fase 0 yang masih menguntungkan.
+Harapan NPV pada p0 base. Bangun sekarang = level dengan rata-rata NPV tertinggi (L0 bila semua negatif). Uji gabungan: besaran yang diukur di Fase 0 (d_pay_L1, d_pay_L2, d_pay_L3, s1_pulih_a, s1_terbawa, pay_dross_sn, m_capex, capex_pulih_a, s2_p, x_ag, w_v1) diketahui, parameter lain base, lalu dipilih level dengan NPV tertinggi bila positif. Peluang rugi sisa berasal dari besaran yang tidak diukur (harga Sn, OPEX, Sn di kondensat, dan lainnya). Nilai data Fase 0 adalah batas atas biaya Fase 0 yang masih menguntungkan. Jalur paket = NPV L1 < 0 tetapi level lain positif, sehingga L1 dan L2 (atau L3) diajukan sekaligus (Gambar 3, Lampiran L.1). Nilai data adalah batas atas, karena Fase 0 dianggap mengukur tanpa galat: pemulihan dari uji lab 50–100 kg disamakan dengan skala penuh, dan penawaran CAPEX dengan biaya akhir. Karena itu peluang rugi sisa adalah batas bawah.
 
 ## 10.1 Tornado NPV L2 (7,5 t solder/bulan)
 
