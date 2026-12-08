@@ -136,27 +136,29 @@ ISI = [
           "menarik skala ke bawah, target 6.000 t pada akhir 2025 [@remind2025] (~8,9 t solder/bulan) ke atas. Di "
           "bawah {=skala_min_l1} t/bulan tidak ada level yang layak, pada {=skala_real} t/bulan L1 optimum, dan L2 "
           "unggul di atas {=x12} t/bulan (Gambar 4), sehingga pertumbuhan dapat meloloskan G1."),
-    ("fig", "pohon_keputusan.png", "Gambar 3. Aturan keputusan bergerbang; tabel A dan B untuk baca cepat, "
-                                    "sumber gerbang Lampiran L."),
-    ("fig", "peta_keputusan.png", "Gambar 4. Level dengan NPV tertinggi per skala dan p_{0} (L0: tidak ada level layak)."),
     ("p", "Batas tungku {=t_s2_maks} °C berasal dari listing tungku lab lain [@dming] (asumsi konservatif). Pada "
           "10 Pa suhu harus naik ke {=t_s2_10pa} °C (NPV L2 US${=npv_l2_10pa} juta); pada {=t_s2} °C *crude tin* "
           "membawa lebih banyak Pb (US${=npv_l2_10pa_982} juta). Maka G1 memakai tekanan dan suhu jaminan "
           "vendor."),
+    ("fig", "pohon_keputusan.png", "Gambar 3. Aturan keputusan bergerbang (sumber: Lampiran L)."),
+    ("fig", "peta_keputusan.png", "Gambar 4. Level dengan NPV tertinggi per skala dan p_{0} (L0: tidak ada level layak)."),
     ("p", "Monte Carlo memakai p_{0} = {=p0} (asumsi; dibaca dari faktur di Fase 0). Pada {=skala} t/bulan, L0–L3 "
           "terpilih pada {=mc_l0}, {=mc_l1}, {=mc_l2}, dan {=mc_l3} iterasi, dan rata-rata NPV L2 tertinggi "
           "(US${=mc_rata_l2} juta); pada {=skala_real} t/bulan, NPV L1 hanya {=mc_real_layak_l1} berpeluang positif, "
           "tetapi pada p_{0} 50% L2 rata-rata positif dan pada 60% peluang L0 {=p0s60_real_l0} (Lampiran I.4). "
-          "Nilai data Fase 0, yaitu batas atas biayanya, US${=nilai_f0_real} ribu pada {=skala_real} t/bulan. Ag di atas ambang tabel B ({=ag_ambang_real} pada {=skala_real} t, {=ag_ambang} pada {=skala} t) "
+          "Nilai data Fase 0, yaitu batas atas biayanya, US${=nilai_f0_real} ribu pada {=skala_real} t/bulan, terbesar dari "
+          "*payable* paduan dan CAPEX (Gambar 5). Ag di atas ambang tabel B ({=ag_ambang_real} pada {=skala_real} t, {=ag_ambang} pada {=skala} t) "
           "menggeser pilihan ke L3; acuan 0,02% dari satu lot solder elektronik [@ferrell1976]."),
+    ("fig", "nilai_data.png", "Gambar 5. Nilai data Fase 0 (Lampiran I.5 dan I.6)."),
     ("h2", "3.4 Energi, lingkungan, dan K3"),
     ("p", "Intensitas rute L2 {=kwh_t_sn} kWh dan {=tco2_t_sn} t CO_{2} per ton Sn, dengan biaya listrik hanya "
           "{=listrik_pct} nilai Sn; {=logam_jual} Sn+Pb umpan menjadi produk jual. Unit ini memerlukan perubahan "
-          "Persetujuan Lingkungan, kemungkinan besar melalui AMDAL (Lampiran K), dan Surat Kelayakan Operasional (SLO) instalasi pengendali emisi [@pp22]. "
+          "Persetujuan Lingkungan, kemungkinan besar melalui AMDAL (Lampiran K; Gambar 6), dan Surat Kelayakan Operasional (SLO) instalasi pengendali emisi [@pp22]. "
           "*Baghouse* menargetkan Pb 5 mg/Nm^{3} [@permenlh4]. Paparan Pb, tertinggi saat pembersihan kondensor, "
           "dipantau terhadap nilai ambang batas 0,05 mg/m^{3} [@permenaker5]. *Dross* ber-Al "
           "yang basah dapat melepaskan arsin dan stibin, sehingga disimpan kering (Lampiran K)."),
 
+    ("fig", "peta_jalan_kolom.png", "Gambar 6. Peta jalan bergerbang (Lampiran L.1)."),
     ("h1", "4. KESIMPULAN"),
     ("p", "(1) Fluks tidak memisahkan Sn dan Pb yang larut dalam satu fasa cair. (2) Pada asumsi dasar, L2 "
           "optimum pada {=skala} t/bulan (NPV US${=npv_l2} juta, IRR {=irr_l2}), L1 pada {=skala_real} t/bulan, dan L3 "

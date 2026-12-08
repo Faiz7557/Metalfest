@@ -108,7 +108,7 @@ def peta_keputusan(p):
     skala = [10 ** (a + i * (b - a) / 59) for i in range(60)]
     p0s = [0.35 + i * 0.55 / 44 for i in range(45)]
     z = [[KODE[m.terbaik(dict(p, p0=q), s)[0]] for s in skala] for q in p0s]
-    fig, ax = plt.subplots(figsize=(3.05, 2.7), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.05, 3.5), layout="constrained")
     ax.pcolormesh(skala, [q * 100 for q in p0s], z, cmap=ListedColormap(list(LEVEL_WARNA.values())),
                   vmin=-0.5, vmax=3.5, shading="nearest", edgecolors="face")
     ax.set_xscale("log")
@@ -447,6 +447,37 @@ def ketidakpastian(p):
     return best75
 
 
+def peta_jalan_kolom(p):
+    """Gambar 6 naskah (satu kolom): Gantt ringkas Gambar L.1 tanpa kotak syarat (syarat gerbang ada di Gambar 3)."""
+    cx = {lv: m.capex_level(p, lv, 7.5) for lv in m.LEVEL}
+    baris = [("Fase 0: data", 0, 6, None, ABU, None), ("Fase 0: AMDAL", 6, 18, None, ABU2, None),
+             ("L1 kettle", 18, 21, 44, LEVEL_WARNA["L1"], cx["L1"]), ("L2 tungku S2", 26, 32, 44, LEVEL_WARNA["L2"], cx["L2"]),
+             ("pilot sel S3", 32, 38, None, ABU2, None), ("L3 sel S3", 38, 44, None, LEVEL_WARNA["L3"], cx["L3"])]
+    fig, ax = plt.subplots(figsize=(3.05, 3.9), layout="constrained")
+    for i, (lab, a, b, op, c, capex) in enumerate(baris):
+        y = len(baris) - 1 - i
+        l3 = lab.startswith("L3")
+        ax.barh(y, b - a, left=a, height=0.55, color="#ffffff" if l3 else c, edgecolor=c, hatch="////" if l3 else None,
+                lw=0.8)
+        if op:
+            ax.barh(y, op - b, left=b, height=0.22, color=c, alpha=0.45, lw=0)
+        if capex:
+            ax.text(a - 0.5 if l3 else b + 0.5, y - (0 if l3 else 0.36), f"US${angka(capex / 1e3)} rb", fontsize=7,
+                    ha="right" if l3 else "left", va="center", color=TEKS)
+    for x, g in ((6, "G0a"), (18, "G0"), (26, "G1"), (38, "G2")):
+        ax.axvline(x, color=TEKS, lw=0.6, ls=(0, (2, 2)), zorder=0)
+        ax.text(x, len(baris) - 0.45, g, ha="center", va="bottom", fontsize=7, weight="bold",
+                bbox=dict(boxstyle="round,pad=0.12", fc="#ffffff", ec=TEKS, lw=0.6))
+    ax.set_yticks(range(len(baris)), [r[0] for r in reversed(baris)], fontsize=7)
+    ax.set_xlim(0, 44), ax.set_ylim(-0.6, len(baris) + 0.15)
+    ax.set_xticks([0, 6, 18, 26, 38, 44])
+    ax.set_xlabel("Bulan sejak mulai Fase 0 (UKL-UPL: G0 bulan 9)", fontsize=7)
+    _gaya(ax, " ")
+    ax.spines["left"].set_visible(False), ax.tick_params(axis="y", length=0)
+    fig.savefig(OUT / "peta_jalan_kolom.png", dpi=300)
+    plt.close(fig)
+
+
 def peta_jalan(p):
     """Gambar L.1: Gantt implementasi bertahap + gerbang keputusan (sumber: Lampiran L, tabel L.1 dan L.3)."""
     g1 = {sk: m.selisih_l2_min(p, sk, p["s2_p"]) for sk in (m.S_REAL, 7.5)}
@@ -501,6 +532,40 @@ def peta_jalan(p):
     return g1, ag
 
 
+def nilai_data(js):
+    """Gambar 5 naskah (satu kolom): (a) EVPPI per data Fase 0 pada laju historis vs biaya data; (b) harapan NPV
+    menurut aturan keputusan (Lampiran I.5 dan I.6). Angka dibaca dari angka_naskah.json agar sama dengan naskah."""
+    f = lambda k: float(js[k].replace(".", "").replace(",", "."))
+    data = [("payable paduan L1", "d_pay_l1"), ("CAPEX", "m_capex"), ("harga dross", "pay_dross_sn"),
+            ("pemulihan pemisah", "s1_pulih_a"), ("selisih crude tin", "d_pay_l2"), ("lelehan terbawa", "s1_terbawa")]
+    nilai = sorted(((lab, f("evppi_real_" + k)) for lab, k in data), key=lambda x: x[1])
+    fig = plt.figure(figsize=(3.05, 5.0), layout="constrained")
+    a1, a2 = (f_.subplots() for f_ in fig.subfigures(2, 1, height_ratios=[1.15, 1.0]))
+    y = range(len(nilai))
+    a1.axvspan(3, 7, color=GRID, zorder=0)
+    a1.barh(y, [v for _, v in nilai], color=LEVEL_WARNA["L2"], height=0.6)
+    for i, (_, v) in enumerate(nilai):
+        a1.text(v + 1, i, angka(v, "g"), va="center", fontsize=7)
+    a1.set_yticks(y, [lab for lab, _ in nilai], fontsize=7)
+    a1.set_xlim(0, max(v for _, v in nilai) * 1.2)
+    a1.set_xlabel("EVPPI, US$ ribu (abu: biaya data 0a–0d)", fontsize=7)
+    _gaya(a1, f"(a) Nilai tiap data Fase 0, {angka(m.S_REAL, 'g')} t/bulan", koma="x")
+    aturan = [("bangun sekarang", "f0_sekarang", ABU), ("data Fase 0 dulu", "f0_aturan", LEVEL_WARNA["L2"]),
+              ("informasi sempurna", "f0_sempurna", ABU2)]
+    for j, (sk, suf) in enumerate(((m.S_REAL, "_real"), (7.5, ""))):
+        for k, (lab, kunci, c) in enumerate(aturan):
+            v = f(kunci + suf)
+            a2.bar(j + (k - 1) * 0.27, v, width=0.25, color=c, label=lab if j == 0 else None)
+            a2.text(j + (k - 1) * 0.27, v + 8, angka(v, "g"), ha="center", va="bottom", fontsize=7)
+    a2.set_xticks([0, 1], [f"{angka(m.S_REAL, 'g')} t/bulan", "7,5 t/bulan"], fontsize=7)
+    a2.set_ylabel("US$ ribu", fontsize=7)
+    a2.set_ylim(0, f("f0_sempurna") * 1.35)
+    a2.legend(fontsize=7, frameon=False, loc="upper left", handlelength=1)
+    _gaya(a2, "(b) Harapan NPV menurut aturan keputusan", koma="y")
+    fig.savefig(OUT / "nilai_data.png", dpi=300)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     import json
     OUT.mkdir(parents=True, exist_ok=True)
@@ -525,8 +590,10 @@ if __name__ == "__main__":
     best75 = ketidakpastian(p)
     assert all(angka(v * 100) + "%" == js["mc_" + k.lower()] for k, v in best75.items())
     g1, ag = peta_jalan(p)
+    peta_jalan_kolom(p)
     assert angka(g1[m.S_REAL] * 100, ".1f") == js["sel_l2_real_12"] and angka(g1[7.5] * 100, ".1f") == js["impas_pay"]
     assert angka(ag * 100, ".3f") + "%" == js["ag_ambang"]
+    nilai_data(js)
     z, skala, p0s = peta_keputusan(p)
     # self-check: neraca tertutup; sel peta di dekat base sama dengan terbaik() langsung
     keluar = sum(sum(nb[k].values()) for k in ("skim_S0", "dross_S1", "kondensat_S2", "katoda_S3", "slime_S3"))

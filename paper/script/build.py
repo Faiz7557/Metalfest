@@ -25,7 +25,7 @@ OUT = ROOT / "paper" / "output"
 MODEL_MD = ROOT / "model" / "output_case02.md"
 FONT = "Times New Roman"
 KOLOM_CM = 7.6
-BATAS_KATA = 1470          # aturan 500-1.500; hitungan ketat di halaman isi, sisakan margin 30
+BATAS_KATA = 1490          # aturan 500-1.500; hitungan ketat di halaman isi, sisakan margin 10
 BATAS_HAL = 4
 
 # § di output model -> kode lampiran

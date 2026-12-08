@@ -1651,7 +1651,9 @@ def angka_naskah(mc=True):
         ys = [npv[lv] for lv in LEVEL]
         a["evpi"] = n(evpi(ys) / 1e3)
         v = nilai_fase0(s, xs, npv, tetap)
-        a |= {"nilai_f0": n(v["nilai"] / 1e3), "p_rugi_f0": pct(v["p_rugi"], 0)}
+        a |= {"nilai_f0": n(v["nilai"] / 1e3), "p_rugi_f0": pct(v["p_rugi"], 0),
+              "f0_sekarang": n(v["sekarang"] / 1e3), "f0_aturan": n(v["aturan"] / 1e3),
+              "f0_sempurna": n(v["sempurna"] / 1e3)}         # Gambar 5b
         mr, br, xr, nr = monte_carlo(S_REAL, tetap=tetap)
         a |= {"mc_real_l0": pct(br["L0"], 0), "mc_real_rata_l1": n(mr["L1"]["rata"] / 1e6, 2),
               "mc_real_med_l1": n(mr["L1"]["p50"] / 1e6, 2), "mc_real_layak_l1": pct(mr["L1"]["p_layak"], 0),
@@ -1660,6 +1662,8 @@ def angka_naskah(mc=True):
         a |= {f"evppi_real_{k.lower()}": n(evppi(xr[k], [nr[lv] for lv in LEVEL]) / 1e3)
               for k in ("d_pay_L1", "m_capex", "pay_dross_sn", "s1_pulih_a", "d_pay_L2", "s1_terbawa")}
         v = nilai_fase0(S_REAL, xr, nr, tetap)
+        a |= {"f0_sekarang_real": n(v["sekarang"] / 1e3), "f0_aturan_real": n(v["aturan"] / 1e3),
+              "f0_sempurna_real": n(v["sempurna"] / 1e3)}
         a |= {"nilai_f0_real": n(v["nilai"] / 1e3), "p_rugi_f0_real": pct(v["p_rugi"], 0),
               "p_paket_f0_real": pct(v["p_paket"], 0), "p_rugi_paket_f0_real": pct(v["p_rugi_paket"], 0)}
         # kepekaan p0 pada skala historis (sama dengan Lampiran I.4: 4.000 iterasi per baris)
