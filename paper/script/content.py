@@ -90,7 +90,7 @@ ISI = [
           "model* (MIVM) Pb-Sn [@tao2000; @gao2018], yang memberi {=pb_mivm_metallo}% Pb pada titik industri itu. "
           "*Dross* S1 diserahkan ke "
           "pemanfaat limbah B3 berizin [@pp22] dengan kompensasi US${=kredit_dross_kg}/kg, setara harga lapak *dross* "
-          "solder [@rockaway]; skenario tanpa kompensasi berbiaya Rp{=biaya_b3}/kg ditampilkan berdampingan. "
+          "solder AS [@rockaway]; skenario tanpa kompensasi berbiaya Rp{=biaya_b3}/kg ditampilkan berdampingan. "
           "Kelayakan dihitung inkremental terhadap L0 dengan belanja modal (CAPEX), biaya operasi (OPEX), pajak 22%, "
           "dan masa naik produksi. Sebanyak {=n_param} parameter tak pasti diuji dengan Monte Carlo 10.000 iterasi (Lampiran I)."),
 
@@ -160,7 +160,7 @@ ISI = [
     ("h1", "4. KESIMPULAN"),
     ("p", "(1) Fluks tidak memisahkan Sn dan Pb yang larut dalam satu fasa cair. (2) Pada asumsi dasar, L2 "
           "optimum pada {=skala} t/bulan (NPV US${=npv_l2} juta, IRR {=irr_l2}), L1 pada {=skala_real} t/bulan, dan L3 "
-          "baru di atas {=x23} t/bulan. (3) Pada laju historis REMIND, NPV L1 lebih dari separuh berpeluang negatif; "
+          "baru unggul pada puluhan t/bulan (Lampiran G.2, I.3). (3) Pada laju historis REMIND, NPV L1 lebih dari separuh berpeluang negatif; "
           "REMIND sebaiknya menjalankan Fase 0 dulu (uji lab, kuotasi tertulis, faktur, assay; Lampiran L.2) "
           "dan membangun hanya bila uji gabungan Gambar 3 lolos."),
 ]

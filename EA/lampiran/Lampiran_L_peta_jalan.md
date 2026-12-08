@@ -73,4 +73,4 @@ Jadwal L.1 digambarkan pada Gambar L.1. Bulan ke-0 adalah tanggal keputusan memu
 
 ## L.4 Opsi jasa *toll refining*
 
-Tungku pada listing penjual (6 t/hari) hanya terpakai {=utilisasi} pada {=skala} t solder/bulan (Lampiran E). Kapasitas menganggur dapat dijual sebagai jasa pemurnian solder atau dross Sn-Pb untuk pendaur ulang lain tanpa CAPEX tambahan. Pendapatan ini belum dihitung di NPV. Jasa ini baru dijalankan setelah operasi L2 stabil dan REMIND memegang perizinan berusaha pengolahan limbah B3 milik pihak lain, yang berbeda dari pengelolaan limbah sendiri.
+Tungku pada listing penjual (6 t/hari) hanya terpakai {=utilisasi} pada {=skala} t solder/bulan (Lampiran E). Tabel model di listing yang sama mencantumkan 100–130 kg/jam (2,4–3,1 t/hari); pada kapasitas itu utilisasi ~7%, jadi kapasitas menganggur tetap besar. Kapasitas menganggur dapat dijual sebagai jasa pemurnian solder atau dross Sn-Pb untuk pendaur ulang lain tanpa CAPEX tambahan. Pendapatan ini belum dihitung di NPV. Jasa ini baru dijalankan setelah operasi L2 stabil dan REMIND memegang perizinan berusaha pengolahan limbah B3 milik pihak lain, yang berbeda dari pengelolaan limbah sendiri.
