@@ -55,7 +55,7 @@ Contoh dan residu uji yang berstatus limbah B3 dikirim dengan manifes elektronik
 
 **Urutan data menurut nilai informasi.** EVPPI pada {=skala_real} t (Lampiran I.5) mengurutkan besaran Monte Carlo sebagai berikut. Besaran yang tidak disampel diurutkan dengan penilaian tim, dan ditandai demikian.
 
-| Urutan | Data | Nilai di model | EVPPI @{=skala_real} t (US$ rb) | Diperoleh di |
+| Urutan | Data | Nilai di model | EVPPI pada {=skala_real} t (US$ rb) | Diperoleh di |
 |---|---|---|---|---|
 | 1 | *Payable* paduan L1 | {=pay_l1} (asumsi) | {=evppi_real_d_pay_l1} | 0a + 0c |
 | 2 | CAPEX *kettle*, pemisah dross, dan tungku | estimasi kelas rendah (0,5–2×) | {=evppi_real_m_capex} | 0e |
@@ -75,4 +75,4 @@ Jadwal L.1 digambarkan pada Gambar L.1. Bulan ke-0 adalah tanggal keputusan memu
 
 ## L.4 Opsi jasa *toll refining*
 
-Tungku pada listing penjual (6 t/hari) hanya terpakai {=utilisasi} pada {=skala} t solder/bulan (Lampiran E). Tabel model di listing yang sama mencantumkan 100–130 kg/jam (2,4–3,1 t/hari); pada kapasitas itu utilisasi ~7%, jadi kapasitas menganggur tetap besar. Kapasitas menganggur dapat dijual sebagai jasa pemurnian solder atau dross Sn-Pb untuk pendaur ulang lain tanpa CAPEX tambahan. Pendapatan ini belum dihitung di NPV. Jasa ini baru dijalankan setelah operasi L2 stabil dan REMIND memegang perizinan berusaha pengolahan limbah B3 milik pihak lain, yang berbeda dari pengelolaan limbah sendiri.
+Tungku pada listing penjual (6 t/hari) hanya terpakai {=utilisasi} pada {=skala} t solder/bulan (Lampiran E). Tabel model di listing yang sama mencantumkan 100–130 kg/jam (2,4–3,1 t/hari); pada kapasitas itu utilisasi ~7%, jadi kapasitas menganggur tetap besar. Kapasitas menganggur dapat dijual sebagai jasa pemurnian solder atau dross Sn-Pb untuk pendaur ulang lain tanpa CAPEX tambahan. Pendapatan ini belum dihitung di NPV. Jasa ini baru dijalankan setelah operasi L2 stabil dan REMIND memegang perizinan berusaha pemanfaatan limbah B3 milik pihak lain, yang berbeda dari pengelolaan limbah sendiri.

@@ -70,12 +70,12 @@ ISI = [
       ["Kristalisasi", "kristal kaya Pb", "dibatasi eutektik 61,9% Sn"],
       ["Distilasi dua tahap", "Pb <0,05%", "0,1 Pa, 1.250 °C"],
       ["Klorinasi, Harris", "garam selektif", "reagen, residu Pb"],
-      ["Elektrorefining langsung", "PbSO_{4} tak larut", "slime Pb ~50%"]],
+      ["Elektrorefining langsung", "PbSO_{4} tak larut", "*slime* Pb ~50%"]],
      "Distilasi dipilih: tanpa reagen dan Pb menjadi produk; tahap kedua [@cn827] melampaui batas tungku."),
     ("p", "Pada S0 (Gambar 1), solder dilelehkan pada 250–350 °C dan Al serta Fe padat "
-          "diangkat sebagai skim. Di S1, lelehan didinginkan ke ~250 °C agar Cu mengkristal sebagai Cu_{6}Sn_{5} yang "
+          "diangkat sebagai *skim*. Di S1, lelehan didinginkan ke ~250 °C agar Cu mengkristal sebagai Cu_{6}Sn_{5} yang "
           "mengapung dan diangkat, lalu sulfur mengikat Cu sisa hingga ≤0,5%, batas "
-          "umpan distilasi [@us938]. Padatan *dross* membawa lelehan ~1,5 kg/kg, analogi dari *dross* bullion Pb [@us507; @us761]. "
+          "umpan distilasi [@us938]. Padatan *dross* membawa lelehan ~1,5 kg/kg, analogi dari *dross* *bullion* Pb [@us507; @us761]. "
           "Pemisah *dross* mengembalikan {=pulih_a} lelehan itu ke S1, sesuai perolehan 80–90% mesin "
           "pemisah solder-*dross* oksida [@us370]; karena *dross* kristal belum diuji di mesin itu, perolehannya diacak "
           "40–90%. Di S2, Pb diuapkan pada "
@@ -106,24 +106,24 @@ ISI = [
     ("p", "Kehilangan Sn terbesar terjadi di S1 (Tabel 2). Tanpa pemisah, *dross* membawa {=dross_sn_kg_tanpa} kg "
           "Sn/bulan; dengan pemisah tinggal {=dross_sn_kg} kg ({=dross_sn_pct} Sn umpan), sebagian besar terikat "
           "Cu_{6}Sn_{5}. CALPHAD menunjukkan Cu sisa naik dari {=cu_sisa_250}% pada 250 °C menjadi {=cu_sisa_350}% "
-          "pada 350 °C, sehingga *drossing* harus dekat liquidus. *Crude tin* (Pb {=pb_crude}%, Cu {=cu_crude}%) belum "
+          "pada 350 °C, sehingga *drossing* harus dekat *liquidus*. *Crude tin* (Pb {=pb_crude}%, Cu {=cu_crude}%) belum "
           "memenuhi spesifikasi LME. Pemisah *dross* menaikkan NPV setiap level, dan L1 tetap layak pada "
           "{=skala_real} t/bulan walau *dross* berbiaya (Gambar 2; Lampiran B dan F)."),
     ("fig", "pemulihan_dross.png", "Gambar 2. Pengaruh pemulihan *dross* S1 pada perolehan Sn dan NPV."),
     ("h2", "3.2 Kelayakan ekonomi"),
     ("tab", "Tabel 3. Hasil tekno-ekonomi setelah pajak ({=skala} t solder/bulan, p_{0} = {=p0}).",
      ["Indikator", "L1", "L2", "L3"],
-     [["CAPEX (US$ rb)", "{=capex_l1}", "{=capex_l2}", "{=capex_l3}"],
-      ["OPEX (US$ rb/th)", "{=opex_l1}", "{=opex_l2}", "{=opex_l3}"],
-      ["NPV (US$ jt)", "{=npv_l1}", "{=npv_l2}", "{=npv_l3}"],
-      ["NPV, *dross* B3 (US$ jt)", "{=npv_b3_l1}", "{=npv_b3_l2}", "{=npv_b3_l3}"],
+     [["CAPEX (US$ ribu)", "{=capex_l1}", "{=capex_l2}", "{=capex_l3}"],
+      ["OPEX (US$ ribu/th)", "{=opex_l1}", "{=opex_l2}", "{=opex_l3}"],
+      ["NPV (US$ juta)", "{=npv_l1}", "{=npv_l2}", "{=npv_l3}"],
+      ["NPV, *dross* B3 (US$ juta)", "{=npv_b3_l1}", "{=npv_b3_l2}", "{=npv_b3_l3}"],
       ["IRR", "{=irr_l1}", "{=irr_l2}", "{=irr_l3}"],
       ["*Payback* (th)", "{=pb_l1}", "{=pb_l2}", "{=pb_l3}"],
       ["Ambang p_{0}", "{=ambang_l1}", "{=ambang_l2}", "{=ambang_l3}"]],
      "Ambang p_{0}: *payable* solder kasar yang membuat NPV = 0."),
     ("p", "Pada asumsi dasar, ketiga level layak pada {=skala} t/bulan (Tabel 3). L2 optimum, tetapi hanya unggul "
-          "US${=dnpv_12} juta atas L1, dan tambahan investasi L2 ke L3 merugi. Pembelinya smelter timah sekunder, "
-          "smelter Pb berizin (kondensat), dan produsen solder (L3); bila produk tetap berstatus "
+          "US${=dnpv_12} juta atas L1, dan tambahan investasi L2 ke L3 merugi. Pembelinya *smelter* timah sekunder, "
+          "*smelter* Pb berizin (kondensat), dan produsen solder (L3); bila produk tetap berstatus "
           "limbah B3, hanya pemegang izin yang boleh membeli, sehingga status ditanyakan bersama kuotasi. *Payable* produk 85/93/98% nilai Sn (paduan: Pb dibayar 60% LME) adalah "
           "asumsi; satu-satunya pembanding pasar, lapak skrap AS, membayar solder Sn-Pb bersih ~53–55% "
           "[@rockaway]."),
@@ -136,7 +136,7 @@ ISI = [
           "20 bulan [@remind2025]) setara ~{=skala_real} t solder/bulan bila semuanya *board* TV. Di "
           "bawah {=skala_min_l1} t/bulan tidak ada level yang layak, pada {=skala_real} t/bulan L1 optimum, dan L2 "
           "unggul di atas {=x12} t/bulan (Gambar 4), sehingga pertumbuhan dapat meloloskan G1."),
-    ("p", "Batas tungku {=t_s2_maks} °C berasal dari listing tungku lab lain [@dming] (asumsi konservatif). Pada "
+    ("p", "Batas tungku {=t_s2_maks} °C berasal dari *listing* tungku lab lain [@dming] (asumsi konservatif). Pada "
           "10 Pa suhu harus naik ke {=t_s2_10pa} °C (NPV L2 US${=npv_l2_10pa} juta); pada {=t_s2} °C *crude tin* "
           "membawa lebih banyak Pb (US${=npv_l2_10pa_982} juta). Karena itu, G1 memakai tekanan dan suhu jaminan "
           "vendor."),
@@ -162,8 +162,8 @@ ISI = [
     ("h1", "4. KESIMPULAN"),
     ("p", "(1) Fluks tidak memisahkan Sn dan Pb yang larut dalam satu fasa cair. (2) Pada asumsi dasar, L2 "
           "optimum pada {=skala} t/bulan (NPV US${=npv_l2} juta, IRR {=irr_l2}), L1 pada {=skala_real} t/bulan, dan L3 "
-          "baru unggul pada puluhan t/bulan (Lampiran G.2, I.3). (3) Pada laju historis REMIND, peluang NPV L1 negatif lebih dari 50%; "
-          "REMIND sebaiknya menjalankan Fase 0 dahulu (uji lab, kuotasi tertulis, faktur, assay; Lampiran L.2) "
+          "baru unggul pada puluhan t/bulan; L2 menjual {=logam_jual} Sn+Pb umpan, Pb tertangkap sebagai kondensat. (3) Pada laju historis REMIND, peluang NPV L1 negatif lebih dari 50%; "
+          "REMIND sebaiknya menjalankan Fase 0 dahulu (Lampiran L.2) "
           "dan membangun hanya bila uji gabungan Gambar 3 lolos."),
 ]
 

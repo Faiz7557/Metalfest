@@ -467,6 +467,8 @@ def main():
     nomor = nomori_sitasi()
     n_kata = cek_isi(nomor)
     doc = Document()
+    doc.core_properties.title = C.JUDUL
+    doc.core_properties.author = re.sub(r"\^\{\d\}", "", C.PENULIS)
     atur_dokumen(doc)
     bangun_inti(doc, nomor)
     bangun_pustaka(doc, nomor)
