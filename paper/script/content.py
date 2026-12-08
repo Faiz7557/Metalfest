@@ -72,8 +72,6 @@ ISI = [
       ["Klorinasi, Harris", "garam selektif", "reagen, residu Pb"],
       ["Elektrorefining langsung", "PbSO_{4} tak larut", "slime Pb ~50%"]],
      "Distilasi dipilih: tanpa reagen dan Pb menjadi produk; tahap kedua [@cn827] melampaui batas tungku."),
-    ("fig", "diagram_alir_kolom.png",
-     "Gambar 1. Diagram alir S0–S3 dengan pemisah *dross* dan neraca massa (kg/bulan) pada {=skala} t solder/bulan."),
     ("p", "Pada S0 (Gambar 1), solder dilelehkan pada 250–350 °C dan Al serta Fe padat "
           "diangkat sebagai skim. Di S1, lelehan didinginkan ke ~250 °C agar Cu mengkristal sebagai Cu_{6}Sn_{5} yang "
           "mengapung dan diangkat, lalu sulfur mengikat Cu sisa hingga ≤0,5%, batas "
@@ -84,6 +82,8 @@ ISI = [
           "{=t_s2} °C dan {=p_s2} Pa, titik industri yang menghasilkan *crude tin* ber-Pb 1,0% [@us938]. Di S3, Pb "
           "mengendap sebagai PbSO_{4} dalam elektrolit sulfat, dan katode mencapai 99,998% Sn dari anode ber-Pb 2,16% "
           "[@ep409]."),
+    ("fig", "diagram_alir_kolom.png",
+     "Gambar 1. Diagram alir S0–S3 dengan pemisah *dross* dan neraca massa (kg/bulan) pada {=skala} t solder/bulan."),
     ("h2", "2.2 Model dan data"),
     ("p", "Kelarutan Cu di S1 dihitung dengan CALPHAD (pycalphad [@pycalphad], "
           "basis data solder NIST [@nist]). Kadar Pb di *crude tin* dihitung dengan *molecular interaction volume "
@@ -128,9 +128,6 @@ ISI = [
           "asumsi; satu-satunya pembanding pasar, lapak skrap AS, membayar solder Sn-Pb bersih ~53–55% "
           "[@rockaway]."),
     ("h2", "3.3 Aturan keputusan"),
-    ("fig", "pohon_keputusan.png", "Gambar 3. Aturan keputusan bergerbang; tabel A dan B untuk baca cepat, "
-                                    "sumber gerbang Lampiran L."),
-    ("fig", "peta_keputusan.png", "Gambar 4. Level dengan NPV tertinggi per skala dan p_{0} (L0: tidak ada level layak)."),
     ("p", "Setiap gerbang (Gambar 3) adalah satu uji gabungan: bangun bila NPV ≥ 0 dengan semua data Fase 0 "
           "sekaligus. Ambang tunggal tidak boleh digabung: *payable* paduan {=pay_g0_real_80} dan pemulihan "
           "{=pulih_min_l1_real}, masing-masing di ambangnya, bersama memberi NPV L1 "
@@ -139,6 +136,9 @@ ISI = [
           "menarik skala ke bawah, target 6.000 t pada akhir 2025 [@remind2025] (~8,9 t solder/bulan) ke atas. Di "
           "bawah {=skala_min_l1} t/bulan tidak ada level yang layak, pada {=skala_real} t/bulan L1 optimum, dan L2 "
           "unggul di atas {=x12} t/bulan (Gambar 4), sehingga pertumbuhan dapat meloloskan G1."),
+    ("fig", "pohon_keputusan.png", "Gambar 3. Aturan keputusan bergerbang; tabel A dan B untuk baca cepat, "
+                                    "sumber gerbang Lampiran L."),
+    ("fig", "peta_keputusan.png", "Gambar 4. Level dengan NPV tertinggi per skala dan p_{0} (L0: tidak ada level layak)."),
     ("p", "Batas tungku {=t_s2_maks} °C berasal dari listing tungku lab lain [@dming] (asumsi konservatif). Pada "
           "10 Pa suhu harus naik ke {=t_s2_10pa} °C (NPV L2 US${=npv_l2_10pa} juta); pada {=t_s2} °C *crude tin* "
           "membawa lebih banyak Pb (US${=npv_l2_10pa_982} juta). Maka G1 memakai tekanan dan suhu maksimum jaminan "

@@ -317,21 +317,21 @@ DIJUAL, B3 = LEVEL_WARNA["L2"], ABU
 
 
 def pemulihan_dross(p):
-    """Gambar 3 naskah (satu kolom): pengaruh pemulihan dross pada recovery Sn L2 dan NPV, dross dijual vs B3."""
+    """Gambar 2 naskah (satu kolom): pengaruh pemulihan dross pada recovery Sn L2 dan NPV, dross dijual vs B3."""
     rec = {sk: m.recovery(m.neraca(dict(p, s1_pulih_skenario=sk), 7.5))["L2"][0] for sk, _ in SKENARIO}
     npv = {(sk, s, lv, d): m.tea(dict(p, s1_pulih_skenario=sk, dross_b3=d), lv, s)["npv"] / 1e6
            for sk, _ in SKENARIO for s, lv in ((7.5, "L2"), (m.S_REAL, "L1")) for d in (0, 1)}
-    fig = plt.figure(figsize=(3.05, 4.6), layout="constrained")
-    a1, a2, a3 = (f.subplots() for f in fig.subfigures(3, 1, height_ratios=[0.8, 1.1, 1.1]))
+    fig = plt.figure(figsize=(3.05, 3.6), layout="constrained")  # tinggi pas celah kolom kanan hal. 2
+    a1, a2, a3 = (f.subplots() for f in fig.subfigures(3, 1, height_ratios=[0.62, 1.19, 1.19]))
     ys = [2, 1, 0]
     label = [lab for _, lab in SKENARIO]
     for y, (sk, _) in zip(ys, SKENARIO):
         a1.barh(y, rec[sk] * 100, color=DIJUAL if sk == 1 else ABU2, height=0.62)
         a1.text(rec[sk] * 100 + 1, y, angka(rec[sk] * 100, ".1f") + "%", va="center", fontsize=7)
-    a1.set_yticks(ys, label, fontsize=7)
-    a1.set_xlim(0, 100), a1.set_xticks([0, 25, 50, 75, 100])
-    a1.set_xlabel("% Sn umpan ke crude tin", fontsize=7)
-    _gaya(a1, "(a) Recovery Sn L2")
+    a1.set_yticks(ys, ["tanpa pemulihan", "a: pemisahan", "b: natrium sulfida"], fontsize=7)  # satu baris: panel pendek
+    a1.set_xlim(0, 100), a1.set_xticks([])          # nilai sudah dianotasi; satuan di judul
+    a1.spines["bottom"].set_visible(False)
+    _gaya(a1, "(a) Recovery Sn L2, % Sn umpan ke crude tin")
     for ax, (s, lv), judul in ((a2, (7.5, "L2"), f"(b) NPV L2, skala brief {angka(7.5, 'g')} t/bulan"),
                                (a3, (m.S_REAL, "L1"), f"(c) NPV L1, laju historis {angka(m.S_REAL, 'g')} t/bulan")):
         for y, (sk, _) in zip(ys, SKENARIO):
@@ -347,8 +347,8 @@ def pemulihan_dross(p):
         ax.grid(axis="x", color=GRID, lw=0.5), ax.set_axisbelow(True)
         _gaya(ax, judul, koma="x")
     a3.legend(handles=[plt.Rectangle((0, 0), 1, 1, fc=DIJUAL), plt.Rectangle((0, 0), 1, 1, fc=B3)],
-              labels=["dross dijual ke pemanfaat", "dross limbah B3"], fontsize=7, frameon=False, ncol=2,
-              loc="upper center", bbox_to_anchor=(0.35, -0.3), handlelength=1, columnspacing=0.8)
+              labels=["dross dijual", "dross limbah B3"], fontsize=7, frameon=False,
+              loc="upper right", handlelength=1)  # di dalam panel (c): sisi kanan kosong, tanpa tambah tinggi
     fig.savefig(OUT / "pemulihan_dross.png", dpi=300)
     plt.close(fig)
     return rec, npv
