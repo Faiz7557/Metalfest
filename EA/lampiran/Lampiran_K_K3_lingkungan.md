@@ -1,94 +1,79 @@
-# Lampiran K. Keselamatan, Kesehatan Kerja (K3) dan Lingkungan
+# Lampiran K. Keselamatan dan Kesehatan Kerja (K3) dan Lingkungan
 
-Basis: rute S0–S3, 7,5 t solder kasar/bulan. Nomor aliran (①–⑧) mengikuti diagram alir lengkap di Lampiran B. Semua angka massa berasal dari neraca massa Lampiran B.
+Basis: rute S0–S3 dengan pemisah dross, {=skala} t solder kasar/bulan. Nomor aliran (1–8) mengikuti diagram alir di Lampiran B, dan semua angka massa berasal dari neraca massa di lampiran yang sama.
 
 ## K.1 Dasar regulasi
 
-| Aspek | Regulasi | Ketentuan yang dipakai | Status cek |
+| Aspek | Regulasi | Ketentuan yang dipakai | Catatan |
 |---|---|---|---|
-| Paparan kimia di tempat kerja | Permenaker 5/2018, Lampiran III (NAB Faktor Kimia) | "Timbal hitam dan persenyawaan": NAB 0,05 mg/m³, notasi A3 (karsinogen pada hewan). Efek kritis: gangguan saraf pusat dan tepi, efek hematologi | dibaca langsung dari lampiran (Berita Negara 2018 No. 567, hlm. 114) |
-| Pemantauan biologis | Permenaker 5/2018, Lampiran IV (Indeks Pajanan Biologi) | Lead (CAS 7439-92-1) dalam darah, sampel kapan saja: 30 µg/100 ml | dibaca langsung (hlm. 122) |
-| Pembanding internasional | OSHA 29 CFR 1910.1025 | PEL 50 µg/m³ (TWA 8 jam). Action level 30 µg/m³. Pekerja dipindahkan bila Pb darah ≥60 µg/100 g, atau rata-rata ≥50 µg/100 g. Kembali bekerja setelah dua uji berturut-turut <40 µg/100 g | terverifikasi |
-| Baku mutu emisi (pembanding terketat) | Permen LH 4/2014, Lampiran III-B (peleburan timah, kegiatan baru) | Partikulat 150; SO₂ 800; NOₓ 750; NH₃ 0,5; HCl 5; Sn 5; Pb 5; TVOC 5 mg/Nm³; opasitas 20%. Kondisi 25 °C, 1 atm, dikoreksi O₂ 10% | dibaca langsung |
-| Baku mutu emisi (mineral lain) | Permen LH 4/2014, Lampiran V | Pb 12; Sb 8; As 8; Cd 8; partikel 350 mg/m³ | dibaca langsung |
-| Pengelolaan limbah B3 | PP 22/2021 (Lampiran IX) dan Permen LHK 6/2021 | Solder dari papan sirkuit berasal dari limbah elektronik (kode B107d). Penyimpanan di TPS LB3, pengangkutan dengan manifest elektronik, penyerahan hanya ke pihak berizin | kode dari literatur; perlu dikonfirmasi saat persetujuan teknis |
-| Sistem manajemen K3 | PP 50/2012 (SMK3) | Kebijakan K3, identifikasi bahaya, pemantauan, audit | – |
+| Paparan kimia di tempat kerja | Permenaker 5/2018, Lampiran III [@permenaker5] | Timbal, unsur dan senyawa anorganik (sebagai Pb): NAB 0,05 mg/m³ | dibaca langsung |
+| Pemantauan biologis | Permenaker 5/2018, Lampiran IV [@permenaker5] | Pb dalam darah: 30 µg/100 ml | dibaca langsung |
+| Pembanding internasional | OSHA 29 CFR 1910.1025 [@osha] | PEL 50 µg/m³ (TWA 8 jam), *action level* 30 µg/m³; pekerja dipindahkan bila Pb darah ≥60 µg/100 g atau rata-rata ≥50 µg/100 g | – |
+| Persetujuan Lingkungan | PP 22/2021 [@pp22]; Permen LHK 4/2021, Lampiran I, perindustrian baris 5 [@permenlhk4] | Unit pemurnian adalah perubahan kegiatan, jadi Persetujuan Lingkungan REMIND perlu diubah. KBLI 24202 (industri pembuatan logam dasar bukan besi): AMDAL untuk "semua besaran industri peleburan timah hitam"; selain itu UKL-UPL sesuai besaran multisektor | Unit memisahkan dan menjual kondensat Pb, jadi jalur dasar adalah AMDAL untuk satu amplop L1–L2 (dan L3 bila G2 diperkirakan lolos); UKL-UPL hanya jalur cepat bila penapisan memutuskan lain (K.6) |
+| Emisi udara | PP 22/2021 [@pp22] | Persetujuan Teknis pemenuhan baku mutu emisi sebelum konstruksi, lalu Surat Kelayakan Operasional (SLO) sebelum operasi | – |
+| Pemanfaatan limbah B3 | PP 22/2021 [@pp22] | *Board* TV adalah limbah B3 elektronik, jadi unit pemurnian memperluas kegiatan pemanfaatan REMIND: Persetujuan Teknis pengelolaan limbah B3 diubah dan SLO diperbarui. Status umpan dan produk (paduan, crude tin, kondensat Pb) ditetapkan di situ. Bila paduan atau crude tin tetap berstatus limbah B3, pembelinya terbatas pada pemegang izin pemanfaatan, sehingga status ini ditanyakan bersama kuotasi (Lampiran L.2, langkah 0c) | diajukan di Fase 0 bersama perubahan Persetujuan Lingkungan |
+| Air limbah S3 | PP 22/2021 [@pp22] | Persetujuan Teknis pemenuhan baku mutu air limbah untuk *bleed* elektrolit | hanya untuk L3; syarat G2 (Lampiran L) |
+| Waktu kerja dan lembur | PP 35/2021 Pasal 26 [@pp35] | Lembur paling lama 4 jam/hari dan 18 jam/minggu | S2 dijalankan 2 operator tetap; skenario kru bersama melampaui batas ini (Lampiran E) |
+| Baku mutu emisi (acuan desain) | Permen LH 4/2014, Lampiran III-B [@permenlh4] | Peleburan timah, kegiatan baru: partikulat 150, Pb 5, Sn 5, SO₂ 800, HCl 5 mg/Nm³ | lihat catatan cakupan |
+| Pengelolaan limbah B3 | PP 22/2021 [@pp22]; Permen LHK 6/2021 [@permenlhk6] | Penyimpanan mengikuti standar teknis yang dimuat dalam Persetujuan Lingkungan; pengangkutan dengan manifes elektronik; penyerahan hanya ke pengumpul, pemanfaat, atau pengolah berizin (Pasal 297) | kode limbah dross belum dikonfirmasi ke Lampiran IX PP 22/2021 |
+| Keselamatan alat | Permenaker 37/2016 (bejana tekanan), 12/2015 (listrik), 8/2020 (pesawat angkat) | Kompresor dan tangki air pendingin, panel tungku, serta katrol *kettle* diperiksa dan disahkan sebelum dipakai | dibaca langsung |
+| Sistem manajemen K3 | PP 50/2012 [@pp50] | Kebijakan K3, identifikasi bahaya, pemantauan, audit | – |
 
-**Catatan cakupan.**
-- Permen LH 4/2014 berlaku untuk pengolahan bijih tambang, bukan untuk pemurnian logam sekunder.
-- Untuk "jenis kegiatan lain", Pasal 26 peraturan itu merujuk Kepmen LH 13/1995 Lampiran V-B. Lampiran tersebut tidak berhasil kami unduh.
-- Karena itu desain memakai angka terketat yang sudah terverifikasi: **Pb 5 mg/Nm³ dan partikulat 150 mg/Nm³** (peleburan timah, kegiatan baru).
-- Baku mutu final ditetapkan dalam persetujuan teknis emisi.
+**Catatan cakupan.** Permen LH 4/2014 mengatur kegiatan pertambangan, bukan pemurnian logam sekunder, dan belum ada baku mutu khusus untuk kegiatan ini. Desain karena itu memakai angka terketat yang terverifikasi (Pb 5 mg/Nm³, partikulat 150 mg/Nm³). Baku mutu final ditetapkan dalam Persetujuan Teknis.
+
+**Status dross S1.** Dross diperlakukan sebagai limbah B3. Pada base case dross diserahkan ke pemanfaat limbah B3 berizin dengan kompensasi; skenario tanpa kompensasi dan berbiaya pengolahan ditampilkan di Lampiran F.
 
 ## K.2 Register bahaya per unit
 
-Pengendalian mengikuti hierarki berikut:
-- E = eliminasi/substitusi
-- R = rekayasa
-- A = administratif
-- P = alat pelindung diri (APD)
+Pengendalian mengikuti hierarki: E = eliminasi/substitusi, R = rekayasa, A = administratif, P = alat pelindung diri (APD).
 
 | Unit | Bahaya utama | Akibat | Pengendalian |
 |---|---|---|---|
-| Penerimaan dan penyimpanan solder ① | Debu Pb dan oksida Pb di permukaan solder | Paparan Pb lewat tangan ke mulut dan lewat inhalasi | R: lantai kedap dan dibersihkan basah; gudang tertutup. A: larangan makan, minum, dan merokok di area produksi; ruang ganti bersih dan kotor dipisah. P: sarung tangan; respirator P100 saat menangani curah |
-| S0 liquation (~250–350 °C) ② | Fume Pb/Sn; percikan logam cair | Inhalasi fume; luka bakar | R: kap hisap lokal (LEV) di atas kettle, disalurkan ke baghouse. A: logam cair hanya dipindahkan dengan ladel yang sudah dikeringkan dan dipanaskan dahulu. P: pakaian aluminized, pelindung wajah, sepatu metatarsal |
-| S1 drossing (~250 °C, Cu₆Sn₅ lalu NaOH + S) ③ | Fume Pb; SO₂/H₂S dari penambahan sulfur; NaOH kaustik; dross panas | Iritasi saluran napas; luka bakar kimia | R: LEV + baghouse; sulfur ditambahkan bertahap di bawah kap; dross didinginkan di wadah logam tertutup. A: SOP dosis reagen; eyewash dan safety shower di area kettle. P: goggle kimia, sarung tangan tahan basa |
-| S2 tungku vakum (~1.244 °C, 2 Pa) ⑤ | Uap Pb di dalam sistem tertutup; suhu sangat tinggi; implosi vakum; listrik padam saat proses | Paparan Pb saat membuka tungku dan memanen kondensat; luka bakar; kerusakan alat | E: distilasi berlangsung dalam ruang vakum tertutup, jadi tidak ada fume Pb terbuka. R: kondensor menangkap uap Pb; filter di buangan pompa vakum; interlock pintu (tidak bisa dibuka di atas ~200 °C); UPS untuk kontrol dan pendingin. A: tungku dibuka hanya setelah dingin, mengikuti jadwal kampanye (Lampiran E, 3 kampanye/bulan); dua operator tetap terlatih untuk S2. P: respirator P100 saat memanen kondensat |
-| S3 elektrorefining (sulfat, 0,35 V) ⑦⑧ | Elektrolit H₂SO₄; kabut asam; arus DC besar; slime mengandung PbSO₄ | Luka bakar kimia; iritasi; sengatan listrik; paparan Pb dari slime | R: sel tertutup dengan penghisap kabut asam; busbar berpelindung; tanggul penahan tumpahan 110% volume elektrolit. A: LOTO saat mengangkat katoda; slime ditangani dalam keadaan basah. P: apron dan sarung tangan tahan asam, pelindung wajah |
-| Semua unit | Air bertemu logam cair | Ledakan uap | A: semua alat, ladel, dan cetakan dikeringkan dan dipanaskan dahulu. R: atap di atas area logam cair kedap bocor; tidak ada saluran air di bawah kettle |
+| Penerimaan dan penyimpanan solder (aliran 1) | Debu Pb dan oksida Pb di permukaan solder | Paparan Pb lewat tangan ke mulut dan lewat inhalasi | R: lantai kedap, dibersihkan dengan penyedot vakum berfilter HEPA; gudang tertutup. A: larangan makan, minum, dan merokok di area produksi; ruang ganti bersih dan kotor dipisah. P: sarung tangan; respirator P100 saat menangani curah |
+| S0 *liquation* (~250–350 °C) (aliran 2) | Fume Pb/Sn; percikan logam cair | Inhalasi fume; luka bakar | R: kap isap lokal di atas *kettle*, disalurkan ke *baghouse*. A: logam cair dipindahkan dengan ladel yang sudah dikeringkan dan dipanaskan. P: pakaian tahan panas, pelindung wajah, sepatu metatarsal |
+| S1 *drossing* dan pemisah dross (aliran 3) | Fume Pb; SO₂/H₂S dari sulfur; NaOH kaustik; dross panas | Iritasi saluran napas; luka bakar kimia | R: kap isap; *baghouse* untuk fume Pb dan *scrubber* alkali untuk SO₂/H₂S (*baghouse* tidak menangkap gas); sulfur ditambahkan bertahap di bawah kap; pemisah dross berada di bawah kap yang sama. A: SOP dosis reagen; *eyewash* dan *safety shower*. P: goggle kimia, sarung tangan tahan basa |
+| Penyimpanan skim, dross, dan debu *baghouse* (aliran 2, 3) | Al logam bertemu air atau udara lembap; bila umpan mengandung As atau Sb (belum diukur) terbentuk arsin (AsH₃) dan stibin (SbH₃), serta hidrogen | Keracunan gas akut; kebakaran | E: tidak ada pembersihan basah untuk dross dan skim. R: wadah logam tertutup berventilasi, di ruang kering; detektor gas di gudang residu. A: assay As dan Sb sebelum operasi (Lampiran L) |
+| S2 tungku vakum (~{=t_s2} °C, {=p_s2} Pa) (aliran 5) | Uap Pb di dalam sistem tertutup; suhu tinggi; implosi vakum; listrik padam saat proses; kebocoran air pendingin ke logam cair (ledakan uap); oli pompa vakum ber-Pb | Paparan Pb saat pengumpanan, pengeluaran produk, dan pembersihan kondensor; luka bakar | R: kondensor menangkap uap Pb; filter di buangan pompa vakum; *interlock* pintu (tidak bisa dibuka di atas ~200 °C); UPS untuk kontrol dan pendingin. A: tungku dibuka hanya setelah dingin; pembersihan kondensor dengan prosedur tertulis; dua operator hadir selama distilasi, pemanenan, dan pembersihan kondensor, pemanasan dipantau alarm jarak jauh, tidak ada kerja sendirian. P: respirator P100 dan pakaian sekali pakai saat memanen kondensat dan membersihkan kondensor |
+| S3 elektrorefining (sulfat) (aliran 7, 8) | Elektrolit H₂SO₄; kabut asam; arus DC besar; slime mengandung PbSO₄ | Luka bakar kimia; iritasi; sengatan listrik; paparan Pb dari slime | R: sel tertutup dengan pengisap kabut asam; busbar berpelindung; tanggul penahan 110% volume elektrolit. A: LOTO saat mengangkat katode; slime ditangani dalam keadaan basah. P: apron dan sarung tangan tahan asam, pelindung wajah |
+| Semua unit | Air bertemu logam cair | Ledakan uap | A: semua alat, ladel, dan cetakan dikeringkan dan dipanaskan dahulu. R: atap di atas area logam cair kedap bocor; tidak ada saluran air di bawah *kettle* |
 
 ## K.3 Pemantauan paparan Pb
 
 | Pemantauan | Batas | Tindakan internal yang diusulkan |
 |---|---|---|
-| Udara zona napas (sampling personal 8 jam) | NAB 0,05 mg/m³ (Permenaker 5/2018) | Pada ≥50% NAB, setara action level OSHA 30 µg/m³: perbaiki LEV dan wajibkan respirator. Di atas NAB: hentikan unit sampai LEV diperbaiki |
-| Pb darah | IPB 30 µg/100 ml (Permenaker 5/2018) | Uji baseline sebelum mulai bekerja, lalu uji berkala. Pekerja dengan Pb darah ≥30 µg/100 ml dipindahkan dari area Pb. Batas ini lebih ketat dari batas pemindahan OSHA (≥60, atau rata-rata ≥50) |
-| Emisi cerobong baghouse | Pb 5 mg/Nm³; partikulat 150 mg/Nm³ | Uji isokinetik saat commissioning, lalu berkala sesuai persetujuan teknis |
+| Udara zona napas (sampling personal 8 jam) | NAB 0,05 mg/m³ [@permenaker5] | Pada ≥50% NAB, setara *action level* OSHA: perbaiki kap isap dan wajibkan respirator. Di atas NAB: hentikan unit sampai pengendalian diperbaiki |
+| Pb darah | 30 µg/100 ml [@permenaker5] | Uji awal sebelum bekerja, lalu tiap 6 bulan; tiap 2 bulan bila di atas 30 µg/100 ml (pola OSHA [@osha]). Pekerja dengan Pb darah ≥30 µg/100 ml dipindahkan dari area Pb (lebih ketat dari batas pemindahan OSHA) |
+| Emisi cerobong *baghouse* | Pb 5 mg/Nm³; partikulat 150 mg/Nm³ | Uji isokinetik saat *commissioning*, lalu berkala sesuai Persetujuan Teknis |
 
-Anggaran K3 dan B3 sudah masuk OPEX tetap model (Lampiran F):
+Anggaran K3 dan B3 sudah masuk OPEX tetap model (Lampiran F): K3 US$6 ribu/tahun (L1, L2) dan US$9 ribu/tahun (L3), mencakup uji Pb darah, sampling udara, dan APD. Menurut tornado Lampiran I, mengubah pengali OPEX tetap dari 0,8 ke 1,3 menggeser NPV L2 kurang dari US$0,2 juta, jadi menggandakan anggaran K3 tidak mengubah keputusan level.
 
-| Level | K3 (US$/tahun) | B3 (US$/tahun) |
-|---|---|---|
-| L1 | 6 rb | 9 rb |
-| L2 | 6 rb | 9 rb |
-| L3 | 9 rb | 12 rb |
+## K.4 Aliran residu dan tujuannya ({=skala} t solder/bulan)
 
-- Anggaran K3 mencakup uji Pb darah, sampling udara, dan APD.
-- Menurut tornado Lampiran I, mengubah pengali OPEX tetap dari 0,8 ke 1,3 hanya menggeser NPV L2 antara US$1,43 dan 1,60 juta.
-- Jadi, menggandakan anggaran K3 tidak mengubah keputusan level.
+| No | Aliran | kg/bulan | Pb (kg/bulan) | Tujuan | Status |
+|---|---|---|---|---|---|
+| 2 | Skim S0 (Al, Fe, sebagian Sn-Pb) | {=m_skim_s0} | {=pbm_skim_s0} | peleburan Al sekunder atau pengolah limbah B3 berizin | limbah B3, dengan manifes |
+| 3 | Dross S1 sesudah pemisah (Cu₆Sn₅ + oksida) | {=m_dross_s1} | {=pbm_dross_s1} | pemanfaat limbah B3 berizin (smelter Cu/Sn), dengan kompensasi | limbah B3, bahan baku pemanfaat |
+| 5 | Kondensat Pb (~99% Pb) | {=m_kondensat_s2} | {=pbm_kondensat_s2} | smelter Pb sekunder berizin | produk bila Persetujuan Teknis menetapkannya; bila tidak, limbah B3 ke smelter Pb berizin |
+| 8 | Slime anode S3 (PbSO₄, Ag, Sn) | {=m_slime_s3} | {=pbm_slime_s3} | refiner logam mulia/Pb berizin | limbah B3, dengan manifes |
+| – | Debu *baghouse* (oksida Pb/Sn) | tidak dimodelkan | – | dikembalikan ke *kettle* S0 | daur ulang internal |
+| – | *Bleed* elektrolit S3 | kecil | – | dinetralkan; endapan ikut slime (aliran 8), filtrat ke IPAL | air limbah; baku mutu di Persetujuan Teknis |
+| – | Kantong filter bekas, APD terkontaminasi | kecil | – | pengolah limbah B3 berizin | limbah B3 |
 
-## K.4 Aliran residu dan tujuannya (7,5 t solder/bulan)
-
-Setiap aliran keluar dirancang menjadi produk atau umpan smelter lain, bukan limbah yang ditimbun.
-
-| No | Aliran | kg/bulan | Pb (kg/bulan) | Karakter | Tujuan | Status |
-|---|---|---|---|---|---|---|
-| ② | Skim S0 (Al, Fe, sebagian Sn-Pb) | 890 | 27 | padat, mengandung Pb | Peleburan Al sekunder atau pengolah B3 berizin | B3, dengan manifest |
-| ③ | Dross S1 (Cu₆Sn₅ + oksida) | 786 | 18 | padat, Sn 47% | Smelter Cu/Sn; di model dihitung kredit Sn 40% | B3, sebagai bahan baku smelter |
-| ⑤ | Kondensat Pb (~99% Pb) | 2.951 | 2.929 | logam | Smelter Pb sekunder atau pabrik aki berizin | produk (payable 70%) |
-| ⑧ | Slime anoda S3 (PbSO₄, Ag, Sn) | 111 | 29 (≈42 kg PbSO₄) | padat basah | Refiner logam mulia/Pb | B3, dengan manifest |
-| – | Debu baghouse (oksida Pb/Sn) | tidak dimodelkan | – | serbuk halus, mengandung Pb | Dikembalikan ke kettle S0 | daur ulang internal |
-| – | Bleed elektrolit S3 | kecil | – | larutan asam mengandung Sn/Pb | Dinetralkan. Endapan dikirim bersama slime ⑧, filtrat ke IPAL | air limbah; baku mutu ditetapkan di persetujuan teknis |
-| – | Kantong filter bekas, APD terkontaminasi, majun | kecil | – | padat terkontaminasi Pb | Pengolah B3 berizin | B3 |
-
-Neraca Pb:
-- Pb masuk lewat solder ①: 3.003 kg/bulan.
-- Pb keluar sebagai kondensat ⑤ yang dijual: 2.929 kg/bulan (97,5%).
-- Sisanya, 74 kg/bulan, keluar lewat aliran ②, ③, dan ⑧. Semuanya diserahkan ke pihak berizin.
-- Tidak ada Pb yang dibuang ke tanah atau air.
+Neraca Pb (rute L2): Pb masuk lewat solder (aliran 1) {=pbm_umpan} kg/bulan, keluar sebagai kondensat yang dijual {=pbm_kondensat_s2} kg/bulan ({=pb_ke_kondensat}). Sisanya, {=pb_sisa} kg/bulan, keluar lewat aliran 2, 3, dan crude tin; semuanya diserahkan ke pihak berizin atau ikut produk. Tidak ada aliran Pb yang dirancang dibuang ke tanah atau air; debu *baghouse* kembali ke *kettle* S0. Residu dan limbah B3 disimpan paling lama 90 hari bila timbulannya ≥50 kg/hari (PP 22/2021 [@pp22]); dross S1 (~40 kg/hari) dan residu lain dikirim tiap bulan, di dalam batas itu.
 
 ## K.5 Keadaan darurat
 
 | Skenario | Respons |
 |---|---|
 | Tumpahan logam cair | Kosongkan area. Biarkan logam membeku, lalu angkat setelah dingin. Gunakan pasir kering, jangan air |
-| Kebakaran di area kettle | Pakai APAR kelas D atau serbuk kering. Jangan mengarahkan hidran air ke logam cair |
-| Listrik padam saat distilasi S2 | Katup vakum menutup otomatis (fail-safe). Tungku mendingin dalam keadaan tertutup, lalu kampanye diulang. Uap Pb tidak terlepas ke udara |
-| Tumpahan elektrolit H₂SO₄ | Tanggul 110% menahan tumpahan. Netralkan dengan kapur. Endapan diserahkan sebagai B3 |
-| Pekerja terpapar (Pb darah ≥30 µg/100 ml) | Pindahkan pekerja dari area Pb. Audit LEV dan praktik higiene. Uji ulang sesuai jadwal dokter perusahaan |
+| Kebakaran di area *kettle* atau gudang residu | APAR kelas D atau serbuk kering. Jangan mengarahkan air ke logam cair atau dross ber-Al |
+| Detektor gas berbunyi di gudang residu | Evakuasi, ventilasi paksa dari luar, masuk kembali hanya dengan alat bantu napas |
+| Listrik padam saat distilasi S2 | Katup vakum menutup otomatis. Tungku mendingin tertutup, lalu kampanye diulang |
+| Tumpahan elektrolit H₂SO₄ | Tanggul 110% menahan tumpahan. Netralkan dengan kapur; endapan diserahkan sebagai limbah B3 |
+| Pekerja dengan Pb darah ≥30 µg/100 ml (bukan darurat; tindak lanjut medis) | Pindahkan pekerja dari area Pb. Audit kap isap dan praktik higiene. Uji ulang sesuai jadwal dokter perusahaan |
 
 ## K.6 Implikasi ke keputusan
 
-1. **S2 vakum menurunkan paparan Pb.** Di S2, Pb dipisahkan di dalam sistem tertutup. Alternatifnya, misalnya fluxing atau oksidasi Pb di udara terbuka, menghasilkan fume dan slag Pb jauh lebih banyak. Jadi K3 menjadi alasan tambahan memilih L2, di luar alasan ekonomi.
-2. **Perizinan ada di jalur kritis.** Kettle tidak boleh beroperasi sebelum persetujuan teknis emisi dan izin TPS LB3 terbit. Karena itu perizinan dijadwalkan di Fase 0 Lampiran L.
-3. **Data yang belum ada.** Debit gas dan kadar Pb di inlet baghouse belum diketahui. Keduanya diukur saat commissioning L1, lalu dipakai untuk menentukan ukuran baghouse bersama S0–S1 sebelum S2 dibangun.
+1. **S2 vakum mengurangi paparan Pb dibanding pemisahan terbuka.** Pb dipisahkan di dalam sistem tertutup, sehingga paparan terpusat pada pengumpanan, pengeluaran produk, dan pembersihan kondensor yang dapat dikendalikan dengan prosedur.
+2. **Perizinan ada di jalur kritis.** *Kettle* tidak dibangun sebelum perubahan Persetujuan Lingkungan serta Persetujuan Teknis emisi dan pengelolaan limbah B3 terbit, dan tidak beroperasi sebelum SLO. Unit ini memisahkan dan menjual kondensat Pb, sehingga kemungkinan besar tergolong peleburan timah hitam yang wajib AMDAL. Karena itu jalur dasar adalah **AMDAL** untuk satu amplop L1–L2 (dan L3). Konsultan AMDAL baru dikontrak setelah pra-gerbang G0a (bulan 6), sehingga G0 jatuh di bulan 18 (asumsi tim 12 bulan untuk penyusunan dan penilaian). Bila penapisan memutuskan UKL-UPL, G0 maju ke bulan 9. Penapisan juga menanyakan apakah L1 saja, tanpa kondensat Pb, cukup dengan UKL-UPL; bila ya, L2 memerlukan AMDAL sendiri dan G1 mundur ~12 bulan (Lampiran L.3). Jadwal ini sama dengan Lampiran L.1 dan Gambar L.1. NPV dihitung pada saat konstruksi dimulai; penundaan 18 bulan (faktor diskonto 0,84 dilihat dari bulan 0) dilaporkan terpisah di Lampiran L.1. Biaya dokumen AMDAL masuk model sebagai asumsi tim Rp0,3–1 miliar (Lampiran A dan L.1) dan diganti penawaran dari langkah 0e.
+3. **Data yang belum ada.** Kadar As dan Sb umpan menentukan risiko arsin dan stibin; debit gas dan kadar Pb di inlet *baghouse* diukur saat *commissioning* L1, lalu dipakai untuk menentukan ukuran *baghouse* bersama sebelum S2 dibangun. Persetujuan Teknis emisi di G0 diajukan dengan desain *baghouse* dari vendor, lalu diverifikasi saat *commissioning*. AMDAL juga memerlukan rona awal Pb ambien, jarak ke permukiman sekitar lokasi REMIND, dan konsultasi publik; uji TCLP residu serta kadar organik dan fluks di umpan diukur di Fase 0 (langkah 0d).

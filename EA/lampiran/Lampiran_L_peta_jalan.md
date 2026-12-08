@@ -1,132 +1,78 @@
 # Lampiran L. Peta Jalan Implementasi dan Gerbang Keputusan
 
-Pada skala REMIND saat ini (7,5 t solder/bulan, p0 55%), model memilih **L2** sebagai level dengan NPV tertinggi:
-- NPV US$1,53 juta
-- IRR 83%
-- payback 1,2 tahun
-- L2 terbaik di 81% iterasi Monte Carlo
-
-Namun angka-angka penentu masih berupa asumsi: p0, kadar Ag/Sb/Bi/As, dan skala aktual. Karena itu investasi dibuat bertahap. Setiap tahap hanya dimulai bila gerbangnya lolos dengan data primer.
-
-Semua ambang di lampiran ini dihitung dari model (Lampiran G–I). Bila data berubah, ambang dapat dihitung ulang.
+Lampiran ini adalah satu-satunya sumber gerbang. Gambar 3 naskah dan Gambar L.1 merujuk ke sini. Pada skala brief ({=skala} t solder/bulan, p0 {=p0}), model memilih **{=terbaik}** (NPV US${=npv_l2} juta, IRR {=irr_l2}, *payback* {=pb_l2} tahun). Pada laju historis REMIND ({=skala_real} t/bulan, bila semua limbah elektroniknya *board* TV), pilihan terbaik adalah **{=terbaik_real}** (NPV US${=npv_real_l1} juta). Monte Carlo memakai p0 {=p0} (asumsi tim; nilai sebenarnya dibaca dari faktur di langkah 0d). Pada {=skala} t/bulan, rata-rata NPV L2 tertinggi (US${=mc_rata_l2} juta) dan peluang L0 {=mc_l0}. Pada {=skala_real} t/bulan, NPV L1 hanya {=mc_real_layak_l1} berpeluang positif (median US${=mc_real_med_l1} juta) dan peluang L0 {=mc_real_l0}. Penentunya adalah *payable* paduan, CAPEX, harga dross, dan pemulihan pemisah dross, dan semuanya belum diukur (L.2). Karena itu data diambil dulu, lalu investasi dibuat bertahap: setiap tahap baru dimulai bila gerbangnya lolos dengan data primer.
 
 ## L.1 Tahapan dan gerbang
 
-| Fase | Waktu (bulan ke-) | Kegiatan | CAPEX kumulatif | Gerbang keluar |
+Setiap gerbang adalah **satu uji gabungan**: semua data yang tersedia dimasukkan ke model sekaligus, lalu NPV dibandingkan. Ambang yang dihitung satu per satu (panel baca cepat Gambar 3 dan Lampiran G.1) hanya untuk membaca cepat dan tidak boleh digabung dengan "dan". Pada {=skala_real} t, *payable* paduan {=pay_g0_real_80} dan pemulihan {=pulih_min_l1_real}, yang masing-masing tepat di ambangnya, bersama memberi NPV L1 US${=gab_npv_real} juta. Sampai ada data operasi L1, panel A dibaca satu kolom pemulihan di bawah hasil uji lab, karena uji 50–100 kg belum tentu mewakili mesin skala penuh.
+
+| Fase | Bulan ke- | Kegiatan | CAPEX kumulatif | Gerbang sebelum fase berikutnya |
 |---|---|---|---|---|
-| 0. Validasi data dan perizinan | 0–3 | Assay umpan; penawaran harga; uji lab drossing; persetujuan teknis emisi; izin TPS LB3 (L.2 dan Lampiran K) | ~0 (biaya analisis) | **G0**: p0 aktual < 76,5% (ambang L2, level target) dan izin terbit |
-| 1. L1: kettle S0–S1 | 3–6 | Commissioning liquation dan drossing. Ukur yield solder, Cu₆Sn₅ di dross, dan debit gas baghouse. Tungku vakum S2 dipesan pada bulan ke-3 | US$120 rb | **G1**: skala rata-rata 3 bulan ≥5,0 t solder/bulan (titik L2 melampaui L1) |
-| 2. L2: tungku vakum S2 | 6–9; operasi penuh mulai bulan ke-9 | Distilasi vakum, 3 kampanye/bulan. Produk: crude tin ~99% dan kondensat Pb | US$320 rb | **G2**, ditinjau bulan ke-15 setelah 6 bulan data (kondisi di bawah) |
-| 3. L3: elektrorefining S3 | 15–21, bersyarat | Sel sulfat. Katoda ≥99,9% Sn untuk pasar solder kelas LME | US$620 rb | Katoda memenuhi BS EN 610 pada 3 lot berturut-turut |
+| 0-data | 0–6 (jalur kritis 0a → 0b → 0c, 4–7 bulan) | Langkah 0a–0e (L.2); penapisan jenis dokumen lingkungan | biaya data (L.2) | **G0a** (bulan 6, pra-gerbang): uji gabungan dengan data 0a–0e dan penawaran biaya AMDAL sebagai CAPEX tahun 0. Konsultan AMDAL dikontrak hanya bila NPV L1, atau jalur paket, ≥ 0 |
+| 0-izin | 6–18 (AMDAL; jalur cepat UKL-UPL 6–9) | Perubahan Persetujuan Lingkungan melalui AMDAL untuk satu amplop L1–L2 (dan L3 bila G2 diperkirakan lolos), serta Persetujuan Teknis emisi dan pengelolaan limbah B3; kuotasi 0c diperbarui | dokumen lingkungan (penawaran 0e) | **G0** (bulan 18): NPV L1 ≥ 0 dengan skala, p0 dari faktur, kuotasi paduan terbaru, pemulihan uji lab, harga dross dari pemanfaat B3, dan penawaran CAPEX dimasukkan sekaligus; persetujuan terbit. **Jalur paket**: bila NPV L1 < 0 tetapi NPV L2 ≥ 0 dengan kuotasi crude tin hasil uji 0b, L1 dan L2 diajukan sebagai satu paket dan tungku dipesan di G0 |
+| 1. L1: *kettle* S0–S1 dan pemisah dross | 18–21 konstruksi; SLO ~2 bulan (asumsi tim); operasi mulai ~bulan 23 | Ukur yield solder, dross dan lelehan terbawa, kinerja pemisah dross skala penuh, serta debit gas *baghouse* | US${=capex_l1} ribu | **G1** (bulan 26, 3 bulan data L1): NPV L2 ≥ NPV L1 dengan kuotasi crude tin hasil uji distilasi, kuotasi paduan, serta tekanan dan suhu maksimum yang dijamin vendor dimasukkan bersama. Baca cepat: selisih neto (setelah potongan Pb) crude tin − paduan ≥{=sel_l2_real_12} poin pada {=skala_real} t dan ≥{=impas_pay} poin pada {=skala} t, pada paduan {=pay_l1} dan pemulihan {=pulih_a}. Panel B Gambar 3 memberi koreksi untuk 30 Pa dan pemulihan 40% |
+| 2. L2: tungku vakum S2 | 26–32 pemesanan, pemasangan, *commissioning* | Distilasi vakum per kampanye; produk crude tin dan kondensat Pb; pilot sel S3 bulan 32–38 | US${=capex_l2} ribu | **G2** (bulan 38, 6 bulan data L2): Ag umpan di atas ambang skala operasi (panel B Gambar 3; {=ag_ambang_real} pada {=skala_real} t, {=ag_ambang} pada {=skala} t), Sb, Bi, As memenuhi spesifikasi tertulis pembeli katode (Lampiran H.1), dan Persetujuan Teknis air limbah S3 terbit |
+| 3. L3: elektrorefining S3 | 38–44, bersyarat | Sel sulfat; katode ≥99,9% Sn untuk produsen solder domestik | US${=capex_l3} ribu | katode memenuhi spesifikasi tertulis pembeli pada 3 lot berturut-turut |
+
+**Jadwal dan NPV.** Gambar L.1 memakai jalur AMDAL sebagai dasar: G0a di bulan 6, G0 di bulan 18, G1 di bulan 26, dan G2 di bulan 38. Bila penapisan memutuskan UKL-UPL, G0 jatuh di bulan 9 dan seluruh jadwal sesudahnya maju 9 bulan. G0 tidak bisa lebih awal dari bulan 6, karena kuotasi 0c menunggu contoh dari 0a dan 0b. NPV di Lampiran F dihitung pada saat konstruksi L1 dimulai (bulan 18). Dilihat dari bulan 0, data dan perizinan menunda semua arus kas 18 bulan (faktor diskonto 1/1,12^{1,5} = 0,84; jalur UKL-UPL 9 bulan, 0,92). Penundaan perizinan wajib pada jalur mana pun, karena unit tidak boleh dibangun sebelum persetujuan terbit. Dilihat dari bulan 0 dan termasuk dokumen AMDAL (asumsi tim Rp0,3–1 miliar), NPV L1 pada {=skala_real} t menjadi US${=npv0_real_l1_lo}–{=npv0_real_l1_hi} juta. Karena itu G0a memakai ambang lebih tinggi daripada G0: *payable* paduan ≥{=pay_g0a_real_80} pada pemulihan 80% (Lampiran G.1).
+
+**Mengapa AMDAL menunggu G0a.** Pada {=skala_real} t, peluang L0 {=mc_real_l0}. AMDAL yang disusun sejajar dengan pengambilan data akan dibayar sebelum REMIND tahu apakah proyek layak, dan biayanya hangus bila G0 gagal. Pra-gerbang G0a memindahkan risiko itu ke biaya data yang kecil. Harganya enam bulan penundaan (faktor 1/1,12^{0,5} = 0,94). Biaya data Fase 0 dibandingkan dengan nilainya di L.2.
+
+**Masa naik produksi.** Model memberi tahun pertama {=ramp_l1} ΔEBITDA penuh untuk L1, dan {=ramp_l2} serta {=ramp_l3} untuk jalur L2 dan L3. Pada jadwal ini, tahun pertama jalur L2 (bulan 18–30) berisi operasi L1 selama ~7 bulan (bulan 23–30). Bila L1 langsung mencapai kapasitas, nilainya setara ~44% ΔEBITDA L2 (Lampiran F.1: 7/12 × 193 / 258). Jadi angka model {=ramp_l2} konservatif.
 
 ### Mengapa L1 dibangun lebih dulu
 
-NPV L2 lebih tinggi dari L1, tetapi membangun L1 lebih dulu tetap menguntungkan:
-- **Tidak ada aset terbuang.** Kettle S0–S1 adalah bagian dari L2; CAPEX L2 sudah mencakup L1.
-- **Waktu tunggu tungku terpakai.** Kettle bisa langsung dipakai selama tungku S2 dipesan. Waktu tunggu tungku sekitar 3 bulan; ini asumsi tim dan perlu dikonfirmasi ke vendor.
-- **Data primer datang lebih awal.** Yield solder aktual dan jumlah dross Cu₆Sn₅ paling memengaruhi besar NPV. Keduanya terukur sebelum US$200 rb untuk S2 dikeluarkan.
-- **Bila p0 di antara 74,4% dan 76,5%,** L1 saja rugi tetapi L2 masih layak. Dalam kasus ini L1 diperlakukan sebagai tahap transisi, bukan level akhir.
-
-### Kondisi G2: kapan L3 dibangun
-
-L3 dibangun bila SALAH SATU kondisi berikut terpenuhi:
-- Skala operasi ≥17,6 t solder/bulan (pada Ag 0,02%; Lampiran G).
-- Kadar Ag di umpan, menurut skala operasi (Lampiran H):
-
-| Skala operasi | Ag minimum di umpan |
-|---|---|
-| 5 t solder/bulan | 0,141% |
-| 7,5 t solder/bulan | 0,085% |
-| 15 t solder/bulan | 0,028% |
-
-### Syarat tambahan untuk katoda L3
-
-Katoda baru lolos spesifikasi LME bila kadar unsur di umpan tidak melebihi batas ini (asumsi konservatif Lampiran H):
-
-| Unsur | Batas di umpan |
-|---|---|
-| Sb | ≤0,27% |
-| Bi | ≤0,16% |
-| As | ≤0,16% |
-
-Bila batas terlampaui, S3 butuh elektrorefining dua tahap. Biaya tahap kedua ini belum dihitung.
-
-### Kepekaan titik silang L2–L3
-
-Titik silang L2–L3 sangat peka terhadap porsi Sn yang masuk ke katoda:
-
-| Sn ke katoda | L3 melampaui L2 pada |
-|---|---|
-| 98,5% | 13,7 t solder/bulan |
-| 97,5% (base) | 17,6 t solder/bulan |
-| 96,0% | 30,5 t solder/bulan |
-
-Karena itu angka Sn ke katoda diuji dengan pilot sebelum G2 (L.2).
+- **L1 sudah optimum pada laju historis.** Di bawah {=x12} t/bulan, menambah S2 justru menurunkan NPV.
+- **Tidak ada aset terbuang.** *Kettle* S0–S1 dan pemisah dross adalah bagian dari L2 dan L3.
+- **Data penentu datang sebelum uang S2 keluar.** Skala aktual, kinerja pemisah dross skala penuh, dan kuotasi *payable* crude tin terukur selama operasi L1.
+- **Pertumbuhan dapat meloloskan G1.** Target REMIND 6.000 t limbah elektronik pada akhir 2025 [@remind2025] setara ~8,9 t solder/bulan bila semuanya *board* TV, di atas titik silang {=x12} t. Laju aktual 2026 diperiksa di langkah 0d.
+- **Bila p0 di antara {=ambang_l1} dan {=ambang_l2} pada {=skala} t,** L1 saja rugi tetapi L2 masih layak. Kasus ini ditangani oleh jalur paket G0, bukan dengan membangun L1 sebagai tahap transisi.
 
 ### Bila gerbang gagal
 
 | Gerbang | Kondisi gagal | Tindakan |
 |---|---|---|
-| G0 | p0 ≥76,5% | Tidak membangun apa pun. REMIND tetap menjual solder kasar (L0), karena tidak ada level layak pada 7,5 t (peta keputusan, Lampiran G) |
-| G1 | Skala <5 t/bulan | Bertahan di L1 bila p0 < 74,4%. Bila tidak, tetap lanjut ke L2 dan mengisi kapasitas tungku lewat toll refining (L.4) |
-| G2 | Kedua kondisi L3 tidak terpenuhi | Bertahan di L2. Tinjau ulang setiap tahun dengan data skala dan assay terbaru |
+| G0a | NPV L1 < 0 dan jalur paket juga < 0 dengan data 0a–0e | AMDAL tidak dikontrak. REMIND tetap menjual solder kasar (L0); yang hilang hanya biaya data (L.2) |
+| G0 | NPV L1 < 0 dan jalur paket juga < 0 dengan kuotasi terbaru, atau persetujuan belum terbit | Tidak membangun apa pun. REMIND tetap menjual solder kasar (L0) dan mengulang kuotasi tiap tahun atau bila skala naik |
+| G1 | NPV L2 < NPV L1 dengan kuotasi dan jaminan vendor yang ada | Bertahan di L1 |
+| G2 | Ag di bawah ambang skala operasi, atau Sb/Bi/As di luar spesifikasi pembeli | Bertahan di L2. Tinjau ulang tiap tahun dengan data skala dan assay terbaru. Umpan yang bergeser ke solder bebas timbal (Pb turun, Ag naik) dapat memindahkan keputusan ke L3 |
 
-## L.2 Rencana validasi data primer
+## L.2 Fase 0: langkah, biaya, dan urutan data
 
-Urutan prioritas:
-1. Dampak pada pilihan level (EVPPI).
-2. Dampak pada besar NPV (indeks Sobol).
+Kuotasi pembeli membutuhkan contoh produk, dan uji pemisah membutuhkan dross. Karena itu Fase 0 dimulai dengan membuat keduanya dalam skala lab. Biaya dan durasi di tabel ini adalah **asumsi tim**, bukan kutipan sumber, dan dikonversi pada kurs brief Rp18.275/US$.
 
-Nilai semua informasi (EVPI) paling tinggi US$18,9 rb pada 7,5 t. Biaya validasi Fase 0 tidak boleh melebihi angka ini.
+| Langkah | Kegiatan | Keluaran untuk uji gabungan | Biaya (asumsi tim) | Durasi (asumsi tim) |
+|---|---|---|---|---|
+| 0a | Peleburan uji 50–100 kg solder kasar di laboratorium metalurgi, lalu *drossing* ~250 °C dengan sulfur. Lelehan dipisahkan dari dross dengan pres panas atau sentrifugal skala lab pada 250–300 °C | Contoh paduan L1 untuk kuotasi; bubur dross Cu₆Sn₅; data lelehan terbawa dan pemulihan pemisah skala lab | Rp20–40 juta | 1–2 bulan |
+| 0b | Contoh crude tin lewat uji distilasi paduan 0a di vendor tungku atau tungku vakum lab sewaan, pada tekanan dan suhu yang dijamin vendor (0e), bukan tekanan terbaik tungku lab; uji di dalam negeri diutamakan karena contoh berstatus limbah B3 sulit dikirim ke luar negeri | Contoh crude tin untuk kuotasi G1; Pb crude tin pada tekanan jaminan | Rp30–75 juta | 2–3 bulan, setelah 0a |
+| 0c | Kuotasi tertulis dari 2–3 pembeli paduan dan crude tin (pemegang izin; daftar dari registri perizinan pengelolaan limbah B3) dan dari 1–2 **pemanfaat B3 untuk dross S1**, yang membayar atau menagih per kg. Status produk (limbah B3 atau bukan) ditanyakan bersamaan, dan kuotasi diminta untuk kedua status, karena produk yang tetap berstatus limbah B3 hanya boleh dibeli pemegang izin | *Payable* paduan dan crude tin dengan basis Pb tertulis (Lampiran G.1); harga dross | Rp5–10 juta (pengiriman contoh) | 1–2 bulan setelah 0a dan 0b |
+| 0d | Salinan faktur penjualan solder kasar (p0); neraca massa satu bulan di lini pembongkaran (porsi *board* TV dan yield solder); assay ICP-OES Ag, Sb, Bi, As pada 3 sampel dari lot berbeda; laju limbah elektronik aktual 2026 | p0, skala, kadar unsur minor (G2) | Rp3–6 juta | 1 bulan |
+| 0e | Penawaran vendor: tungku (suhu maksimum dan tekanan yang dijamin, satu baris), *kettle*, pemisah dross (dengan uji dross 0a di mesin vendor bila tersedia), dan konsultan AMDAL | CAPEX untuk G0a/G0/G1; pasangan tekanan–suhu untuk G1; biaya dokumen lingkungan | – | 1–2 bulan |
 
-| Prioritas | Data | Nilai di model | Rentang Monte Carlo | Cara memperoleh | Dampak |
-|---|---|---|---|---|---|
-| 1 | Ag di solder | 0,02% (inferensi) | 0–0,15% | ICP-OES, 3 sampel solder dari lot berbeda | EVPPI tertinggi, US$12 rb @7,5 t. Menjelaskan 87% varians ΔNPV L3−L2 @30 t. Bisa memindahkan keputusan L2/L3 |
-| 1 | Sb, Bi, As di solder | Sb 0,125% (USBM 1976); Bi dan As belum diukur | – | Sampel yang sama dengan Ag | Menentukan apakah katoda L3 lolos spesifikasi LME |
-| 2 | p0 (payable solder kasar yang diterima REMIND saat ini) | 55% | 40–77% | Penawaran tertulis 2–3 pembeli, termasuk PT Timah Industri | Sobol 0,86 untuk NPV L2. Ambang kelayakan 72–76% tergantung level. Menentukan G0 |
-| 3 | Yield solder per t board, yang menentukan skala | 2,5% (brief); 7,5 t/bulan | yield 1,5–4% (4,5–12 t/bulan) | Neraca massa 1 bulan di lini pembongkaran | Menentukan posisi di sumbu skala peta keputusan: L1/L2 di 5,0 t, L2/L3 di 17,6 t |
-| 4 | Sn yang terkunci sebagai Cu₆Sn₅ di dross S1 | 12% Sn umpan; kredit 40% | kredit 20–60% | Uji drossing skala lab (kettle 5–10 kg), lalu dikonfirmasi saat operasi L1 | Rentang NPV L2 pada tornado: US$0,49 juta |
-| 5 | Sn ke katoda S3 | 97,5% | – | Pilot sel 1–2 anoda sebelum G2 | Menggeser titik silang L2–L3 antara 13,7 dan 30,5 t/bulan |
-| 6 | CAPEX tungku vakum dan kettle | US$50 rb FOB × 2,5 terpasang | pengali 0,7–1,6 | Penawaran vendor (CHMM dan pembanding domestik) | Rentang NPV L2 US$0,32 juta, tetapi tidak mengubah level |
+Jalur kritis 0a → 0b → 0c memakan 4–7 bulan; 0d dan 0e berjalan sejajar. Jadwal L.1 memakai 6 bulan. Biaya langkah data 0a–0d Rp58–131 juta, setara US$3–7 ribu. Angka ini jauh di bawah nilai data Fase 0 menurut model, yaitu US${=nilai_f0_real} ribu pada {=skala_real} t dan US${=nilai_f0} ribu pada {=skala} t (Lampiran I.6). Nilai itu batas atas, karena model menganggap Fase 0 mengukur tanpa galat. Biaya dokumen AMDAL masuk model sebagai asumsi tim Rp0,3–1 miliar (Lampiran A). Biaya itu baru dikeluarkan setelah G0a, dan penawarannya (0e) menggantikan asumsi itu pada uji gabungan G0a.
 
-Parameter berikut punya EVPPI ≈0 dan rentang tornado ≤US$0,06 juta:
-- η_vdf
-- tegangan sel
-- jam pemanasan kampanye
-- ΔT industri
-- Sn di kondensat
+Contoh dan residu uji yang berstatus limbah B3 dikirim dengan manifes elektronik, lewat pengangkut berizin, ke penerima yang boleh menerimanya; residu uji 0a kembali ke REMIND. *Drossing* dengan sulfur di laboratorium memakai kap isap untuk SO₂ dan fume Pb. Bila tidak ada tungku vakum domestik, 0b memakai jasa uji di penyedia dalam negeri lain.
 
-Kelompok ini cukup diukur selama operasi, tidak perlu didahulukan.
+**Urutan data menurut nilai informasi.** EVPPI pada {=skala_real} t (Lampiran I.5) mengurutkan besaran Monte Carlo sebagai berikut. Besaran yang tidak disampel diurutkan dengan penilaian tim, dan ditandai demikian.
+
+| Urutan | Data | Nilai di model | EVPPI pada {=skala_real} t (US$ rb) | Diperoleh di |
+|---|---|---|---|---|
+| 1 | *Payable* paduan L1 | {=pay_l1} (asumsi) | {=evppi_real_d_pay_l1} | 0a + 0c |
+| 2 | CAPEX *kettle*, pemisah dross, dan tungku | estimasi kelas rendah (0,5–2×) | {=evppi_real_m_capex} | 0e |
+| 3 | Harga dross dari pemanfaat B3 | kredit US${=kredit_dross_kg}/kg (lapak AS); skenario B3 berbiaya Rp{=biaya_b3}/kg | {=evppi_real_pay_dross_sn} | 0c |
+| 4 | Pemulihan pemisah dross | {=pulih_a} (analogi; Monte Carlo 40–90%) | {=evppi_real_s1_pulih_a} | 0a, lalu operasi L1 |
+| 5 | Selisih *payable* crude tin − paduan | {=pay_l2} vs {=pay_l1} (asumsi) | {=evppi_real_d_pay_l2} | 0b + 0c |
+| 6 | Lelehan terbawa dross | 1,5 kg/kg padatan (paten) | {=evppi_real_s1_terbawa} | 0a |
+| – | Skala (porsi *board* TV, yield) | ≤{=skala_real} t/bulan historis; 2,5% (brief) | tidak disampel; penilaian tim: masukan setiap uji gabungan | 0d |
+| – | p0 | {=p0} | tidak disampel; dibaca dari faktur | 0d |
+| – | Ag, Sb, Bi, As | Ag 0,02% (inferensi) | ~0 pada {=skala_real} t; terbesar pada 30 t (Lampiran I.5); penilaian tim: murah dan menentukan G2 serta risiko arsin/stibin (Lampiran K) | 0d |
+
+EVPPI tidak aditif. Nilai data Fase 0 di atas dihitung untuk semua besaran Fase 0 bersama-sama.
 
 ## L.3 Jadwal ringkas
 
-| Kegiatan | Bulan 0–3 | 3–6 | 6–9 | 9–15 | 15–21 |
-|---|---|---|---|---|---|
-| Assay ICP-OES, penawaran p0 dan CAPEX, uji lab dross | ■ | | | | |
-| Persetujuan teknis emisi, izin TPS LB3, SMK3 | ■ | | | | |
-| Konstruksi dan commissioning kettle S0–S1 (L1) | ■ | ■ | | | |
-| Pemesanan, pemasangan, dan commissioning tungku vakum S2 | | ■ | ■ | | |
-| Operasi L2 dan pengumpulan data skala/assay | | | ■ | ■ | |
-| Pilot sel S3, lalu keputusan G2 | | | | ■ | |
-| Konstruksi L3 (bila G2 lolos) | | | | | ■ |
+Jadwal L.1 digambarkan pada Gambar L.1. Bulan ke-0 adalah tanggal keputusan memulai Fase 0. Penyusunan SMK3 berjalan bersamaan dengan perizinan di Fase 0, dan pilot sel S3 dijalankan selama operasi L2 (bulan 32–38). Biaya pilot sel S3 dan modal kerja Sn di sel S3 belum dianggarkan di model. Pendanaan REMIND Mei 2025 dialokasikan untuk pemisahan fisik [@remind2025], jadi CAPEX L2 dan L3 memerlukan pendanaan tambahan yang memang direncanakan REMIND dalam 1–3 tahun sejak Mei 2025. Jendela itu berakhir sekitar Mei 2028. Bila Fase 0 dimulai awal 2027, L1 beroperasi sekitar bulan 23 (~akhir 2028) pada jalur AMDAL, di luar jendela itu. Hanya jalur UKL-UPL (~bulan 14, ~Maret 2028) yang masuk. Karena itu penapisan di Fase 0 juga menanyakan apakah L1 saja, yang tidak menghasilkan kondensat Pb, cukup dengan UKL-UPL (penilaian tim, belum diverifikasi). Bila L1 lewat UKL-UPL, L2 memerlukan AMDAL sendiri, sehingga G1 mundur ~12 bulan. Penapisan juga mencatat dokumen lingkungan REMIND saat ini; bila sudah AMDAL, jalurnya mungkin adendum ANDAL dan RKL-RPL. L2 dan L3 kemungkinan memerlukan pendanaan di luar jendela itu.
 
-Bulan ke-0 adalah tanggal keputusan investasi. Rencana 21 bulan ini masih dalam peta jalan REMIND, yaitu refinery dalam 1–3 tahun (pernyataan perusahaan, Mei 2025).
+## L.4 Opsi jasa *toll refining*
 
-## L.4 Opsi jasa toll refining
-
-Tungku vakum terkecil skala produksi berkapasitas 6 t/hari:
-- Pada 7,5 t solder/bulan, utilisasinya hanya 3,2%.
-- Tungku baru jenuh pada ~236 t solder/bulan (Lampiran E).
-
-Kapasitas menganggur ini bisa dijual sebagai jasa pemurnian solder atau dross Sn-Pb untuk recycler e-waste dan pabrik solder lain. Jasa ini tidak butuh CAPEX tambahan untuk S2.
-
-Pendapatan toll belum dihitung di NPV, jadi angka NPV L2 di atas konservatif.
-
-Toll refining baru dijalankan bila dua syarat terpenuhi:
-- Operasi L2 sudah stabil.
-- Izin pengolahan limbah B3 milik pihak ketiga sudah terbit. Izin ini berbeda dari izin mengolah limbah sendiri.
-
-## L.5 Gambar pendukung
-
-- Gambar B.1 (Lampiran B): diagram alir S0–S3 bernomor, batas produk L1/L2/L3, dan tabel aliran pada 7,5 t/bulan.
-- Gambar G.1 (Lampiran G): level optimum untuk setiap pasangan skala dan p0. Titik base REMIND (7,5 t; 55%) berada di wilayah L2. Hasil validasi p0 dan yield (L.2) bisa menggeser titik ini; gerbang G0–G2 di atas menentukan tindakan untuk setiap wilayah.
+Tungku pada listing penjual (6 t/hari) hanya terpakai {=utilisasi} pada {=skala} t solder/bulan (Lampiran E). Tabel model di listing yang sama mencantumkan 100–130 kg/jam (2,4–3,1 t/hari); pada kapasitas itu utilisasi ~7%, jadi kapasitas menganggur tetap besar. Kapasitas menganggur dapat dijual sebagai jasa pemurnian solder atau dross Sn-Pb untuk pendaur ulang lain tanpa CAPEX tambahan. Pendapatan ini belum dihitung di NPV. Jasa ini baru dijalankan setelah operasi L2 stabil dan REMIND memegang perizinan berusaha pemanfaatan limbah B3 milik pihak lain, yang berbeda dari pengelolaan limbah sendiri.
