@@ -1,0 +1,348 @@
+# Audit Substansi EA Case 02 dan Peta Breakdown untuk Full Paper
+
+*Status 16 Desember 2026. Basis audit: naskah H10 di branch `perbaikan-audit` (commit 6efb0db, 8 Des 2026), `model/output_case02.md` dan `model/angka_naskah.json` di commit yang sama, serta brief Case 02. Lima ronde audit sebelumnya (`audit/ronde*/` di branch itu) banyak menggarap format, sitasi, dan konsistensi angka. Dokumen ini fokus pada tiga hal: pemahaman case, kualitas solusi, dan akurasi keteknikan. Tujuannya menyiapkan Full Paper (pengerjaan 2 sampai 25 Januari 2027).*
+
+> **Catatan repo.** Branch `main` belum memuat naskah H10. `main` berisi commit awal ditambah commit video; semua perbaikan ronde 1 sampai 5 (H0 sampai H10) ada di `perbaikan-audit`. Kerja Full Paper sebaiknya berangkat dari `perbaikan-audit`, atau branch itu digabung ke `main` dahulu.
+
+---
+
+## 1. Ringkasan
+
+1. **Fondasi kuantitatif sudah kuat.** Isinya neraca massa tertutup (7.500 kg masuk = 7.500 kg keluar), MIVM yang mereproduksi Tabel 6 sumbernya, CALPHAD untuk Cu di S1, energi S2 dan S3 yang cocok dengan pembanding industri, TEA setelah pajak, serta Monte Carlo dengan EVPI/EVPPI. Jawaban RM3 dan RM4 sudah di atas rata-rata lomba.
+2. **Tiga celah dapat mengubah jawaban "sampai kemurnian berapa":**
+   - **S-01.** L3 hanya diuji lewat elektrorefining sulfat. Praktik industri untuk *crude tin* adalah *crystallizer* dengan resirkulasi cairan kaya-Pb ke distilasi.
+   - **S-02.** Model menganggap umpan 100% logam, padahal data brief menyiratkan ada fraksi non-logam.
+   - **S-03.** Produk L1 belum punya spesifikasi. Dua pengotornya (Zn dan Cu) kemungkinan melanggar spesifikasi solder, padahal L1 adalah rekomendasi pada skala 4,4 t.
+3. **Peluang terbesar untuk pemahaman case belum dipakai (S-04).** Data V1 ke Y2 menunjukkan rasio Sn/Pb naik dari 0,79 ke 1,10 (+39%) karena kondisi tungku pembongkar, jauh lebih besar daripada efek flux (1,10 ke 1,08). Oksidasi selektif Sn dan pelarutan Cu di tungku pembongkar menunjuk ke tuas hulu yang belum dibahas.
+4. **Risiko narasi (S-05).** Judul, abstrak, dan kesimpulan memimpin dengan "aturan keputusan" dan "data dahulu". Angka utamanya memakai skala 4,4 t, yaitu batas atas hasil inferensi siaran pers, bukan skala brief. Brief meminta rekomendasi yang tegas. Full Paper perlu memimpin dengan rute dan angka; gerbang menjadi mekanisme pengaman.
+
+---
+
+## 2. Keterlacakan: yang diminta brief dan yang sudah dijawab
+
+| Butir brief | Jawaban naskah sekarang | Status | Celah utama |
+|---|---|---|---|
+| RM1: mekanisme flux, apa yang bisa dan tidak bisa | Flux melarutkan kulit oksida sehingga tetesan bergabung; Sn-Pb satu fasa cair | Sebagian | Perubahan V1 ke Y2 tidak dibahas. Penurunan Zn (−52,8%) dan Al (−24,7%) oleh flux tidak dijelaskan. "Apa yang bisa" flux belum dirumuskan sebagai daftar |
+| RM2: rute, kondisi operasi, alasan, tahap keluarnya tiap pengotor | S0 sampai S3 dengan suhu dan tekanan; Tabel 1 pembanding rute; kolom "Pengotor" di Tabel 2 | Kuat untuk Sn, Pb, Cu, Al. Sebagian untuk unsur lain | Zn, Ni, Ca, Fe, Sb, Bi, As, Cd, S tidak dipetakan per tahap. Alternatif L3 (*crystallizer*) tidak ada |
+| RM3: neraca tertutup, recovery per tahap, komposisi aliran keluar, kadar vs LME | Tabel §2 dan §3 model, Gambar 1 | Kuat | Basis 100% logam. Reagen tidak masuk neraca. Katode dicatat 100% Sn (pengotor katode tidak dimodelkan) |
+| RM4: CAPEX, OPEX tetap dan variabel, NPV, IRR, payback, kemurnian layak, skala berubah | Tabel 3, ambang p0, titik silang 2,3 / 6,3 / 76,8 t | Kuat | CAPEX tidak dirinci. Biaya dan waktu perizinan di luar NPV utama. Rentang harga Sn sempit. Jawaban kemurnian masih diskrit (L1/L2/L3) |
+| Lingkup teknis: diagram alir, kondisi operasi, neraca massa dan energi, recovery per tahap | Ada | Kuat | Kinetika S2 dan pemisahan kristal Cu₆Sn₅ belum dikuantifikasi |
+| Lingkup ekonomi: biaya per kg Sn, sensitivitas harga dan skala, titik impas | Ada | Kuat | Korelasi antar-*payable*; basis riil atau nominal |
+| Lingkup K3 dan lingkungan | Lampiran K, §3.4 | Cukup kuat | SO₂ dari drossing sulfur, kabut asam S3, dan air limbah S3 belum dikuantifikasi |
+| Keluaran: rekomendasi tegas, diagram alir, lampiran perhitungan, tabel asumsi, sensitivitas, referensi | Ada semua | Sebagian | Ketegasan rekomendasi (S-05) |
+
+---
+
+## 3. Yang sudah kuat (pertahankan di Full Paper)
+
+- Neraca massa per unsur yang tertutup, dengan nasib Sn yang dilacak sampai dross, skim, kondensat, dan slime.
+- MIVM yang diuji terhadap data industri (CN101570827B) dan diberi koreksi empiris ΔT. Naskah jujur bahwa kesetimbangan memberi Pb 10 sampai 100 kali lebih rendah daripada pabrik.
+- CALPHAD yang mengubah keputusan desain: drossing dipindah dari 350 °C ke 250 °C (Cu sisa 0,86% menjadi 0,16%).
+- Energi S2 dan S3 yang dicek terhadap pembanding. Perhitungan teoretis juga benar: S3 = 451,6 Ah/kg × 0,35 V = 158 kWh/t, dan S2 ≈ 33 kWh/t panas sensibel + 128 kWh/t penguapan Pb.
+- Analisis operasi kampanye tungku S2 (EOQ, energi start-up), yang menunjukkan pemahaman praktis.
+- Nilai informasi (EVPI/EVPPI) dan ambang Ag per skala. Ini pembeda tim data science dan bisa menjadi "inovasi" yang sah.
+- Penghapusan klaim emisi Sn primer terhindar, karena L0 juga didaur ulang. Logikanya benar dan juri akan menghargai.
+- Regulasi K3 yang dicek ke naskah aslinya (NAB Pb 0,05 mg/m³, IPB Pb darah 30 µg/100 ml).
+
+---
+
+## 4. Temuan substansi
+
+Format: lokasi, observasi, akibat terhadap klaim, perbaikan. "Sisa ronde X" berarti temuan pernah diangkat tetapi belum tuntas.
+
+### 4.1 Kritis (dapat mengubah jawaban utama)
+
+**S-01. L3 tidak dibandingkan dengan S2 + crystallizer.** *Sisa ronde 2 (M2-03 bagian 2).*
+- **Lokasi:** Tabel 1; §3.2 ("tambahan investasi L2 ke L3 merugi"); Kesimpulan (2) ("L3 baru unggul pada puluhan t/bulan").
+- **Observasi:** Tabel 1 sudah benar bahwa kristalisasi tidak bisa dipakai pada umpan 47,5% Sn (sisi kaya-Pb dari eutektik 61,9%). Namun *crude tin* S2 (1% Pb) berada di sisi kaya-Sn. Di sisi itu kristalisasi adalah rute industri baku untuk menurunkan Pb dan Bi; catatan riset tim sendiri menyebut ~10% Pb menjadi ~0,05% Pb (`research_notes/.../case02_rute_pemurnian.md` baris 150–153). Paten Metallo yang dipakai sebagai jangkar S2 berasal dari rumpun yang sama dengan paten *crystallizer* US 2022/0074022 A1 (atribusi perlu dicek ke halamannya).
+- **Akibat:** Kesimpulan "L3 merugi di bawah 76,8 t" bergantung pada pilihan elektrorefining sulfat. Pilihan itu membawa kehilangan Sn 2,5% ke slime, CAPEX US$300 rb, dan 3 operator tambahan. Model sendiri menunjukkan titik silang L2 ke L3 turun dari 76,8 t ke 41,8 t bila Sn ke katode naik dari 97,5% ke 98,5% (§7). Pada *crystallizer* dengan resirkulasi cairan kaya-Pb ke S2, kehilangan Sn pada tahap ini mendekati nol, sehingga titik silang bisa turun lebih jauh.
+- **Perbaikan:**
+  - Tambahkan L3b = S2 + *crystallizer* + resirkulasi ke S2 di samping L3a (elektrorefining).
+  - Data yang dicari: Pb umpan maksimum, Pb dan Bi produk, kapasitas per unit, energi, CAPEX, dan nasib Ag (kemungkinan ikut cairan sehingga kredit Ag hilang).
+  - Bandingkan L3a dan L3b di peta keputusan dan titik silang.
+
+**S-02. Basis massa umpan: model menganggap solder kasar 100% logam.** *Baru (juri 1 ronde 1 hanya memakainya untuk paragraf flux).*
+- **Lokasi:** `case02_model.py:232` (komposisi dinormalisasi); Tabel 2 brief berlabel "komposisi ternormalisasi".
+- **Observasi:** Brief: Sn terukur naik 26,1% dengan flux, sedangkan Sn ternormalisasi hanya naik 9,6% (39,58 ke 43,39). Rasio 1,261/1,096 = 1,150, dan angkanya sama untuk Pb. Artinya jumlah logam terukur per massa sampel naik 15%. Sampel tanpa flux memuat lebih banyak bahan non-logam (oksigen dalam oksida, residu flux, organik). Sampel dengan flux kemungkinan juga belum 100% logam, tetapi besarnya tidak diketahui.
+- **Akibat:** Bila "solder kasar" misalnya 85% logam, Sn per bulan turun 15% dan skim S0 membesar (logam terbawa ikut naik). Semua NPV bergeser, termasuk L0, jadi efek inkrementalnya perlu dihitung. Skala minimum L1 (2,3 t) dan titik silang ikut bergeser. RM3 meminta neraca tertutup; neraca sekarang tertutup untuk logam, bukan untuk material yang ditimbang.
+- **Perbaikan:**
+  - Tambahkan parameter `x_nonlogam` (0–20%) di neraca dan Monte Carlo.
+  - Tanyakan ke REMIND/panitia total analisis sebelum normalisasi, atau kadar oksigen/LOI.
+  - Nyatakan skala dalam t logam dan t material sekaligus.
+
+**S-03. Produk L1 belum punya spesifikasi; Zn dan Cu kemungkinan melanggar spesifikasi solder.** *Baru.*
+- **Lokasi:** §2.1 ("sulfur mengikat Cu sisa hingga ≤0,5%"); Tabel 2 (kolom pengotor); neraca §2 (paduan S1: "Lain" = 0); asumsi *payable* L1 85%.
+- **Observasi:**
+  1. Neraca menempatkan seluruh "Lain" (Zn+Ca+Ni+Fe) keluar di S0–S1. Fe (FeSn₂) dan Ni (Ni₃Sn₄) memang padat pada 250 °C. Zn tidak: Zn larut tinggi dalam Sn (eutektik Sn-Zn ~8,8% Zn pada 198 °C), jadi Zn tidak terpisah sebagai padatan di S1. Zn tinggal di paduan L1, lalu menguap ke kondensat Pb di S2, atau larut ke elektrolit di S3.
+  2. Cu sisa 0,16% (CALPHAD, 250 °C) lebih tinggi daripada batas Cu solder Sn-Pb komersial, yang berorde 0,05–0,08% (ISO 9453 / ASTM B32 / JIS Z 3282; angka pasti perlu dicek ke teks standar). Langkah sulfur ditulis di naskah, tetapi targetnya ≤0,5% (batas umpan distilasi, bukan spesifikasi produk). Langkah itu juga tidak dimodelkan: tidak ada reagen, massa dross Cu₂S, SO₂, atau kendali K3-nya.
+  3. Satu-satunya pembanding pasar membayar solder Sn-Pb bersih ~53–55% nilai Sn, sama dengan p0 dasar. *Payable* L1 85% hanya masuk akal bila paduan memenuhi spesifikasi dan dibeli produsen solder sebagai pengganti Sn dan Pb murni. Itu syarat yang belum dibuktikan.
+- **Akibat:** L1 adalah level yang direkomendasikan pada 4,4 t. Bila L1 tidak memenuhi spesifikasi solder, *payable*-nya turun ke harga lapak dan L1 gagal pada gerbang G0.
+- **Perbaikan:**
+  - Pilih spesifikasi target L1 (misalnya Sn50Pb50 menurut ISO 9453). Tulis batas Cu, Zn, Al, Fe, Sb, Bi, As, dan Cd.
+  - Tambahkan langkah penghilang Zn (drossing oksidatif atau NH₄Cl) dan sulfur untuk Cu, lengkap dengan reagen, dross, SO₂, dan biayanya.
+  - Pecah "Lain" per unsur. Minta data Zn terpisah, atau pakai rentang asumsi.
+
+### 4.2 Penting (memengaruhi interpretasi dan skor, tidak membalik kesimpulan)
+
+**S-04. RM1 dan pemahaman case: rasio Sn/Pb berubah karena tungku pembongkar, bukan flux.** *Baru.*
+- **Observasi:**
+  - V1 (PR-04) memiliki Sn/Pb 0,79, Y2 1,10 (+39%). Keduanya jauh di bawah solder eutektik Sn63Pb37 (1,70).
+  - Naskah hanya membahas 1,10 ke 1,08 (efek flux).
+  - Tiga hipotesis yang bisa diuji:
+    - (i) **Oksidasi selektif Sn.** ΔG° pembentukan SnO₂ ~140 kJ/mol O₂ lebih negatif daripada 2PbO pada 25 °C, dan selisihnya bertahan pada suhu operasi. Jadi Sn masuk dross tungku lebih dahulu daripada Pb.
+    - (ii) **Sumber Pb tambahan,** yaitu solder kaya-Pb di komponen atau lapisan kaki komponen.
+    - (iii) **Pelelehan bertingkat:** cairan dekat eutektik mengalir lebih dahulu pada suhu rendah.
+  - Flux menaikkan Sn (+26,1%) dan Pb (+28,3%) hampir sama. Ini mendukung mekanisme fisik (penggabungan tetesan), bukan reduksi kimia oksida Sn.
+  - Flux juga menurunkan Zn 52,8% dan Al 24,7%. Itu yang **bisa** dilakukan flux: membersihkan pengotor yang mudah teroksidasi.
+- **Akibat:** Juri REMIND akan menghargai analisis yang menjelaskan data mereka sendiri. Bila hipotesis (i) benar, kehilangan Sn terbesar mungkin terjadi di hulu (dross tungku pembongkar, tidak diukur). Mengendalikan suhu, waktu, atmosfer, atau tutup flux di tungku bisa menaikkan Sn lebih murah daripada tahap hilir mana pun. Pelarutan Cu dari jalur PCB ke solder juga naik tajam dengan suhu. Menurunkan suhu tungku dapat mengurangi Cu₆Sn₅, padahal Cu₆Sn₅ adalah kehilangan Sn terbesar (S-11).
+- **Perbaikan:**
+  - Tambahkan sub-bab "akar masalah di hulu" dengan argumen Ellingham dan kelarutan Cu.
+  - Tanyakan ke REMIND apa beda V1 dan Y2 (suhu, waktu, jenis board, flux).
+  - Usulkan assay dross tungku pembongkar di Fase 0.
+
+**S-05. Tesis dan skala acuan.** *Sisa sebagian ronde 3–4.*
+- **Lokasi:** judul; abstrak (angka utama pada 4,4 t); Kesimpulan (3) ("Pada laju historis REMIND, peluang NPV L1 negatif lebih dari 50%").
+- **Observasi:** Angka 4,4 t berasal dari 3.500 t limbah elektronik semua jenis dalam 20 bulan, dengan anggapan semuanya board TV. Jadi 4,4 t adalah batas atas solder board TV, bukan "laju historis". Brief menetapkan 7,5 t sebagai asumsi yang boleh diubah. Kesimpulan (3) dibaca sebagai fakta bahwa proyek lebih mungkin rugi, dan itu bertentangan dengan permintaan "rekomendasi yang tegas".
+- **Perbaikan:**
+  - Jadikan 7,5 t skala acuan, dan 4,4 t serta skala lain sebagai sensitivitas yang diberi label "batas atas bila seluruh limbah adalah board TV".
+  - Pakai rumus rekomendasi tegas bersyarat. Contoh: "Bangun L1 sekarang; tambah S2 bila skala ≥6,3 t dan selisih *payable* ≥7 poin; S3 hanya bila Ag ≥0,105% atau skala ≥77 t."
+  - Judul memimpin dengan rute dan jawaban kemurnian. Gerbang menjadi subjudul atau bab.
+
+**S-06. Jawaban "sampai kemurnian berapa" masih diskrit.** *Baru.*
+- **Observasi:** Brief bertanya tingkat kemurnian. Naskah menjawab dalam label level (L1/L2/L3).
+- **Perbaikan:** Buat kurva NPV terhadap kadar Sn produk per skala (garis batas kemurnian). Masukkan juga titik antara: *crude tin* 0,5/1/3% Pb lewat suhu S2, 99,85% vs 99,9% vs 99,99%, dan L3a vs L3b. Satu gambar ini menjawab RM4 secara langsung.
+
+**S-07. S2: titik akhir dari kesetimbangan, tanpa kinetika dan ukuran alat.** *Sisa ronde 2 (M-12).*
+- **Observasi:**
+  - Pb residu dihitung sebagai komposisi garis gelembung pada tekanan ruang, ditambah ΔT empiris. Pada distilasi vakum, titik akhir sebenarnya ditentukan laju penguapan (Hertz-Knudsen-Langmuir), luas permukaan lelehan, kedalaman, dan waktu tinggal.
+  - Tungku 6 t/hari dipakai pada utilisasi 3% dengan 3 kali start dingin per bulan. Konsekuensinya belum dibahas: siklus termal (krusibel, seal vakum, elemen pemanas), pembersihan kondensor Pb tiap kampanye, dan pemilihan tungku lebih kecil yang bisa beroperasi kontinu.
+- **Perbaikan:**
+  - Hitung laju penguapan Pb maksimum dan luas evaporasi yang dibutuhkan, lalu periksa waktu distilasi 7,2 jam per kampanye.
+  - Bandingkan tungku besar dalam kampanye dengan tungku kecil kontinu (CAPEX, energi, risiko).
+  - Bahas nasib Sb, Bi, dan As di S2. Sekarang model konservatif menganggap ketiganya tidak tersisih sama sekali.
+
+**S-08. CAPEX tidak dirinci; biaya dan waktu perizinan di luar NPV utama.** *Sisa sebagian ronde 1 dan 5 (K5-01).*
+- **Observasi:**
+  - CAPEX L1 US$120 rb dan L3 US$300 rb tertulis "asumsi tim" tanpa daftar alat.
+  - CAPEX K3 dan lingkungan (LEV, *baghouse*, bangunan berventilasi, fasilitas ganti dan cuci untuk Pb, lab assay) tidak terlihat.
+  - Biaya AMDAL Rp0,65 miliar hanya dipakai pada pra-gerbang G0a. NPV Tabel 3 tidak memuatnya, begitu pula penundaan operasi ~12 bulan akibat perizinan.
+- **Perbaikan:**
+  - Buat daftar alat per tahap dengan harga dasar, faktor instalasi, dan kelas estimasi AACE.
+  - Pisahkan CAPEX K3 dan lingkungan.
+  - Masukkan biaya dan jadwal perizinan ke arus kas utama.
+
+**S-09. Basis finansial dan ketidakpastian.** *Sisa sebagian ronde 1 dan 3.*
+- **Observasi:**
+  1. WACC 12% (nominal) dipakai dengan harga datar (riil). Basisnya tidak konsisten. Bila inflasi ~3%, WACC riil ≈ 8,7%, jadi NPV sekarang konservatif. Nyatakan pilihan itu.
+  2. Rentang harga Sn US$36–49 rb berasal dari proyeksi satu kuartal. LME Sn pernah ~US$13 rb (2020) dan ~US$51 rb (2022). Untuk proyek 10 tahun, rentang ini terlalu sempit. Juri 2 ronde 1 menghitung L1 mengalahkan L2 di bawah ~US$27 rb, tetapi pada versi model lama; hitung ulang dengan model sekarang.
+  3. *Payable* L1, L2, dan L3 diacak saling bebas. Di pasar nyata ketiganya berkorelasi, sehingga angka "peluang menjadi level terbaik" bisa berubah.
+- **Perbaikan:**
+  - Tulis satu paragraf basis finansial.
+  - Ganti rentang harga dengan skenario jangka panjang (misalnya persentil 10 tahun).
+  - Jalankan satu skenario *payable* berkorelasi.
+
+**S-10. Pasar dan regulasi produk.** *Sisa sebagian ronde 2–4.*
+- **Observasi:**
+  - Pembeli tiap produk masih asumsi. Tata niaga timah Indonesia ketat: ekspor produk timah diatur Permendag (5 dan 6/2026 sudah disitasi sebagai risiko), dan smelter domestik terkonsentrasi.
+  - Status produk (masih limbah B3 atau sudah bukan limbah) menentukan siapa yang boleh membeli.
+  - Kondensat Pb hanya bisa dijual ke peleburan Pb sekunder berizin.
+- **Perbaikan:**
+  - Buat peta pembeli per produk: L1 ke produsen solder, L2 ke smelter timah, katode ke pasar Sn, kondensat ke peleburan Pb sekunder, dross ke pemanfaat B3 atau smelter Cu.
+  - Untuk tiap produk, tulis syarat izin, status B3, dan acuan *payable* (TC/RC, penalti unsur).
+
+**S-11. Dross Cu₆Sn₅ mengunci 20% Sn umpan, tetapi hanya dikredit 11% LME.** *Baru sebagai paket kerja.*
+- **Observasi:** 650 kg Sn/bulan tertahan di dross S1, sebagian besar terikat stoikiometrik di Cu₆Sn₅ (~1,56 kg Sn per kg Cu). Ini kehilangan terbesar di rute.
+- **Perbaikan:** Kaji opsi berikut:
+  - (a) mengurangi pelarutan Cu di hulu (S-04);
+  - (b) pemisahan kristal yang lebih baik (filtrasi atau sentrifugal untuk menurunkan lelehan terbawa dari 1,5 kg/kg);
+  - (c) menjual dross ke smelter Cu dengan perhitungan penalti Sn;
+  - (d) mengolah dross untuk memulihkan Sn.
+
+**S-12. Matriks nasib pengotor belum lengkap (RM2).** *Baru sebagai tabel.*
+- **Observasi:** RM2 meminta tahap keluarnya setiap pengotor. Naskah memetakan Al, Fe, Cu, Pb, dan Ag. Spesifikasi LME juga membatasi Zn, Ni+Co, Sb, Bi, As, Cd, dan S.
+- **Perbaikan:**
+  - Buat satu tabel unsur × tahap: S0 skim, S1 dross, S2 uap atau residu, S3 slime, elektrolit, atau katode.
+  - Isi tiap sel dengan mekanisme dan kadar target.
+  - Masukkan juga S dari langkah sulfur. Batas LME untuk S ~0,001%.
+
+### 4.3 Minor
+
+- **S-13.** Cu₆Sn₅ "mengapung": densitas 8,28 g/cm³ dan lelehan ~8,5 g/cm³ hanya berbeda ~0,2. Laju naik kristal (Stokes) kecil, jadi waktu tahan dan ukuran kristal perlu dihitung. *Sisa ronde 1.*
+- **S-14.** Sn di slime S3 (2,5%) dianggap hilang permanen. Di praktik, slime dilebur ulang. Ini menggeser L3a (terkait S-01).
+- **S-15.** Sumber panas kettle S0–S1 (listrik atau gas) belum dinyatakan. Bila gas, ada emisi langsung di luar faktor emisi listrik. Pemanfaatan lelehan panas dari tungku pembongkar baru disebut di lampiran.
+- **S-16.** Rencana sampling belum ada: tiap kondisi hanya satu sampel. Full Paper perlu rencana sampling (jumlah inkremen, massa lot, replikasi) dan metode assay (ICP-OES, *fire assay* untuk Ag).
+
+---
+
+## 5. Peta breakdown untuk Full Paper
+
+```mermaid
+mindmap
+  root((Case 02 Full Paper))
+    A Pemahaman case
+      A1 Basis dan variabilitas umpan
+      A2 Mekanisme flux dan kondisi tungku pembongkar
+      A3 Baseline L0 dan pasar timah
+      A4 Skala dan konteks REMIND
+    B Rute dan produk
+      B1 Spesifikasi produk per level
+      B2 Matriks nasib pengotor
+      B3 Alternatif L3
+      B4 Rantai nilai dross S1
+      B5 Integrasi hulu
+    C Akurasi keteknikan
+      C1 S1 CALPHAD dan pemisahan kristal
+      C2 S2 kesetimbangan dan kinetika
+      C3 S3 atau crystallizer
+      C4 Neraca massa lengkap
+      C5 Neraca energi
+      C6 Validasi independen
+    D Tekno-ekonomi
+      D1 CAPEX rinci
+      D2 OPEX rinci
+      D3 Basis finansial
+      D4 Pendapatan dan payable
+      D5 Ketidakpastian
+      D6 Kurva NPV vs kemurnian
+    E Implementasi
+      E1 Perizinan dan status B3
+      E2 K3
+      E3 Lingkungan dan sirkularitas
+      E4 Peta jalan Fase 0
+    F Narasi
+      F1 Tesis dan judul
+      F2 Skala acuan
+      F3 Struktur bab
+```
+
+Prioritas: **P1** = dapat mengubah kesimpulan atau skor besar, kerjakan dahulu; **P2** = memperdalam dan menutup pertanyaan juri; **P3** = pelengkap. Kolom "Juri" memetakan ke matriks penilaian (Identifikasi 15%, Teknis 20%, Inovasi 15%, Data 10%, Kelayakan 15%, Keberlanjutan 10%, Koherensi 5%).
+
+### A. Pemahaman case dan akar masalah
+
+| Kode | Pertanyaan kunci | Status | Yang dibutuhkan | Keluaran Full Paper | Prioritas | Juri |
+|---|---|---|---|---|---|---|
+| A1 | Berapa logam sebenarnya per t solder kasar, dan seberapa besar variasinya antar-lot? | Basis 100% logam; variasi V1–Y2 lewat `w_v1` | Total analisis tak ternormalisasi atau LOI dari REMIND; parameter `x_nonlogam`; rencana sampling | Tabel karakterisasi umpan dengan basis eksplisit | P1 (S-02) | Data, Teknis |
+| A2 | Mengapa flux tidak memisahkan Sn/Pb, dan mengapa kondisi tungku pembongkar mengubah rasio 0,79 ke 1,10? | Hanya mekanisme penggabungan tetesan | Argumen Ellingham (SnO₂ vs PbO), kelarutan Cu vs suhu, keterangan V1/Y2 dari REMIND | Sub-bab RM1 lengkap: bisa (gabungkan tetesan, buang Zn/Al) dan tidak bisa (memisahkan fasa cair tunggal); tuas hulu | P1 (S-04) | Identifikasi |
+| A3 | Kepada siapa REMIND menjual sekarang, berapa p0, dan bagaimana struktur pasar timah domestik? | p0 55% asumsi; pembanding lapak AS | Faktur atau kuotasi; peta smelter dan produsen solder domestik; aturan tata niaga | Peta rantai nilai L0 sampai L3 | P2 (S-10) | Identifikasi, Kelayakan |
+| A4 | Berapa tonase board TV REMIND sebenarnya? | 4,4 t sebagai inferensi batas atas | Porsi board TV dari REMIND; target 6.000 t/tahun | Skala acuan 7,5 t + rentang dengan label jelas | P1 (S-05) | Identifikasi |
+
+### B. Desain rute dan produk
+
+| Kode | Pertanyaan kunci | Status | Yang dibutuhkan | Keluaran Full Paper | Prioritas | Juri |
+|---|---|---|---|---|---|---|
+| B1 | Spesifikasi apa yang harus dipenuhi tiap produk agar *payable*-nya berlaku? | Hanya LME untuk L3 | ISO 9453/ASTM B32 untuk L1; spesifikasi pembeli *crude tin*; BS EN 610 lengkap; spesifikasi Pb sekunder | Tabel spesifikasi produk vs kadar model per unsur | P1 (S-03) | Teknis, Kelayakan |
+| B2 | Di tahap mana tiap pengotor keluar, lewat mekanisme apa? | Sn, Pb, Cu, Al, Fe, Ag saja | Data termodinamika (kelarutan, tekanan uap, potensial elektroda) untuk Zn, Ni, Ca, Sb, Bi, As, Cd, S | Matriks unsur × tahap | P1 (S-12, S-03) | Teknis |
+| B3 | Rute L3 mana yang paling murah ke spesifikasi LME? | Elektrorefining sulfat saja | Data *crystallizer* (umpan, produk, energi, CAPEX); distilasi dua tahap | Perbandingan L3a vs L3b; peta keputusan baru | P1 (S-01) | Teknis, Inovasi |
+| B4 | Bagaimana memulihkan Sn dari dross Cu₆Sn₅? | Kredit 11% LME; pemisah dross 80% | Opsi filtrasi atau sentrifugal; syarat smelter Cu; pengolahan dross | Pohon opsi dross dengan NPV tiap opsi | P2 (S-11) | Teknis, Keberlanjutan |
+| B5 | Apa yang bisa diubah di tungku pembongkar agar Sn tidak hilang ke dross dan Cu tidak larut? | Belum dibahas (hanya hemat energi lelehan panas di lampiran) | Parameter tungku dari REMIND; literatur pelarutan Cu di solder | Rekomendasi hulu tanpa CAPEX + uji Fase 0 | P2 (S-04) | Inovasi, Identifikasi |
+
+### C. Akurasi keteknikan
+
+| Kode | Pertanyaan kunci | Status | Yang dibutuhkan | Keluaran Full Paper | Prioritas | Juri |
+|---|---|---|---|---|---|---|
+| C1 | Berapa waktu tahan agar Cu₆Sn₅ terpisah, dan berapa lelehan terbawa yang realistis? | CALPHAD kuat; pemisahan pakai analogi paten | Stokes (Δρ ~0,2 g/cm³), ukuran kristal; data filtrasi solder | Desain S1: suhu, waktu tahan, alat pisah | P2 (S-13) | Teknis |
+| C2 | Berapa waktu dan luas evaporasi untuk 1% Pb, dan apakah tungku 6 t/hari dalam kampanye masuk akal? | VLE + ΔT empiris | Laju Hertz-Knudsen-Langmuir dengan koefisien; geometri tungku vendor | Desain S2 berbasis laju; pembanding tungku kecil kontinu | P2 (S-07) | Teknis |
+| C3 | Berapa toleransi Pb anode, *bleed* elektrolit, dan partisi Sb/Bi/As/Ag di S3, atau kinerja *crystallizer*? | EP409 + asumsi 93,3% ke slime | Data partisi elektrolit sulfat; data *crystallizer* | Desain tahap akhir terpilih | P2 | Teknis |
+| C4 | Apakah neraca tertutup untuk material yang ditimbang, termasuk reagen? | Tertutup untuk logam | `x_nonlogam`, reagen (S, NaOH/NH₄Cl, H₂SO₄, flux), unsur minor | Neraca lengkap per aliran, termasuk reagen dan residu | P1 (S-02, S-03) | Teknis, Data |
+| C5 | Apakah energi per tahap dan sumber panasnya benar? | Terkalibrasi; sumber panas kettle tidak disebut | Jenis pemanas kettle; pemanfaatan lelehan panas tungku pembongkar | Neraca energi dengan sumber panas | P3 (S-15) | Keberlanjutan |
+| C6 | Angka mana yang tervalidasi independen, dan mana yang hanya dikalibrasi? | Tabel §11 sudah memisahkan | Satu atau dua data holdout (misalnya Kong 2012, Jia 2013) | Tabel validasi jujur | P3 | Data |
+
+### D. Tekno-ekonomi dan keputusan
+
+| Kode | Pertanyaan kunci | Status | Yang dibutuhkan | Keluaran Full Paper | Prioritas | Juri |
+|---|---|---|---|---|---|---|
+| D1 | Berapa CAPEX per alat, termasuk K3 dan perizinan? | Angka bulat "asumsi tim" | Daftar alat, kuotasi vendor, faktor instalasi | Tabel CAPEX per tahap, kelas AACE | P1 (S-08) | Kelayakan, Data |
+| D2 | OPEX apa saja yang belum masuk? | Gaji, lab, K3, B3, listrik, rawat | Reagen, krusibel, oli pompa vakum, elektrolit, anode/katode awal | Tabel OPEX tetap dan variabel lengkap | P2 | Kelayakan |
+| D3 | Basis riil atau nominal, dan kapan arus kas mulai? | Nominal WACC, harga datar; perizinan di luar NPV | Inflasi; jadwal izin | Paragraf basis finansial; arus kas dengan jadwal izin | P2 (S-08, S-09) | Kelayakan |
+| D4 | Dari mana *payable* tiap produk? | Asumsi 85/93/98% | Kuotasi; struktur TC/RC dan penalti; logika *avoided cost* produsen solder | Tabel *payable* dengan sumber dan rentang | P1 (S-03, S-10) | Data, Kelayakan |
+| D5 | Seberapa kuat pilihan level terhadap harga Sn jangka panjang dan korelasi *payable*? | MC saling bebas; rentang harga sempit | Skenario harga 10 tahun; matriks korelasi | Robustness pilihan level | P2 (S-09) | Data |
+| D6 | Sampai kemurnian berapa layak, per skala? | Diskrit L1/L2/L3 | Hasil B3, B1, A1 | Kurva NPV terhadap kadar Sn per skala | P1 (S-06) | Teknis, Kelayakan |
+
+### E. Implementasi, K3, lingkungan
+
+| Kode | Pertanyaan kunci | Status | Yang dibutuhkan | Keluaran Full Paper | Prioritas | Juri |
+|---|---|---|---|---|---|---|
+| E1 | Izin apa, berapa lama, dan apakah produk masih B3? | Lampiran K dan L cukup rinci | Status izin REMIND saat ini; jalur *end-of-waste* | Jadwal izin dalam arus kas | P2 | Kelayakan |
+| E2 | Bahaya apa per tahap dan kendalinya (hierarki kendali)? | Pb, arsin/stibin sudah | SO₂ (sulfur), kabut H₂SO₄, oli vakum ber-Pb, pembersihan kondensor | Matriks bahaya × tahap × kendali × biaya | P2 | Kelayakan |
+| E3 | Berapa emisi, residu B3, dan indikator sirkularitas? | Emisi listrik gate-to-gate; 86% logam terjual | Massa residu per aliran (dross, skim, slime), air limbah S3 | Neraca residu B3 + indikator | P3 | Keberlanjutan |
+| E4 | Apa saja yang diuji di Fase 0, berapa biayanya, oleh siapa? | Lampiran L | Daftar uji (assay, uji pemisah dross, uji distilasi vendor, kuotasi) | Rencana Fase 0 dengan biaya vs nilai data US$70–89 rb | P2 | Kelayakan |
+
+### F. Narasi dan argumen
+
+| Kode | Pertanyaan kunci | Status | Yang dibutuhkan | Keluaran Full Paper | Prioritas | Juri |
+|---|---|---|---|---|---|---|
+| F1 | Apa satu kalimat jawaban kita? | "Data dahulu, baru bangun" | Hasil D6 | Judul dan abstrak yang memimpin dengan rute + kemurnian + skala; gerbang sebagai pengaman | P1 (S-05) | Koherensi, Teknis |
+| F2 | Skala mana yang menjadi acuan? | Dua skala bergantian (7,5 dan 4,4 t) | - | 7,5 t acuan; lainnya sensitivitas | P1 (S-05) | Koherensi |
+| F3 | Bagaimana bab Full Paper memetakan RM1 sampai RM4? | EA 4 bab | - | Bab per RM + bab implementasi + bab risiko | P2 | Format |
+
+---
+
+## 6. Urutan kerja yang disarankan
+
+| Gelombang | Waktu | Isi | Ketergantungan |
+|---|---|---|---|
+| 1 | 16–31 Des (sambil menunggu pengumuman) | A1/C4 parameter non-logam; B1+B2 spesifikasi dan matriks pengotor (termasuk Zn dan sulfur); riset B3 *crystallizer*; argumen A2; daftar pertanyaan TM2 | Murah, tidak menunggu data REMIND |
+| 2 | 1–12 Jan | Jawaban TM2 masuk; D1/D2 rincian CAPEX-OPEX; C2 kinetika S2; B4 opsi dross; D3/D5; jalankan ulang model; D6 kurva kemurnian; peta keputusan baru | D6 butuh B1, B3, A1. D1 butuh B3 (daftar alat) |
+| 3 | 13–25 Jan | F1–F3 tesis dan struktur; tulis Full Paper; satu ronde juri simulasi (metalurgi + praktisi REMIND) | Semua di atas |
+
+---
+
+## 7. Pertanyaan untuk REMIND/panitia (TM2, 1 Jan 2027)
+
+1. Apa beda kondisi V1 (PR-04) dan Y2: suhu, waktu tahan, jenis board, dan jenis serta dosis flux?
+2. Berapa jumlah total hasil analisis sebelum normalisasi? Adakah data oksigen, LOI, atau residu tak larut?
+3. Berapa kadar Zn, Ni, Ca, dan Fe masing-masing (bukan gabungan)?
+4. Apakah dross atau terak tungku pembongkar ditimbang dan dianalisis? Berapa Sn di dalamnya?
+5. Berapa tonase board TV per bulan saat ini, dan berapa porsinya dari total limbah elektronik?
+6. Kepada siapa solder kasar dijual sekarang, dan berapa persen nilai Sn yang dibayar?
+7. Apakah lelehan dari tungku pembongkar bisa dialirkan panas ke tahap berikutnya?
+8. Izin pengelolaan limbah B3 apa yang sudah dimiliki REMIND, dan apakah lokasi punya ruang serta daya listrik untuk unit baru?
+9. Apakah tersedia sampel tambahan untuk assay Ag, Sb, Bi, As, dan Cd?
+
+---
+
+## 8. Klaim di dokumen ini yang perlu diverifikasi sebelum dipakai di naskah
+
+| Klaim | Status |
+|---|---|
+| *Crystallizer* tipe Yunnan menurunkan ~10% Pb ke ~0,05% Pb | Dari catatan riset tim; sumber paten belum dicek per halaman |
+| Rumpun paten Metallo memakai *crystallizer* setelah distilasi (US 2022/0074022 A1) | Atribusi dari ringkasan pencarian; cek halaman paten |
+| Batas Cu, Zn, Al untuk solder Sn-Pb (ISO 9453 / ASTM B32 / JIS Z 3282) | Orde besaran; angka pasti cek ke teks standar |
+| Eutektik Sn-Zn ~8,8% Zn pada 198 °C | Diagram fase baku; cek ke ASM Handbook atau basis data NIST yang sama |
+| Selisih ΔG° SnO₂ vs 2PbO ~140 kJ/mol O₂ | Dari ΔfG°298 tabel termokimia; hitung ulang pada suhu operasi |
+| Harga LME Sn ~US$13 rb (2020) dan ~US$51 rb (2022) | Cek ke data historis LME |
+| Aturan tata niaga dan ekspor produk timah | Cek ke Permendag 5 dan 6/2026 yang sudah disitasi |
+
+---
+
+## 9. Hasil gelombang 1 (16 Desember 2026)
+
+Dikerjakan di branch `perbaikan-audit` (worktree `.wt/perbaikan-audit`). Riset: `audit/putaran3/riset_crystallizer.md`, `audit/putaran3/riset_spesifikasi_zn_sulfur.md`. Model: `model/case02_model.py` (self-check lolos), `model/analisis_rm1.py`. Kerangka nilai: `fullpaper/KERANGKA_5_PERTANYAAN.md`.
+
+| Temuan | Yang dikerjakan | Hasil |
+|---|---|---|
+| S-01 tahap akhir | Riset *crystallizer* dan distilasi dua tahap; level baru L3v di model (§3e) | *Crystallizer* ditolak: Metallo hanya mencapai Pb 0,24% dari umpan ~1% Pb (LME 0,050%); tipe Yunnan dirancang untuk umpan Pb >15% dan 5–30 t/hari. **L3v** = sulfur pada *crude tin* + lintasan kedua distilasi vakum (1.049 °C, 0,5 Pa, data Metallo VD2) di tungku S2 yang sama, CAPEX tambahan US$50 rb (asumsi). Deterministik: NPV US$0,82 juta pada 7,5 t, di atas L2 (0,73) dan elektrorefining L3 (0,42). Syaratnya: produk lolos anggaran pengotor LME, yaitu Ag umpan ≤~0,04% dan Sb ≤~0,08%. Monte Carlo: L2 terbaik menurut rata-rata (0,41 vs 0,33 juta); L3v terbaik di 15% iterasi |
+| S-02 basis massa | Parameter `x_nonlogam`, tabel §2b | Non-logam 20%: NPV L2 0,73 → 0,45 juta; silang L1–L2 4,8 → 6,1 t; pada 4,4 t pilihan bergeser ke L1 mulai 10% |
+| S-03 spesifikasi L1 | Batas ISO 9453:2006; Zn dipisah dari "lain"; cabang pemurnian L1 (§3d) | Paduan S1 melanggar Cu (0,159% vs 0,08%) dan Zn (0,56% vs 0,001%). Langkah Zn (klorida) dan sulfur: dross L1 141 kg/bulan, reagen US$234/tahun, SO₂ ~11 kg/tahun; NPV L1 pada 4,4 t turun 0,28 → 0,23 juta. Zn yang tidak lagi dianggap mengikat Sn menurunkan Sn di dross S1 650 → 608 kg/bulan, sehingga NPV L2 naik 0,67 → 0,73 juta |
+| S-04 RM1 | `model/analisis_rm1.py` → `model/output_rm1.md` | Urutan oksidasi Al > Zn > Sn > Pb > Cu (ΔfG° cocok NIST-JANAF dalam 0,5 kJ/mol); Sn + 2PbO → SnO₂ + 2Pb, K ≈ 2×10¹¹ pada 350 °C. Total logam terukur naik 15% dengan flux (Sn, Pb, Al konsisten). Zn umpan 0,6–1,1%. Hipotesis kehilangan Sn di hulu 28–36% (US$0,61–0,91 juta/tahun nilai terkandung), menunggu assay dross tungku pembongkar |
+
+**Akibat terhadap kesimpulan EA**
+1. Jawaban "sampai kemurnian berapa" kini bergantung pada assay, bukan hanya skala.
+   - Bila Ag dan Sb umpan rendah, kelas LME dicapai lebih murah lewat L3v daripada lewat elektrorefining.
+   - Bila tidak, berhenti di L2.
+   - Elektrorefining baru unggul bila Ag ≥0,105% (pada 7,5 t) atau skala ≥75 t.
+2. Titik silang L2 di atas L1 turun dari 6,3 ke 4,8 t, sehingga pada 4,4 t L1 dan L2 hampir setara.
+3. Nilai data Fase 0 menjadi US$53 rb (7,5 t) dan US$96 rb (4,4 t). Assay Ag dan Sb sekarang menentukan teknologi tahap akhir, bukan hanya kredit Ag.
+
+**Asumsi baru yang belum bersumber** (perlu diuji di Fase 0 atau dicari di gelombang 2):
+- `logam_per_zn` dan `logam_per_cu_s` (3 kg logam terbawa per kg Zn atau Cu yang dibuang).
+- `s_ke_so2` (0,3).
+- CAPEX L3v (US$50 rb).
+- Kemampuan tungku vendor mencapai 0,5 Pa.
+
+Batas model yang sudah diketahui:
+- Penyisihan Sb di VD2 sebesar 83% adalah inferensi dari satu tabel paten.
+- Bi dan As belum dimodelkan.
+- Jam tungku tambahan untuk VD2 belum masuk perhitungan kampanye.
+
+**Catatan EA.** `paper/script/content.py` masih berisi teks EA. Angka di `model/angka_naskah.json` sudah berubah (L3v ikut level), jadi build EA sekarang tidak lagi mereproduksi PDF yang dikumpulkan. Versi EA yang dikumpulkan tetap ada di commit 6efb0db.

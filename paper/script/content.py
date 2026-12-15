@@ -219,6 +219,11 @@ PUSTAKA = {
     "ferrell1976": "E. F. Ferrell, \"Recovering gold from scrap electronic solders by drossing,\" U.S. Bureau of Mines, "
                    "Report of Investigations 8169, 1976.",
     # --- sumber yang hanya dipakai di lampiran ---
+    # inisial penulis pertama belum dicek ke halaman depan paten
+    "us022": "Coletti dkk. (Metallo Belgium), \"Improved method for producing high purity lead,\" U.S. Patent Application "
+             "2022/0074022 A1, 10 Mar. 2022.",
+    "iso9453": "International Organization for Standardization, *Soft solder alloys: Chemical compositions and forms*, "
+               "ISO 9453:2006, Jenewa, Swiss, 2006.",
     "jia2013": "G.-B. Jia, B. Yang, dan D.-C. Liu, \"Deeply removing lead from Pb-Sn alloy with vacuum distillation,\" "
                "*Trans. Nonferrous Met. Soc. China*, vol. 23, no. 6, hlm. 1822–1831, 2013, "
                "doi: 10.1016/S1003-6326(13)62666-7.",

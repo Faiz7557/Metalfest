@@ -18,7 +18,7 @@ import case02_model as m
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "EA" / "lampiran" / "gambar"
 TEKS, TEKS2, GRID = "#191919", "#666666", "#e6e6e6"
-LEVEL_WARNA = {"L0": "#e6e6e6", "L1": "#84b9f3", "L2": "#338ced", "L3": "#1757ac"}  # ordinal, tervalidasi
+LEVEL_WARNA = {"L0": "#e6e6e6", "L1": "#84b9f3", "L2": "#338ced", "L3": "#1757ac", "L3v": "#1b8a7a"}  # ordinal, tervalidasi
 plt.rcParams.update({"font.size": 7.5, "text.color": TEKS, "axes.labelcolor": TEKS,
                      "xtick.color": TEKS2, "ytick.color": TEKS2, "axes.edgecolor": TEKS2})
 
@@ -100,7 +100,7 @@ def diagram_alir(p, s):
     return nb
 
 
-KODE = {"L0": 0, "L1": 1, "L2": 2, "L3": 3}
+KODE = {"L0": 0, "L1": 1, "L2": 2, "L3": 3, "L3v": 4}
 
 
 def peta_keputusan(p):
@@ -110,7 +110,7 @@ def peta_keputusan(p):
     z = [[KODE[m.terbaik(dict(p, p0=q), s)[0]] for s in skala] for q in p0s]
     fig, ax = plt.subplots(figsize=(3.05, 3.1), layout="constrained")
     ax.pcolormesh(skala, [q * 100 for q in p0s], z, cmap=ListedColormap(list(LEVEL_WARNA.values())),
-                  vmin=-0.5, vmax=3.5, shading="nearest", edgecolors="face")
+                  vmin=-0.5, vmax=len(KODE) - 0.5, shading="nearest", edgecolors="face")
     ax.set_xscale("log")
     ax.set_xlabel("Skala (t solder kasar/bulan)")
     ax.set_ylabel("p0: payable solder kasar (%)")
