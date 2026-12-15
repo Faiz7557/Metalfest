@@ -10,7 +10,9 @@ Parameter keuangan: tingkat diskonto 12% [@brief], PPh badan 22% [@uu7], susut g
 
 {{tabel:capex}}
 
-Harga alat pada Tabel 5.1 berasal dari *listing* dan katalog, dikalikan faktor impor 1,10–1,12 dan instalasi 2,5–3,0. Pengendalian Pb (pengisap lokal, *baghouse*, ruang ganti dan cuci) menyerap US${=k3_l1}–{=k3_l3} ribu per level dan merupakan syarat izin. PPN impor dianggap dapat dikreditkan. CAPEX juga memuat komisioning, suku cadang awal, tambah daya listrik, dan kontingensi 20%.
+Harga alat pada Tabel 5.1 berasal dari *listing* dan katalog, dikalikan faktor impor 1,10–1,12 dan instalasi 2,5–3,0. Pengendalian Pb dan gas (pengisap lokal, *baghouse*, *scrubber*, detektor, ruang ganti dan cuci) menyerap US${=k3_l1}–{=k3_l3} ribu per level dan merupakan syarat izin. CAPEX juga memuat pompa vakum, sirkuit pendingin, komisioning, suku cadang awal, tambah daya listrik, dan kontingensi 20%. PPN impor dianggap dapat dikreditkan.
+
+Harga tungku adalah pos paling lemah: US$50 ribu FOB dari satu *listing* [@alibaba]. Bila harga sebenarnya dua kali lipat, NPV L2 pada 7,5 t menjadi nol; pada tiga kali lipat, US${=npv_l2_tungku3} juta.
 
 ## 5.2 Hasil kasus dasar
 
@@ -18,13 +20,13 @@ Harga alat pada Tabel 5.1 berasal dari *listing* dan katalog, dikalikan faktor i
 
 {{tabel:hasil}}
 
-L2 memberi NPV tertinggi di antara level yang didukung data sekarang (Tabel 5.2). L3v melampauinya hanya bila assay umpan lolos; pada Sb terukur 0,125%, NPV L3v turun ke US${=npv_l3v} juta karena produknya dijual setara *crude tin*. L3 tidak menutup tambahan CAPEX dan operatornya.
+Pada skala brief, L1 dan L2 bernilai hampir sama: US${=npv_l1} juta dan US${=npv_l2} juta (Tabel 5.2). *Crude tin* menerima harga lebih tinggi per kg Sn, tetapi tambahan CAPEX tungku menghabiskan selisihnya pada volume sekecil ini. L3v lebih tinggi hanya bila assay umpan lolos, dan L3 tidak menutup biayanya.
 
-Kasus dasar bukan nilai harapan. Beberapa asumsi dasar berada di sisi baik rentangnya (Pb 1%, tekanan 1,2 Pa, *payable* L1 85%), sehingga rata-rata Monte Carlo untuk L2 hanya US${=mc_l2} juta, median IRR {=irr50_l2}, dan median *payback* {=pb50_l2} tahun (Bab 6). Keputusan investasi sebaiknya memakai angka terakhir ini.
+Kasus dasar bukan nilai harapan. Beberapa asumsinya berada di sisi baik rentang (Pb 1%, pemulihan *dross* 80%, *payable* tanpa potongan status limbah). Rata-rata Monte Carlo L2 pada 7,5 t US${=mc_l2} juta (Bab 6), dan angka itulah yang sebaiknya dipakai untuk memutuskan.
 
 ## 5.3 NPV terhadap kemurnian
 
-Nilai terbesar berasal dari pengeluaran Pb (Gambar 5.1, Tabel 5.3). Pada 15 t, langkah dari L1 ke *crude tin* menambah US${=lompat_15} juta, sedangkan menurunkan Pb dari 1% ke 0,6% tidak menambah apa-apa karena belum ada pembeli yang membayar selisih itu.
+Nilai terbesar berasal dari pengeluaran Pb, asalkan skalanya cukup (Gambar 5.1, Tabel 5.3). Pada 15 t, langkah dari L1 ke *crude tin* menambah US${=lompat_15} juta, sedangkan menurunkan Pb dari 1% ke 0,6% tidak menambah apa-apa karena belum ada pembeli yang membayar selisih itu.
 
 {{gambar:kurva_kemurnian.png|Gambar 5.1. NPV terhadap kadar Sn produk per skala. Lingkaran: NPV tertinggi tiap skala. L3v muncul dua kali, sesuai hasil assay.}}
 
@@ -32,23 +34,21 @@ Nilai terbesar berasal dari pengeluaran Pb (Gambar 5.1, Tabel 5.3). Pada 15 t, l
 
 {{tabel:kemurnian}}
 
-Kemurnian yang tidak lolos spesifikasi juga tidak dibayar. L3v pada {=kadar_l3v}% Sn bernilai lebih rendah daripada *crude tin* {=kadar_l2}%, sebab biayanya naik tetapi harganya tidak.
-
-Skala menggeser jawabannya. Pada 4,4 t, hanya L1 yang masih positif (US${=npv_l1_real} juta), dan nilainya terlalu tipis untuk menanggung ketidakpastian apa pun.
+Kemurnian yang tidak lolos spesifikasi tidak dibayar. L3v pada {=kadar_l3v}% Sn bernilai lebih rendah daripada *crude tin* {=kadar_l2}%, sebab biayanya naik tetapi harganya tidak.
 
 ## 5.4 Skala
 
-L2 melampaui L1 mulai {=x12} t solder per bulan, setara {=x12_board} t *board* (Tabel 5.4, Gambar 5.2). Target REMIND 6.000 t limbah elektronik per tahun [@remind2025] setara paling banyak 8,9 t solder per bulan bila semuanya *board* TV. Skala brief dengan demikian hanya sedikit di atas titik silang, dan tonase *board* TV yang sebenarnya termasuk data pertama yang dicari.
+L2 melampaui L1 mulai {=x12} t solder per bulan, setara {=x12_board} t *board* (Tabel 5.4, Gambar 5.2). Skala brief berada sedikit di bawahnya. REMIND mengolah sekitar 175 t limbah elektronik per bulan sampai Mei 2025 dan menargetkan total 6.000 t pada akhir tahun itu [@remind2025]. Target tersebut menyiratkan laju 357 t per bulan, setara paling banyak 8,9 t solder bila semuanya *board* TV. Tonase *board* TV yang sebenarnya termasuk data pertama yang dicari.
 
-**Tabel 5.4.** Titik silang skala (p0 55%).
+**Tabel 5.4.** Titik silang skala (p0 55%, kasus dasar).
 
 {{tabel:silang}}
 
-{{gambar:peta_keputusan.png|Gambar 5.2. Level dengan NPV tertinggi menurut skala dan p0 (Ag 0,02%, Sb 0,125%).}}
+{{gambar:peta_keputusan.png|Gambar 5.2. Level dengan NPV tertinggi menurut skala dan p0 pada kasus dasar (Ag 0,02%, Sb 0,125%).}}
 
 ## 5.5 Harga Sn dan *payable*
 
-Harga Sn menggeser pendapatan semua level, termasuk L0. Pada 7,5 t, L2 impas pada US${=h_l2} ribu/t dan baru mengungguli L1 di atas US${=h_l2l1} ribu/t (Tabel 5.5). Harga brief (US$40,8 ribu/t) memenuhi keduanya, tetapi lima dari sepuluh tahun terakhir berada di bawah harga impas L1 (Gambar 5.3). Proyek ini bertaruh bahwa rezim harga sejak 2021 bertahan.
+Harga Sn menggeser pendapatan semua level, termasuk L0. Pada 7,5 t, L2 impas pada US${=h_l2} ribu/t dan baru mengungguli L1 di atas US${=h_l2l1} ribu/t, lebih tinggi daripada harga brief (Tabel 5.5). Selama 2016–2025, hanya 2025 yang rata-rata tahunannya di atas harga impas L2 (Gambar 5.3). Bila harga turun linear dari US$40,8 ribu ke median 2021–2025 dalam lima tahun, nilainya setara harga datar US${=harga_setara} ribu/t dan NPV L2 tinggal US${=npv_l2_turun} juta.
 
 {{gambar:harga_impas.png|Gambar 5.3. Harga Sn rata-rata tahunan [@imffred] terhadap harga impas pada 7,5 t solder/bulan.}}
 
@@ -56,7 +56,7 @@ Harga Sn menggeser pendapatan semua level, termasuk L0. Pada 7,5 t, L2 impas pad
 
 {{tabel:harga}}
 
-L2 menoleransi penurunan *payable* {=ruang_l2} poin, L1 {=ruang_l1} poin (Tabel 5.6). Penurunan sebesar itu realistis bila produk tetap berstatus limbah B3 dan pembelinya terbatas. L2 juga harus dibayar minimal {=selisih} poin di atas paduan L1 agar tungku vakum lebih menguntungkan daripada berhenti di L1.
+L2 hanya menoleransi penurunan *payable* {=ruang_l2} poin dan L1 {=ruang_l1} poin (Tabel 5.6). Penurunan sebesar itu realistis bila produk tetap berstatus limbah B3 dan pembelinya terbatas. L2 juga harus dibayar minimal {=selisih} poin di atas paduan L1 agar tungku vakum lebih menguntungkan daripada berhenti di L1.
 
 **Tabel 5.6.** *Payable* Sn minimum (NPV = 0) dan NPV pada *payable* yang lebih rendah, 7,5 t (US$ juta).
 
@@ -64,30 +64,34 @@ L2 menoleransi penurunan *payable* {=ruang_l2} poin, L1 {=ruang_l1} poin (Tabel 
 
 ## 5.6 Solder bebas timbal di umpan
 
-Campuran SAC305 sebesar 5% membuat L3 lebih bernilai daripada L2 pada 7,5 t, karena Ag terkumpul di *slime* dan dibayar (Tabel 5.7). *Board* TV setelah 2006 makin banyak memakai solder ini, sehingga keputusan tidak membangun elektrorefining berlaku untuk umpan sekarang dan ditinjau bila assay Ag naik.
+Campuran SAC305 sebesar 5% membuat L3 menjadi pilihan terbaik pada 7,5 t, karena Ag terkumpul di *slime* dan dibayar (Tabel 5.7). *Board* TV setelah 2006 makin banyak memakai solder ini, sehingga keputusan tidak membangun elektrorefining berlaku untuk umpan sekarang dan ditinjau bila assay Ag naik.
 
 **Tabel 5.7.** Pengaruh campuran SAC305 terhadap pilihan level (NPV dalam US$ juta).
 
 {{tabel:sac}}
 
-## 5.7 Opsi untuk *dross* S1
+## 5.7 Dua tuas yang mengubah kelayakan
 
 **Tabel 5.8.** Nilai opsi pemulihan Sn dari *dross* (7,5 t).
 
 {{tabel:dross}}
 
-ΔNPV pada Tabel 5.8 adalah batas CAPEX tambahan yang masih dibenarkan tiap opsi. Dua tuas terbesar tidak memerlukan alat baru: mengurangi Cu yang larut di tungku pembongkar dan menjual *dross* ke *smelter* Sn. Laju pelarutan Cu naik dengan suhu, jadi arah tuas pertama pasti, sedangkan besarnya belum terukur. Suhu tungku yang lebih rendah juga dapat memperlambat pelepasan komponen. Karena itu uji Fase 0 memakai rancangan 2×2 (suhu dan waktu) dengan tiga ukuran hasil: Cu di solder, Sn/Pb, dan t *board* per jam.
+ΔNPV pada Tabel 5.8 adalah batas CAPEX tambahan yang masih dibenarkan tiap opsi. Dua tuas tidak memerlukan alat baru: menjual *dross* ke *smelter* Sn dan mengurangi Cu yang larut di tungku pembongkar. Bila *dross* dibayar 25% nilai Sn dan Cu umpan turun 25%, NPV L2 pada 7,5 t naik dari US${=npv_l2} juta ke US${=npv_l2_tuas} juta. Keduanya belum berdata, sehingga tidak dipakai di kasus dasar.
 
-## 5.8 Basis keuangan dan kebutuhan kas
+Laju pelarutan Cu naik dengan suhu, jadi arah tuas kedua diketahui, sedangkan besarnya belum terukur. Suhu tungku yang lebih rendah juga dapat memperlambat pelepasan komponen. Uji Fase 0 memakai rancangan 2×2 (suhu dan waktu) dengan tiga ukuran hasil: Cu di solder, Sn/Pb, dan t *board* per jam.
+
+## 5.8 Basis keuangan, urutan pembangunan, dan kebutuhan kas
 
 **Tabel 5.9.** NPV menurut basis keuangan (7,5 t, US$ juta).
 
 {{tabel:finansial}}
 
-Harga datar dengan tingkat diskonto nominal 12% bersifat konservatif; dua basis yang konsisten memberi nilai lebih tinggi (Tabel 5.9). Sebaliknya, perusahaan rintisan lazim memakai tingkat diskonto di atas 12%. Pada 20%, L2 masih positif tetapi tipis (US${=npv_l2_w20} juta) dan kalah dari L1. Tidak ada tahun dengan rugi fiskal pada L1 dan L2, sehingga hasil tidak bergantung pada laba grup.
+Harga datar dengan tingkat diskonto nominal 12% bersifat konservatif; dua basis yang konsisten memberi nilai lebih tinggi (Tabel 5.9). Perusahaan rintisan lazim memakai tingkat diskonto di atas 12%, dan pada 20% L2 tidak lagi layak.
 
-Kas yang diperlukan sampai L2 beroperasi, termasuk Fase 0, AMDAL, dan modal kerja, sekitar US${=kas_l2} ribu. Jumlah itu {=kas_pct_l2} dari pendanaan Mei 2025, yang sudah dialokasikan untuk pemisahan fisik [@remind2025]. Proyek ini karena itu memerlukan pendanaan baru. Membangun L1 dahulu (US${=kas_l1} ribu) membagi kebutuhan menjadi dua tahap.
+Urutan pembangunan hampir tidak mengubah nilai. Perhitungan bulanan memberi NPV US${=npv_paket} juta bila tungku dipesan bersama *kettle*, dan US${=npv_tahap} juta bila dipesan delapan bulan setelahnya. Angka ini sedikit di atas Tabel 5.2, yang memakai anggapan tahun pertama yang lebih berat. Jalur bertahap memberi waktu untuk belajar dari operasi L1, tetapi hanya masuk akal bila L1 sendiri layak.
+
+Kas yang diperlukan sampai L2 beroperasi, termasuk Fase 0, AMDAL, dan modal kerja, sekitar US${=kas_l2} ribu, atau {=kas_pct_l2} dari pendanaan Mei 2025 yang sudah dialokasikan untuk pemisahan fisik [@remind2025]. Proyek ini memerlukan pendanaan baru.
 
 ## 5.9 Jawaban RM4 pada kasus dasar
 
-Pemurnian layak sampai *crude tin* {=kadar_l2}% Sn pada 7,5 t solder per bulan, dengan NPV US${=npv_l2} juta. Jawaban berubah menjadi L1 di bawah {=x12} t, dan menjadi L0 bila skala di bawah {=x_l1} t, harga Sn di bawah US${=h_l1} ribu/t, atau p0 di atas {=ambang_l2}. Elektrorefining memerlukan Ag ≥{=ag} atau skala ≥{=x23} t.
+Kemurnian paling bernilai ialah *crude tin* {=kadar_l2}% Sn mulai {=x12} t solder per bulan. Di antara {=x_l1} dan {=x12} t, paduan S-Pb55Sn45 sedikit lebih baik; di bawah {=x_l1} t, menjual solder kasar lebih baik. Jawaban ini memerlukan p0 di bawah {=ambang_l2} dan harga Sn di atas US${=h_l2} ribu/t pada 7,5 t. Bab 6 menunjukkan bahwa rentang L1 itu tidak bertahan setelah ketidakpastian dihitung.

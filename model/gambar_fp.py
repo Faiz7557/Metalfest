@@ -112,7 +112,7 @@ def diagram_alir():
     ar((xs[1] + 0.54, ym), (xs[2] - 0.58, ym))
     ax.text((xs[1] + xs[2]) / 2 - 0.02, ym + 0.1, f"{kg('paduan_S1')}", fontsize=7.5, ha="center", color=TEKS2)
     ar((xs[2] + 0.58, ym), (4.91, ym))
-    produk(5.47, ym, "L2", f"L2 crude tin\n{kg('crude_S2')} kg; {sn('crude_S2')}%", w=0.98 + 0.14)
+    produk(5.47, ym, "L2", f"L2 crude tin\n{kg('crude_S2')} kg; {A['kadar_l2']}%", w=0.98 + 0.14)
     # residu ke bawah
     ar((xs[0], ym - 0.26), (xs[0], 1.18))
     ax.text(xs[0], 1.13, f"skim Al {kg('skim_S0')} kg", fontsize=7.8, ha="center", va="top")
@@ -148,7 +148,7 @@ def kurva_kemurnian():
     skala = (30.0, 15.0, 7.5, 4.4)
     warna = ("#1f2f44", "#4a5d73", W["L2"], "#9aa7b5")
     fig, ax = plt.subplots(figsize=(LEBAR, 3.3), layout="constrained")
-    kat = ["L0\n43,4", "L1\n45,0", "L2\n98,6", f"L3v di luar\nspesifikasi {A['kadar_l3v']}", f"L3v assay\nlolos {A['kadar_l3vok']}", "L3\n≥99,9"]
+    kat = ["L0\n43,4", "L1\n45,0", f"L2\n{A['kadar_l2']}", f"L3v di luar\nspesifikasi {A['kadar_l3v']}", f"L3v assay\nlolos {A['kadar_l3vok']}", "L3\n≥99,9"]
     kasus = [None, (P, "L1"), (P, "L2"), (P, "L3v"), (OK, "L3v"), (P, "L3")]
     for s, c in zip(skala, warna):
         y = [0 if k is None else m.tea(k[0], k[1], s)["npv"] / 1e6 for k in kasus]
@@ -230,7 +230,7 @@ def ketidakpastian():
         npv75 = npv if s == 7.5 else npv75
     ys = [[b[lv] * 100 for b in hasil] for lv in urut]
     a1.stackplot(skala, ys, colors=[W[lv] for lv in urut], edgecolor="white", lw=1)
-    for lv, (x, y) in {"L0": (2.75, 45), "L1": (6.0, 49), "L2": (11, 45), "L3": (36, 72)}.items():
+    for lv, (x, y) in {"L0": (2.75, 45), "L1": (7.0, 58), "L2": (14, 33), "L3": (34, 75)}.items():
         a1.text(x, y, lv, ha="center", va="center", fontsize=9, weight="bold", color="white" if lv in PUTIH else TEKS)
     a1.annotate("L3v", (25, sum(v[7] for v in ys[:3]) + 3), (14, 96), fontsize=8.5, weight="bold", color="white",
                 arrowprops=dict(arrowstyle="-", color="white", lw=0.8))
@@ -246,13 +246,13 @@ def ketidakpastian():
         a2.plot([q(0.1), q(0.9)], [i, i], color=W[lv], lw=7, solid_capstyle="butt")
         a2.plot(statistics.fmean(v), i, "o", ms=7, color="white", mec=TEKS, mew=1.2, zorder=3)
         a2.plot(m.tea(P, lv, 7.5)["npv"] / 1e6, i, "D", ms=5, color=TEKS, zorder=3)
-        a2.text(0.92, i, f"{ang(sum(x > 0 for x in v) / len(v) * 100)}%", va="center", ha="center", fontsize=8.5)
-    a2.text(0.92, 3.62, "NPV > 0", ha="center", fontsize=8, color=TEKS2)
+        a2.text(0.88, i, f"{ang(sum(x > 0 for x in v) / len(v) * 100)}%", va="center", ha="center", fontsize=8.5)
+    a2.text(0.88, 3.62, "NPV > 0", ha="center", fontsize=8, color=TEKS2)
     a2.axvline(0, color="#9a9a9a", lw=0.8)
     a2.set_yticks(range(4), ("L3", "L3v", "L2", "L1"))
-    a2.set(xlim=(-0.85, 1.1), ylim=(-1.15, 3.95), xlabel="NPV setelah pajak (US$ juta)", title="(b) Sebaran NPV pada 7,5 t")
-    a2.plot(-0.75, -0.8, "o", ms=7, color="white", mec=TEKS, mew=1.2), a2.text(-0.67, -0.8, "rata-rata", va="center", fontsize=8)
-    a2.plot(-0.15, -0.8, "D", ms=5, color=TEKS), a2.text(-0.08, -0.8, "kasus dasar; batang = P10–P90", va="center", fontsize=8)
+    a2.set(xlim=(-1.05, 1.05), ylim=(-1.15, 3.95), xlabel="NPV setelah pajak (US$ juta)", title="(b) Sebaran NPV pada 7,5 t")
+    a2.plot(-0.95, -0.8, "o", ms=7, color="white", mec=TEKS, mew=1.2), a2.text(-0.87, -0.8, "rata-rata", va="center", fontsize=8)
+    a2.plot(-0.3, -0.8, "D", ms=5, color=TEKS), a2.text(-0.23, -0.8, "kasus dasar; batang = P10–P90", va="center", fontsize=8)
     a2.xaxis.set_major_formatter(lambda v, _: ang(v, "g"))
     simpan(fig, "ketidakpastian")
 
@@ -260,12 +260,14 @@ def ketidakpastian():
 def nilai_data():
     f = lambda k: float(A[k].replace(".", "").replace(",", ".").replace("−", "-"))
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(LEBAR, 2.9), layout="constrained", width_ratios=[1.25, 1])
-    rows = sorted(((r[0].replace("*", ""), float(r[1].replace(",", "."))) for r in JS["tabel"]["evppi"][1]), key=lambda r: r[1])[-8:]
+    rows = [(r[0].replace("*", ""), float(r[1].replace(",", "."))) for r in JS["tabel"]["evppi"][1]]
+    rows = sorted(rows + [("Bayaran sekarang, p0", f("evppi_p0"))], key=lambda r: r[1])
+    rows = [r for r in rows if r[1] >= 0.5]
     a1.barh(range(len(rows)), [v for _, v in rows], color=W["L2"], height=0.6)
     for i, (_, v) in enumerate(rows):
         a1.text(v + 0.6, i, ang(v, ".0f"), va="center", fontsize=8.5)
     a1.set_yticks(range(len(rows)), [k for k, _ in rows])
-    a1.set(xlim=(0, 38), xlabel="EVPPI (ribu US$)", title="(a) Nilai tiap data, 7,5 t")
+    a1.set(xlim=(0, max(v for _, v in rows) * 1.15), xlabel="EVPPI (ribu US$)", title="(a) Nilai tiap data, 7,5 t")
     a1.tick_params(axis="y", length=0)
     lab = ("biaya\nFase 0", "nilai\npada 4,4 t", "nilai\npada 7,5 t")
     v = (f("f0_biaya_hi"), f("f0_nilai_real"), f("f0_nilai"))
@@ -298,10 +300,10 @@ def pohon_keputusan():
                     va="bottom" if a[1] == b[1] else "center", color=TEKS2)
     xc, wc = 2.12, 4.06
     gerbang = [
-        (3.98, ["Fase 0 (6 bulan, US$3–7 ribu)", "faktur p0, tonase, assay, uji pemisah, uji distilasi, kuotasi untuk dua status produk"], "#f1f1f1"),
+        (3.98, [f"Fase 0 (6 bulan, US${A['f0_biaya_lo']}–{A['f0_biaya_hi']} ribu)", "faktur p0, tonase, assay, uji pemisah, uji distilasi, kuotasi untuk dua status produk"], "#f1f1f1"),
         (3.16, ["G0s. Status dan pasar", "standar produk diterima KLH? pembeli berizin menyatakan minat tertulis?"], "#ffffff"),
-        (2.34, ["G0. Uji gabungan NPV ≥ 0", f"p0 < ~{A['ambang_l2'][:2]}%; harga Sn > ~US${A['h_l2']} ribu/t dengan margin; skala ≥ {A['x_l1']} t/bulan"], "#ffffff"),
-        (1.52, ["G1. NPV L2 ≥ NPV L1", f"selisih payable ≥ {A['selisih']} poin; jaminan tekanan, suhu, dan luas tungku"], "#ffffff"),
+        (2.34, ["G0. NPV L1 ≥ 0, atau paket L1+L2 ≥ 0", "semua data Fase 0 sekaligus: p0, skala, harga Sn, kuotasi, CAPEX, pemulihan"], "#ffffff"),
+        (1.52, ["G1. NPV L2 ≥ NPV L1 (paket: diputus di G0)", f"selisih payable ≥ {A['selisih']} poin; jaminan tekanan, suhu, dan luas tungku"], "#ffffff"),
         (0.70, ["G2. Assay umpan", f"Sb ≤ {A['sb_maks']}, As ≤ {A['as_maks']}, Ag ≤ {A['ag_maks']}: VD2 (L3v).  Ag ≥ {A['ag']}: S3 (L3)"], "#ffffff")]
     tepi = [node(xc, y, wc, b, fc) for y, b, fc in gerbang]
     for (bawah, _), (_, atas), t in zip(tepi, tepi[1:], (None, "ya", "ya", "bangun S2, operasi")):
@@ -317,27 +319,27 @@ def pohon_keputusan():
 def peta_jalan():
     cx = {lv: m.capex_level(P, lv, 7.5) for lv in ("L1", "L2", "L3v")}
     baris = [("Fase 0: data dan uji lab", 0, 6, None, "#8a8a8a", ""), ("Izin: AMDAL dan persetujuan teknis", 6, 18, None, ABU, ""),
-             ("L1: kettle dan pemisah dross", 18, 21, 44, W["L1"], f"US${ang(cx['L1'] / 1e3)} ribu"),
-             ("L2: tungku vakum S2", 26, 32, 44, W["L2"], f"kumulatif US${ang(cx['L2'] / 1e3)} ribu"),
-             ("VD2 bila assay lolos", 38, 41, 44, W["L3v"], "")]
+             ("L1: kettle dan pemisah dross", 18, 21, 48, W["L1"], f"US${ang(cx['L1'] / 1e3)} ribu"),
+             ("L2: tungku vakum S2", 26, 34, 48, W["L2"], f"kumulatif US${ang(cx['L2'] / 1e3)} ribu"),
+             ("VD2 bila assay lolos", 42, 45, 48, W["L3v"], "")]
     fig, ax = plt.subplots(figsize=(LEBAR, 2.7), layout="constrained")
     for i, (lab, a, b, op, c, t) in enumerate(baris):
         y = len(baris) - 1 - i
         ax.barh(y, b - a, left=a, height=0.5, color=c)
         if op:
-            slo = 2 if lab.startswith("L1") else 0
+            slo = 2 if lab.startswith(("L1", "L2")) else 0
             if slo:
                 ax.barh(y, slo, left=b, height=0.5, color="white", edgecolor=c, hatch="////", lw=0.8)
             ax.barh(y, op - b - slo, left=b + slo, height=0.18, color=c, alpha=0.55)
         if t:
-            ax.text(b + 2.4 if lab.startswith("L1") else b + 0.4, y + 0.34, t, fontsize=8, va="center", bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none"))
-    for x, g in ((6, "G0a"), (18, "G0"), (26, "G1"), (38, "G2")):
+            ax.text(a - 0.4 if lab.startswith("L2") else b + 2.4, y + (0 if lab.startswith("L2") else 0.34), t, fontsize=8, va="center", ha="right" if lab.startswith("L2") else "left", bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none"))
+    for x, g in ((6, "G0a"), (18, "G0"), (26, "G1"), (42, "G2")):
         ax.plot([x, x], [-0.5, len(baris) - 0.42], color=TEKS, lw=0.8, ls=(0, (3, 2)), zorder=0)
         ax.text(x, len(baris) - 0.38, g, ha="center", va="bottom", fontsize=8.5, weight="bold")
     ax.set_yticks(range(len(baris)), [r[0] for r in reversed(baris)])
     ax.tick_params(axis="y", length=0)
-    ax.set(xlim=(0, 44), ylim=(-0.5, len(baris) - 0.05), xlabel="Bulan sejak mulai Fase 0 (arsir: SLO; batang tipis: operasi)")
-    ax.set_xticks([0, 6, 18, 26, 32, 38, 44])
+    ax.set(xlim=(0, 48), ylim=(-0.5, len(baris) - 0.05), xlabel="Bulan sejak mulai Fase 0 (arsir: SLO; batang tipis: operasi)")
+    ax.set_xticks([0, 6, 18, 26, 36, 42, 48])
     ax.spines["left"].set_visible(False)
     simpan(fig, "peta_jalan")
 

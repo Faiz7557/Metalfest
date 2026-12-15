@@ -4,7 +4,7 @@
 
 REMIND membongkar *board* TV dengan *dismantling machine furnace*. Panas tungku melelehkan sambungan solder sehingga komponen terlepas, dan solder yang terkumpul dijual sebagai solder kasar [@brief]. Pada skala brief, 300 t *board* per bulan dengan *yield* solder 2,5% menghasilkan 7,5 t solder kasar. Sampel Y2 dengan fluks berkomposisi 43,39% Sn, 40,05% Pb, 9,86% Al, 4,57% Cu, dan 2,14% Zn+Ca+Ni+Fe [@brief].
 
-Pada harga London Metal Exchange (LME) di brief (Sn US$40.825/t, Pb US$1.786/t), solder kasar itu memuat {=sn_umpan} kg Sn per bulan, atau {=sn_umpan_th} t per tahun senilai US${=nilai_sn_th} juta. Nilai solder kasar karena itu hampir seluruhnya ditentukan oleh banyaknya Sn yang dapat dijual pada kemurnian yang dibayar pembeli.
+Pada harga London Metal Exchange (LME) di brief (Sn US$40.825/t, Pb US$1.786/t), solder kasar itu memuat {=sn_umpan} kg Sn per bulan, atau {=sn_umpan_th} t per tahun senilai US${=nilai_sn_th} juta. Nilai solder kasar hampir seluruhnya ditentukan oleh banyaknya Sn yang dapat dijual pada kemurnian yang dibayar pembeli.
 
 REMIND memperoleh pendanaan US$1,3 juta pada Mei 2025 dan merencanakan fasilitas pemurnian hidro- dan pirometalurgi dalam 1–3 tahun [@remind2025]. Semua unit proses yang dibahas di sini sudah dipraktikkan industri, jadi pertanyaan bagi REMIND ialah sampai kemurnian berapa investasinya kembali pada skala mereka, dan data apa yang harus dimiliki sebelum membangun.
 
@@ -24,7 +24,7 @@ Tabel 1.1 memisahkan gejala dari akar masalahnya. Setiap lapis menentukan satu b
 
 Kajian ini menganggap REMIND menerima 55% nilai Sn terkandung (p0). Angka itu asumsi, karena faktur penjualan belum tersedia. Pembanding terdekat, lapak skrap Amerika Serikat, membayar solder Sn-Pb bersih sekitar 53–55% nilai Sn [@rockaway]; umpan REMIND lebih kotor, jadi 55% cenderung batas atas. Pada p0 itu, nilai yang tertinggal di tangan pembeli sekitar US${=nilai_tertinggal} juta per tahun.
 
-Angka tersebut adalah plafon, bukan laba yang dapat diraih. Pemurnian sampai *crude tin* menaikkan porsi yang diterima dari 55% ke {=porsi_l2}, dan sebagian besar kenaikan itu dipakai untuk membayar operator, pengendalian Pb, dan modal (Bab 5).
+Angka tersebut adalah plafon. Pemurnian sampai *crude tin* menaikkan porsi yang diterima dari 55% ke {=porsi_l2}, dan sebagian besar kenaikan itu dipakai untuk membayar operator, pengendalian Pb, dan modal (Bab 5).
 
 ## 1.4 Rumusan masalah
 
@@ -35,10 +35,10 @@ Angka tersebut adalah plafon, bukan laba yang dapat diraih. Pemurnian sampai *cr
 
 ## 1.5 Lingkup dan batasan
 
-Batas sistem adalah unit pemurnian di lokasi REMIND, dari solder kasar masuk sampai produk dan residu keluar. Umur proyek 10 tahun dan tingkat diskonto 12% mengikuti brief. Empat level produk dibandingkan dengan kondisi sekarang (L0, menjual solder kasar):
+Batas sistem adalah unit pemurnian dari solder kasar masuk sampai produk dan residu keluar. Unit ditempatkan di bangunan sewa, karena peleburan Pb memerlukan lokasi dengan izin tersendiri (Bab 7.3); angkutan solder kasar antarlokasi belum dihitung. Umur proyek 10 tahun dan tingkat diskonto 12% mengikuti brief. Empat level produk dibandingkan dengan kondisi sekarang (L0, menjual solder kasar):
 
 - **L1**: paduan S-Pb55Sn45 sesuai ISO 9453 (tahap S0–S1).
-- **L2**: *crude tin* sekitar 99% Sn (S0–S2).
+- **L2**: *crude tin* sekitar 98% Sn (S0–S2).
 - **L3v**: Sn ≥99,85% lewat lintasan distilasi vakum kedua (S0–S2 + VD2).
 - **L3**: katode Sn ≥99,9% lewat elektrorefining (S0–S3).
 
@@ -51,7 +51,7 @@ Tabel 1.2 mencantumkan masukan yang paling menentukan dan belum terukur. Semuany
 | Asumsi | Nilai dasar | Rentang uji | Cara memastikan |
 |---|---|---|---|
 | p0, bayaran solder kasar sekarang | 55% nilai Sn | 40–70% | Faktur penjualan |
-| *Payable* Sn: L1 / L2 / L3v dan L3 | 85 / 93 / 98% LME | 55–90 / 88–96 / 93–98% | Kuotasi tertulis untuk dua status produk |
+| *Payable* Sn: L1 / L2 / L3v dan L3 | 85 / 93 / 98% LME | 55–90 / 78–96 / 88–99,5% | Kuotasi tertulis untuk dua status produk |
 | Kadar Ag / Sb umpan | 0,02 / 0,125% | 0–0,27 / 0–0,20% | Assay ICP-OES tiga sampel |
 | Pemulihan pemisah *dross* | 80% | 40–90% | Uji 50–100 kg |
 | CAPEX | AACE Kelas 5 [@aacere] | −50% / +100% | Penawaran vendor |

@@ -15,7 +15,7 @@ n, pct = m.n, m.pct
 P = m.base()
 OK = dict(P, x_sb=0.0003)                       # kasus L3v lolos spesifikasi kimia Sn99,85
 S, R = 7.5, m.S_REAL
-SK = {"": S, "_real": R, "_15": 15.0, "_30": 30.0}
+SK = {"": S, "_real": R, "_10": 10.0, "_15": 15.0, "_30": 30.0}
 LV = ("L1", "L2", "L3v", "L3")
 TETAP = {"p0": P["p0"]}
 A, T = {}, {}
@@ -79,6 +79,29 @@ def dasar():
         A["sb_l3v" + k], A["tot_l3v" + k] = pct(sb, 3), pct(tot, 3)
     A["ag_l3v"] = pct(nb["produk_L3v"]["ag"] / sum(nb["produk_L3v"].values()), 3)
     A["npv_l1_tanpa_spek_real"] = juta(npv(dict(P, l1_spek=0), "L1", R))
+    A["npv_l2_v1"], A["npv_l1_v1"] = juta(npv(dict(P, w_v1=1.0), "L2", S)), juta(npv(dict(P, w_v1=1.0), "L1", S))
+    for k in (2, 3):
+        A[f"npv_l2_tungku{k}"] = juta(npv(dict(P, m_tungku=float(k)), "L2", S))
+    for suf, s in SK.items():
+        A["npv_paket" + suf], A["npv_tahap" + suf] = juta(m.npv_bertahap(P, s, 0)), juta(m.npv_bertahap(P, s, 8))
+    # dua tuas: dross ke smelter Sn 25%, Cu umpan -25%
+    tuas = dict(P, pay_dross_sn=0.25, x_cu=P["x_cu"] * 0.75)
+    A["npv_l2_tuas"] = juta(npv(tuas, "L2", S))
+    # jasa toll: fee (US$/t paduan) agar NPV L2 naik US$0,1 juta pada 10 t paduan toll/bulan
+    A["fee_toll"] = n(0.1e6 / (m.anuitas(P["wacc"], 10) * (1 - P["pajak"]) * 120))
+    # harga turun linear ke median 2021-2025 dalam lima tahun: harga datar setara
+    jalur = [P["harga_sn"] + (31383 - P["harga_sn"]) * min(t, 5) / 5 for t in range(1, 11)]
+    v = [(1 + P["wacc"]) ** -t for t in range(1, 11)]
+    h = sum(a * b for a, b in zip(jalur, v)) / sum(v)
+    A["harga_setara"], A["npv_l2_turun"], A["npv_l1_turun"] = n(h / 1e3, 1), juta(npv(dict(P, harga_sn=h), "L2", S)), juta(
+        npv(dict(P, harga_sn=h), "L1", S))
+    # emisi proses (batas atas): cerobong pada baku mutu desain; sisa NH4Cl cabang L1
+    jam = 12 * 22 * 8
+    A["pb_cerobong"] = n(5e-6 * 5000 * 1.699 * jam)                 # 5 mg/Nm3 x 5.000 cfm x jam operasi, kg/tahun
+    zn = nb["dross_L1"]["zn"] * 12
+    nh4 = zn * P["nh4cl_per_zn"]
+    A["nh4cl_th"], A["nh3_th"] = n(nh4), n(nh4 * 17.03 / 53.49)
+    A["hcl_th"] = n(nh4 * 36.46 / 53.49 - zn * 2 * 36.46 / 65.38)
     A["npv_l2_pb3"] = juta(npv(dict(P, s2_pb_di_crude=0.03), "L2", S))
     for pa in (10, 30):
         q = dict(P, s2_p=pa)
@@ -111,16 +134,16 @@ def ambang():
         A[f"ruang_{lv.lower()}"] = n((m.LEVEL[lv]["pay_sn"] - x) * 100, 1)
     for v in (90, 88, 85):
         A[f"npv_l2_pay{v}"] = juta(npv(dict(P, d_pay_L2=v / 100 - 0.93), "L2", S))
-    a1, r1 = m.ambang_payable_l1(P, R), m.pulih_min(P, "L1", R)
+    a1, r1 = m.ambang_payable_l1(P, S), m.pulih_min(P, "L1", S)
     A["gab_pay"], A["gab_pulih"] = pct(a1), pct(r1, 0)
-    A["gab_npv"] = juta(npv(dict(P, d_pay_L1=a1 - 0.85, s1_pulih_a=r1), "L1", R))
+    A["gab_npv"] = juta(npv(dict(P, d_pay_L1=a1 - 0.85, s1_pulih_a=r1), "L1", S))
     A["pulih_min_l2"] = pct(m.pulih_min(P, "L2", S), 0)
     for j, k in (("amdal", "amdal"), ("uklupl", "cepat")):
         A["npv0_l2_" + k] = juta(m.npv_bulan0(P, "L2", S, jalur=j))
     for w in (0.15, 0.20):
         A[f"npv_l2_w{round(w * 100)}"] = juta(npv(dict(P, wacc=w), "L2", S))
-    f0, amd = 131e6 / P["kurs"], P["biaya_amdal"] / P["kurs"]      # Fase 0: batas atas Lampiran L.2
-    A["f0_biaya_lo"], A["f0_biaya_hi"], A["amdal_usd"] = ribu(58e6 / P["kurs"]), ribu(f0), ribu(amd)
+    f0, amd = 161e6 / P["kurs"], P["biaya_amdal"] / P["kurs"]      # Fase 0: batas atas Lampiran L.2
+    A["f0_biaya_lo"], A["f0_biaya_hi"], A["amdal_usd"] = ribu(73e6 / P["kurs"]), ribu(f0), ribu(amd)
     for lv in ("L1", "L2"):
         r = m.tea(P, lv, S)
         tot = r["capex"] + r["wc"] + f0 + amd
@@ -148,11 +171,15 @@ def kinetika():
     A["rayleigh_sn"] = pct(1 - mivm.rayleigh(w0, 0.0005, t2)[0], 2)
     A["pb_gelembung_vd2"] = pct(mivm.w_residu(P["vd2_t"], P["vd2_p"]), 2)
     minggu6 = kp["t_bulan"] * 12 / 52 * 6
+    jam_bln = kp["jam_jalan"] * kp["n"]
+    nyata = kp["t_bulan"] / jam_bln * 24                         # t paduan/hari pada daya 100 kW
+    A["kap_nyata"], A["jam_bulan"] = n(nyata, 1), n(jam_bln, 0)
+    A["kwh_kampanye"] = n(m.energi(P, nb)["S2 distilasi vakum"] / 12 / kp["n"])
     A.update({"jam_listing": n(kp["jam_jalan"], 1), "n_kampanye": str(kp["n"]), "utilisasi": pct(kp["utilisasi"], 1),
               "jam_kampanye": n(P["s2_jam_panas"] + kp["jam_jalan"], 0), "kwh_mulai": n(kp["kwh_mulai"]),
               "sn_kampanye": n(a), "paduan_hari": n(kp["t_bulan"] / 30.4 * 1000),
-              "jenuh": n(P["s2_kapasitas"] * 30.4 / kp["t_bulan"] * S),
-              "paduan_6mg": n(minggu6, 1), "kejar_6mg": n(minggu6 / P["s2_kapasitas"], 1)})
+              "jenuh": n(S * 729.6 / jam_bln),
+              "paduan_6mg": n(minggu6, 1), "kejar_6mg": n(minggu6 / nyata * 24 / 8)})
     en, et = m.energi(P, nb), m.energi(P, nb, teori=True)
     th = lambda d: sum(d.values()) * 12 / 1000
     e2 = en["S2 distilasi vakum"] / th(nb["paduan_S1"])
@@ -202,13 +229,15 @@ def tabel_neraca():
         ("L3", "S3", "Katode Sn", "≥99,9% (target)", A["rec_l3"])])
     kad = lambda d, e, dd=3: n(d[e] / sum(d.values()) * 100, dd)
     s1, l1, cr, lv = nb["paduan_S1"], nb["paduan_L1"], nb["crude_S2"], nb["produk_L3v"]
+    sb_ = sum(nb["umpan"].values()) * P["x_sb"]
+    A["sb_crude"] = n(sb_ / (sum(cr.values()) + sb_) * 100, 2)
     T["spesifikasi"] = (["Unsur", "ISO 9453 maks. [@iso9453]", "Paduan S1", "Produk L1", "Sn99,85 maks. [@lme]",
                          "Ekspor maks. [@permendag6]", "*Crude tin* S2", "Produk L3v"], [
-        ("Sn", "44,5–45,5 (Sn45)", kad(s1, "sn", 1), A["kadar_l1"], "≥99,85", "≥99,9", kad(cr, "sn", 2), A["kadar_l3vok"]),
+        ("Sn", "44,5–45,5 (Sn45)", kad(s1, "sn", 1), A["kadar_l1"], "≥99,85", "≥99,9", A["kadar_l2"], A["kadar_l3vok"]),
         ("Pb", "sisa", kad(s1, "pb", 1), n(100 - m.kadar_produk(P, "L1") - 0.08, 1), "0,050", "0,030", kad(cr, "pb"), kad(lv, "pb")),
         ("Cu", "0,08", kad(s1, "cu"), kad(l1, "cu"), "0,050", "0,015", kad(cr, "cu"), kad(lv, "cu")),
         ("Zn", "0,001", kad(s1, "zn"), kad(l1, "zn"), "0,0010", "0,0010", kad(cr, "zn"), kad(lv, "zn")),
-        ("Sb", "0,20 (E: 0,05)", "tidak diukur", "tidak diukur", "0,050", "0,015", "tidak diukur",
+        ("Sb", "0,20 (E: 0,05)", "tidak diukur", "tidak diukur", "0,050", "0,015", A["sb_crude"],
          A["sb_l3vok"][:-1] + " / " + A["sb_l3v"][:-1]),
         ("Ag", "0,10", "tidak diukur", "tidak diukur", "tidak dibatasi", "masuk total", "tidak diukur", A["ag_l3v"][:-1]),
         ("Total pengotor", "–", "–", "–", "0,150", "0,1", "–", A["tot_l3vok"][:-1] + " / " + A["tot_l3v"][:-1])])
@@ -247,7 +276,8 @@ def tabel_tekno():
         ("CAPEX (US$ ribu)", *[ribu(r["capex"]) for r in h]),
         ("Modal kerja (US$ ribu)", *[ribu(r["wc"]) for r in h]),
         ("ΔPendapatan (US$ ribu/tahun)", *[ribu(r["pend"] - r["pend_0"]) for r in h]),
-        ("OPEX (US$ ribu/tahun)", *[ribu(r["opex"]) for r in h]),
+        ("OPEX tetap (US$ ribu/tahun)", *[ribu(m.opex_tetap(p, lv, S)) for p, lv in ps]),
+        ("OPEX variabel (US$ ribu/tahun)", *[ribu(r["opex"] - m.opex_tetap(p, lv, S)) for r, (p, lv) in zip(h, ps)]),
         ("ΔEBITDA (US$ ribu/tahun)", *[ribu(r["dcf"]) for r in h]),
         ("**NPV₁₀ setelah pajak (US$ juta)**", *[juta(r["npv"]) for r in h]),
         ("IRR setelah pajak", *[pct(m.irr(r["cf"]), 0) for r in h]),
@@ -335,7 +365,7 @@ def tabel_tekno():
 
 def ketidakpastian():
     sampel, rows = {}, []
-    for suf, s in (("", S), ("_real", R), ("_30", 30.0)):
+    for suf, s in (("", S), ("_real", R), ("_10", 10.0), ("_15", 15.0), ("_30", 30.0)):
         mc, best, xs, ys = m.monte_carlo(s, tetap=TETAP)
         sampel[suf] = (xs, ys, mc)
         pil = max(mc, key=lambda q: mc[q]["rata"])
@@ -346,9 +376,20 @@ def ketidakpastian():
             A.update({f"mc_{k}{suf}": juta(v["rata"]), f"mc50_{k}{suf}": juta(v["p50"]), f"mcp_{k}{suf}": pct(v["p_layak"], 0),
                       f"mcrugi_{k}{suf}": pct(1 - v["p_layak"], 0), f"mcb_{k}{suf}": pct(best[lv], 0)})
             b = "**" if A["mc_pilih" + suf] == lv else ""
-            rows.append((n(s, 1) + " t" if i == 0 else "", b + lv + b, juta(npv(P, lv, s)), juta(v["rata"]),
-                         f"{juta(v['p10'])} / {juta(v['p50'])} / {juta(v['p90'])}", pct(v["p_layak"], 0), pct(best[lv], 0)))
+            if suf != "_15":
+                rows.append((n(s, 1) + " t" if i == 0 else "", b + lv + b, juta(npv(P, lv, s)), juta(v["rata"]),
+                             f"{juta(v['p10'])} / {juta(v['p50'])} / {juta(v['p90'])}", pct(v["p_layak"], 0), pct(best[lv], 0)))
     T["mc"] = (["Skala", "Level", "NPV base", "Rata-rata", "P10 / P50 / P90", "Peluang NPV > 0", "Peluang terbaik"], rows)
+    # skala terkecil di mana rata-rata Monte Carlo L2 positif
+    lo, hi = 7.5, 15.0
+    for _ in range(6):
+        x = (lo + hi) / 2
+        mc, _, _, _ = m.monte_carlo(x, n=4000, tetap=TETAP)
+        lo, hi = (lo, x) if mc["L2"]["rata"] > 0 else (x, hi)
+    A["x_mc_l2"] = n((lo + hi) / 2, 1)
+    # p0 acak 40-55-70%: nilai membaca faktur
+    _, _, xs, ys = m.monte_carlo(S, n=10000, seb_ganti={"p0": (0.40, 0.55, 0.70)})
+    A["evppi_p0"] = ribu(m.evppi(xs["p0"], list(ys.values())))
     # peluang produk L3v lolos kimia Sn99,85; IRR dan payback L2 (P50) pada 7,5 t
     xs = sampel[""][0]
     irr, pb, lolos, N = [], [], 0, 3000
@@ -363,7 +404,7 @@ def ketidakpastian():
     lab = {"d_pay_L1": "*Payable* paduan L1", "d_pay_L2": "*Payable* *crude tin*", "s2_dt_industri": "ΔT S2 di atas kesetimbangan",
            "s2_p": "Tekanan tungku S2", "x_ag": "Kadar Ag umpan", "x_sb": "Kadar Sb umpan", "m_capex": "CAPEX",
            "s1_pulih_a": "Pemulihan pemisah *dross*", "pay_dross_sn": "Harga *dross*", "harga_sn": "Harga Sn (36–49 ribu)",
-           "s1_terbawa": "Lelehan terbawa *dross*", "w_v1": "Variasi umpan V1–Y2", "s2_pb_di_crude": "Pb di *crude tin*"}
+           "s1_terbawa": "Lelehan terbawa *dross*", "s0_snpb_ke_skim": "Logam terbawa *skim* S0", "w_v1": "Variasi umpan V1–Y2", "s2_pb_di_crude": "Pb di *crude tin*"}
     data = []
     for k, nama in lab.items():
         e = [m.evppi(sampel[suf][0][k], list(sampel[suf][1].values())) for suf in ("", "_real", "_30")]
@@ -380,7 +421,7 @@ def ketidakpastian():
         lv0 = max(mc, key=lambda q: mc[q]["rata"])
         rugi0, rugi1 = 1 - mc[lv0]["p_layak"], v["p_bangun"] * v["p_rugi"]
         A.update({"f0_nilai" + suf: ribu(v["nilai"]), "f0_bangun" + suf: pct(v["p_bangun"], 0), "f0_rugi" + suf: pct(v["p_rugi"], 0),
-                  "f0_rugi_total" + suf: pct(rugi1, 0), "f0_aturan" + suf: ribu(v["aturan"]),
+                  "f0_rugi_total" + suf: pct(rugi1, 0), "f0_paket" + suf: pct(v["p_paket"], 0), "f0_aturan" + suf: ribu(v["aturan"]),
                   "f0_sekarang" + suf: ribu(v["sekarang"]), "f0_sempurna" + suf: ribu(v["sempurna"]),
                   "rugi_sekarang" + suf: pct(rugi0, 0), "lv_sekarang" + suf: lv0})
         rows.append((n(s, 1) + " t", f"{lv0}: {ribu(mc[lv0]['rata'])}", pct(rugi0, 0), ribu(v["aturan"]), pct(v["p_bangun"], 0),
@@ -405,7 +446,8 @@ def ketidakpastian():
             A[f"p{round(x * 100)}_pilih{suf}"] = f"{lv} (US${juta(mc[lv]['rata'])} juta)" if mc[lv]["rata"] > 0 else "L0"
             A[f"p{round(x * 100)}_l0{suf}"] = pct(best["L0"], 0)
     mc, _, _, ys = m.monte_carlo(S, n=4000, tetap=TETAP, rho=0.9)
-    A["rho_pilih"], A["rho_evpi"] = max(mc, key=lambda q: mc[q]["rata"]), ribu(m.evpi(list(ys.values())))
+    pil = max(mc, key=lambda q: mc[q]["rata"])
+    A["rho_pilih"], A["rho_evpi"] = pil if mc[pil]["rata"] > 0 else "L0", ribu(m.evpi(list(ys.values())))
     tor = m.tornado("L2", S)
     T["tornado"] = (["Parameter", "Rendah", "Tinggi", "NPV L2 rendah", "NPV L2 tinggi", "Rentang (US$ juta)"],
                     [(a, m.nilai_asumsi(lo), m.nilai_asumsi(hi), juta(x), juta(y), juta(abs(y - x))) for a, lo, hi, x, y in tor[:12]])
@@ -416,8 +458,8 @@ def ketidakpastian():
 if __name__ == "__main__":
     for f in (dasar, ambang, kinetika, tabel_neraca, tabel_tekno, ketidakpastian):
         f()
-    # Uji: angka JSON = fungsi model; L2 tetap level terbaik pada base
-    assert A["npv_l2"] == juta(m.tea(m.base(), "L2", 7.5)["npv"]) and m.terbaik(P, S)[0] == "L2"
+    # Uji: angka JSON = fungsi model; bila baris ini gagal, baca ulang kalimat kesimpulan di naskah
+    assert A["npv_l2"] == juta(m.tea(m.base(), "L2", 7.5)["npv"]) and A["mc_pilih"] == "L0"     # tesis: tanpa data, tidak membangun pada 7,5 t
     minus = lambda x: re.sub(r"(?<![\w.,\d])-(?=\d)", "−", str(x))
     A = {k: minus(v) for k, v in A.items()}
     T = {k: [list(h), [[minus(c) for c in r] for r in rs]] for k, (h, rs) in T.items()}

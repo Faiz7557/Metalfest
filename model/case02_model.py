@@ -44,7 +44,7 @@ ASUMSI = {
     "inflasi": (0.025, "fraksi/tahun", "titik tengah sasaran inflasi BI 2,5±1% untuk 2026-2027 (riset putaran4)"),
     "tunda_amdal_bulan": (18, "bulan", "Lampiran L: data Fase 0 bulan 0-6, AMDAL bulan 6-18, konstruksi L1 mulai "
                           "bulan 18; dokumen AMDAL dibayar ~bulan 12"),
-    "tunda_uklupl_bulan": (9, "bulan", "Lampiran L: jalur cepat UKL-UPL, G0 di bulan 9"),
+    "tunda_uklupl_bulan": (9, "bulan", "Lampiran L: jalur cepat RKL-RPL rinci kawasan industri, G0 di bulan 9"),
     "solder_t_bulan": (7.5, "t/bulan", "brief: 300 t board x yield 2,5%"),
     # Komposisi umpan (brief, Y2 dengan flux, ICP-MS & AAS)
     "x_sn": (0.4339, "fraksi massa", "brief, Y2 dengan flux"),
@@ -104,7 +104,8 @@ ASUMSI = {
     "s0_al_keluar": (0.95, "fraksi", "asumsi; Al logam padat terbawa (kelarutan rendah)"),
     "s0_cu_keluar": (0.15, "fraksi", "asumsi; intermetalik kasar"),
     "s0_lain_keluar": (0.50, "fraksi", "asumsi"),
-    "s0_snpb_ke_skim": (0.03, "fraksi", "asumsi; logam basah terbawa skim"),
+    "s0_snpb_ke_skim": (0.06, "fraksi", "asumsi; logam basah terbawa skim, setara 0,45 kg per kg padatan sebelum sweating "
+                        "(dross S1 1,5). Rentang 0,03-0,15 di Monte Carlo; diukur di uji lab Fase 0"),
     "s0_sweating": (0.70, "fraksi", "asumsi; logam skim yang dipulihkan lewat sweating"),
     # S1 drossing (pendinginan -> Cu_{6}Sn_{5}, lalu NaOH dan S)
     "s1_cu_ke_cu6sn5": (0.966, "fraksi Cu", "CALPHAD §3c (96,6% Cu mengendap sebagai Cu_{6}Sn_{5}); sisanya ke Cu2S"),
@@ -125,7 +126,7 @@ ASUMSI = {
                  "biaya_b3); 0 = diserahkan ke pemanfaat limbah B3 berizin dengan kompensasi pay_dross_sn (base)"),
     "biaya_amdal": (650e6, "Rp", "asumsi tim: dokumen AMDAL industri kecil Rp0,3–1 miliar (perkiraan, belum ada "
                     "penawaran; diminta di langkah 0e). Dibayar setelah pra-gerbang G0a, ~12 bulan sebelum konstruksi L1"),
-    "biaya_uklupl": (150e6, "Rp", "asumsi tim: dokumen UKL-UPL + Persetujuan Teknis; belum ada penawaran (§5c)"),
+    "biaya_uklupl": (150e6, "Rp", "asumsi tim: dokumen RKL-RPL rinci + Persetujuan Teknis; belum ada penawaran (§5c)"),
     "biaya_b3": (4900, "Rp/kg dross", "pengolahan minimal Rp4.000/kg [@kemenlh2026] + angkut ~Rp900/kg (asumsi tim, belum "
                  "terverifikasi); perlu penawaran pengelola berizin. Massa dross = logam saja (reagen tidak "
                  "dihitung), jadi biaya ini batas bawah"),
@@ -200,6 +201,7 @@ ASUMSI = {
                 "keyakinan sedang-rendah); kawasan harus berizin untuk peleburan logam dan limbah B3"),
     "kontingensi": (0.20, "fraksi CAPEX", "asumsi tim; 15-25% lazim untuk estimasi Kelas 5. Hanya berlaku untuk CAPEX "
                     "rinci (capex_rinci = 1)"),
+    "m_tungku": (1.0, "x", "pengali harga FOB tungku S2 (tornado dan skenario); listing US$50 rb belum dikonfirmasi vendor"),
     "m_capex": (1.0, "x","pengali CAPEX (Monte Carlo/tornado); estimasi kelas rendah, rentang 0,5-2"),
     "eksp_capex": (0.6, "-", "aturan six-tenths untuk CAPEX S0-S1 dan S3 terhadap skala (basis 7,5 t solder/bulan). "
                    "CAPEX tungku S2 tetap: satu tungku baru jenuh jauh di atas skala REMIND (§4b)"),
@@ -219,6 +221,8 @@ ASUMSI = {
                      "distilasi (dua shift) dan utilisasi 7,4%; NPV base tetap karena kru S2 terpisah, skenario kru "
                      "bersama turun ~US$0,01 juta"),
     "s2_daya_kw": (100, "kW", "spesifikasi penjual unit Pb-Sn 5-10 t/hari [@chmm]"),
+    "s2_jam_shift": (8, "jam", "distilasi per kampanye dibatasi satu shift agar dua operator hadir penuh (PP 35/2021 [@pp35]); "
+                     "pemanasan 6 jam berjalan otomatis sebelumnya"),
     "s2_jam_panas": (6, "jam", "asumsi; pemanasan dari dingin ke suhu operasi pada daya penuh (rentang 4-10 jam)"),
     "s2_alpha": (0.13, "-", "koefisien penguapan efektif terlumpuk (permukaan + difusi cair + lapisan uap), diturunkan "
                  "dari koefisien perpindahan massa Pb terukur 2,7e-6 sampai 1,9e-5 m/s pada 1.200-1.400 K, 10 Pa "
@@ -244,15 +248,15 @@ LEVEL = {
                operator=4, supervisor=1, lab=18e3, k3=6e3, b3=9e3, var=52),
     "L2": dict(produk="Crude tin ~99% + kondensat Pb (S0-S2)", pay_sn=0.93, pay_pb=0.70, capex=320e3,
                capex_s01=120e3, capex_s2=200e3, capex_s3=0.0, ramp1=0.35,
-               operator=6, supervisor=1, lab=24e3, k3=6e3, b3=9e3, var=89),
+               operator=7, supervisor=1, lab=24e3, k3=6e3, b3=9e3, var=89),
     "L3": dict(produk="Katode Sn >=99,9% (S0-S3)", pay_sn=0.98, pay_pb=0.70, capex=620e3,
                capex_s01=120e3, capex_s2=200e3, capex_s3=300e3, ramp1=0.25,
-               operator=9, supervisor=2, lab=30e3, k3=9e3, b3=12e3, var=165),
+               operator=10, supervisor=2, lab=30e3, k3=9e3, b3=12e3, var=165),
     # L3v: sulfur pada crude tin + lintasan kedua di tungku S2 yang sama (utilisasi ~3%). capex_s3 = pompa vakum
     # tambahan untuk 0,5 Pa + kettle sulfur (asumsi tim). Payable 98% hanya bila Sb/Bi/As umpan di bawah batas §7b.
     "L3v": dict(produk="Sn >=99,85% lewat distilasi vakum dua lintasan (S0-S2 + VD2)", pay_sn=0.98, pay_pb=0.70,
                 capex=370e3, capex_s01=120e3, capex_s2=200e3, capex_s3=50e3, ramp1=0.25,
-                operator=7, supervisor=1, lab=30e3, k3=6e3, b3=9e3, var=95),
+                operator=8, supervisor=1, lab=30e3, k3=6e3, b3=9e3, var=95),
 }
 # Daftar alat (§5g), basis 7,5 t solder/bulan: (blok, alat, harga dasar US$, pengali terpasang, sumber/status).
 # Terpasang = FOB x landed (freight, asuransi, bea masuk ~5% belum terverifikasi; PPN impor dikreditkan) x faktor
@@ -263,13 +267,17 @@ CAPEX_RINCI = (
      "listing kettle Pb India US$5-15 rb (keyakinan rendah); 1,12 x 2,5"),
     ("S01", "Pengaduk kettle", 6e3, 2.8, "asumsi (harga tidak ditemukan); 1,12 x 2,5"),
     ("S01", "Pompa ingot dan cetakan", 4e3, 2.8, "asumsi (harga tidak ditemukan); 1,12 x 2,5"),
+    ("S01", "Katrol kettle, kompresor, alat sweating skim", 10e3, 1.0, "asumsi"),
     ("S01", "Komisioning dan pelatihan operator kettle", 5e3, 1.0, "asumsi"),
     ("S2", "Tungku distilasi vakum Pb-Sn 6 t/hari, 100 kW", 50e3, 3.3,
      "[@alibaba]; listing 5-10 t/hari lain US$40 rb; 1,10 x 3,0"),
+    ("S2", "Pompa Roots untuk <=1,2 Pa (tungku listing dispesifikasikan 10-30 Pa)", 20e3, 1.65,
+     "asumsi dari paket vendor US$23,6-63,7 rb, diskon pemasok Tiongkok; 1,10 x 1,5"),
+    ("S2", "Sirkuit air pendingin, UPS kontrol dan pendingin, interlock pintu", 12e3, 1.0, "asumsi"),
     ("S2", "Uji terima di pabrik vendor, komisioning, pelatihan", 15e3, 1.0, "asumsi; 2 teknisi vendor ~3 minggu"),
     ("S2", "Suku cadang awal (krusibel, elemen pemanas, seal, oli pompa)", 5e3, 1.1, "asumsi, 10% harga alat"),
     ("S2", "Tambah daya listrik dan panel ~150 kVA", 10e3, 1.0, "asumsi; perlu penawaran PLN"),
-    ("S3v", "Pompa Roots + rotary tambahan untuk 0,5 Pa", 25e3, 1.65,
+    ("S3v", "Pompa tambahan dari 1,2 ke 0,5 Pa", 12e3, 1.65,
      "vendor AS US$23,6-63,7 rb per paket, diskon pemasok Tiongkok 40-60% (asumsi); tambahan pada tungku S2, 1,10 x 1,5"),
     ("S3v", "Kettle sulfur crude tin", 12e3, 1.65, "listing kettle India; 1,10 x 1,5"),
     ("S3v", "Perpipaan vakum, cold trap", 5e3, 1.65, "asumsi"),
@@ -280,6 +288,8 @@ CAPEX_RINCI = (
     ("K3", "LEV + baghouse kettle S0-S1, ~5.000 cfm", 70e3, 1.0,
      "US$21-36/cfm terpasang (vendor AS), fabrikasi lokal ~50% (asumsi); hood 3.660 cfm (contoh OSHA)"),
     ("K3", "Ruang ganti dan cuci (higiene Pb)", 20e3, 1.0, "asumsi"),
+    ("K3", "Scrubber alkali SO2, HCl, NH3 untuk drossing", 25e3, 1.0, "vendor AS US$24 rb per 4.500 cfm, tanpa instalasi"),
+    ("K3", "Detektor gas gudang residu, eyewash, safety shower", 5e3, 1.0, "asumsi"),
     ("K3", "XRF genggam untuk sortir lot dan cek produk", 30e3, 1.0, "Niton/Evident US$25-46 rb"),
     ("K3S2", "Perluasan LEV/baghouse untuk tungku S2 dan pemanenan kondensat Pb", 40e3, 1.0, "asumsi, ~2.000 cfm"),
     ("K3S3", "Scrubber kabut asam tank house", 25e3, 1.0, "vendor AS US$24 rb per 4.500 cfm, tanpa instalasi"),
@@ -308,6 +318,8 @@ def capex_level(p, lv, s):
         bl = BLOK_LEVEL[lv]
         ikut = sum(capex_blok(b) for b in bl if b not in BLOK_TETAP)
         tetap = sum(capex_blok(b) for b in bl if b in BLOK_TETAP)
+        if "S2" in bl:
+            tetap += (p["m_tungku"] - 1) * next(fob * f_ for _, a, fob, f_, _ in CAPEX_RINCI if a.startswith("Tungku distilasi"))
         return ((ikut + pulih + spek) * f + tetap) * (1 + p["kontingensi"]) * p["m_capex"]
     return ((L["capex_s01"] + pulih + spek) * f + L["capex_s2"] + L["capex_s3"] * f) * p["m_capex"]
 
@@ -316,11 +328,8 @@ def operator_level(p, lv, s):
     return LEVEL[lv]["operator"] * (s / 7.5) ** p["eksp_operator"]
 SUMBER_LEVEL = ("payable Sn: asumsi tim, dari biaya pengolahan konsentrat Sn ~3-4% nilai logam (belum terverifikasi "
                 "ke sumber primer). Payable Pb kondensat: 70%, di atas harga lapak soft lead 52-65% LME [@metalcharts] "
-                "karena kondensat ~99% Pb lebih bersih. CAPEX L2: tungku vakum Pb-Sn 6 t/hari US$50 rb FOB [@alibaba] "
-                "menjadi US$200 rb terpasang (~4x FOB; asumsi tim untuk pompa vakum, kondensor, fondasi, listrik, dan "
-                "pemasangan) + L1; six-tenths tidak berlaku di bawah ~5 t/hari, jadi tungku dijalankan kampanye. "
-                "CAPEX L1 dan L3: asumsi tim. CAPEX di tabel ini belum termasuk pemisah dross (capex_pulih_a), "
-                "yang ditambahkan di Lampiran F. Semua CAPEX adalah estimasi kelas rendah (rentang 0,5-2x)")
+                "karena kondensat ~98% Pb lebih bersih. CAPEX per alat, kontingensi, dan sumbernya di §5g; "
+                "kelas estimasi AACE Kelas 5 (-50%/+100%)")
 
 # Komposisi V1 (PR-04 base, brief) untuk variasi umpan antar-batch
 V1 = {"sn": 0.3617, "pb": 0.4587, "al": 0.1103, "cu": 0.0462, "lain": 0.0231}
@@ -612,18 +621,21 @@ def kampanye(p, nb, n=None, lv=None):
     if lv == "L3v":
         c = nb["crude_S2"]
         m += (sum(c.values()) + c["sn"] * p["vd2_sn_overhead"] + nb["kondensat_L3v"]["pb"]) / 1000
-    jam_jalan_bulan = m / p["s2_kapasitas"] * 24
+    # Jam tungku = terbesar dari kapasitas listing dan neraca panas (energi distilasi / daya terpasang)
+    en_ = energi(p, nb)
+    kwh_bulan = (en_["S2 distilasi vakum"] + (en_["S3v distilasi vakum kedua"] if lv == "L3v" else 0.0)) / 12
+    jam_jalan_bulan = max(m / p["s2_kapasitas"] * 24, kwh_bulan / p["s2_daya_kw"])
     lembur_jam = 2 * p["faktor_lembur"] * p["upah_operator"] / p["jam_kerja_bulan"] / p["kurs"]  # 2 operator
     kru = bool(p["s2_kru_bersama"])
     c = p["s2_daya_kw"] * p["s2_jam_panas"] * p["tarif_listrik"] / p["kurs"] + kru * p["s2_jam_panas"] * lembur_jam
     nilai_bulan = nb["umpan"]["sn"] / 1000 * p["p0"] * p["harga_sn"]  # Sn yang tertahan, dinilai pada L0
     if c <= 0:                                                      # tanpa biaya start-up: ideal kontinu
-        return {"n": 0, "t_bulan": m, "jam_jalan": 0.0, "utilisasi": m / (p["s2_kapasitas"] * 30.4),
+        return {"n": 0, "t_bulan": m, "jam_jalan": 0.0, "utilisasi": jam_jalan_bulan / 729.6,
                 "kwh_mulai": 0.0, "stok_bulan": 0.0, "lembur": 0.0, "biaya": 0.0}
-    n = n or max(1, round(math.sqrt(p["wacc"] * nilai_bulan / (24 * c))))
+    n = n or max(1, round(math.sqrt(p["wacc"] * nilai_bulan / (24 * c))), math.ceil(jam_jalan_bulan / p["s2_jam_shift"]))
     lembur = kru * 12 * (n * p["s2_jam_panas"] + jam_jalan_bulan) * lembur_jam
     stok = 1 / (2 * n)                                              # stok rata-rata, bulan produksi
-    return {"n": n, "t_bulan": m, "jam_jalan": jam_jalan_bulan / n, "utilisasi": m / (p["s2_kapasitas"] * 30.4),
+    return {"n": n, "t_bulan": m, "jam_jalan": jam_jalan_bulan / n, "utilisasi": (jam_jalan_bulan + n * p["s2_jam_panas"]) / 729.6,
             "kwh_mulai": 12 * n * p["s2_daya_kw"] * p["s2_jam_panas"], "stok_bulan": stok, "lembur": lembur,
             "biaya": 12 * n * c + p["wacc"] * stok * nilai_bulan}
 
@@ -745,6 +757,25 @@ def tea(p, lv, solder_t_bulan, rec=None):
             "npv": nilai_kini(cf, p["wacc"]), "npv_sebelum_pajak": -capex + dcf * a, "payback": payback(cf),
             "opex_per_kg": opex / sn_jual_kg, "biaya_level_per_kg": (opex + capex / a) / sn_jual_kg,
             "rec_sn": rec_sn}
+
+
+def npv_bertahap(p, s, jeda=8, pesan=10):
+    """NPV jalur L1 dahulu lalu L2, dihitung bulanan dari awal konstruksi L1. L1 beroperasi bulan 5 (3 bangun + 2 SLO);
+    tungku S2 dipesan bulan `jeda` (gerbang G1) dan beroperasi `pesan` bulan kemudian. jeda = 0: paket L1+L2 dipesan bersama."""
+    a, b = tea(p, "L1", s), tea(p, "L2", s)
+    r, t2, N = (1 + p["wacc"]) ** (1 / 12) - 1, jeda + pesan, int(p["umur"]) * 12
+    pj, w = p["pajak"], a["wc"]
+    cf = [0.0] * (N + 1)
+    cf[0] -= a["capex"] + w
+    cf[jeda] -= b["capex"] - a["capex"]
+    cf[t2] -= b["wc"] - w
+    for t in range(1, N + 1):
+        e = (b["dcf"] if t > t2 else a["dcf"] if t > 5 else 0.0) / 12
+        d = (a["capex"] + (b["capex"] - a["capex"]) * (t > t2)) / p["susut_tahun"] / 12
+        cf[t] += e - pj * (e - d)
+    buku = a["capex"] * (1 - N / 12 / p["susut_tahun"]) + (b["capex"] - a["capex"]) * (1 - (N - t2) / 12 / p["susut_tahun"])
+    cf[N] += b["wc"] + pj * buku
+    return sum(c / (1 + r) ** t for t, c in enumerate(cf))
 
 
 def ambang_p0(p, lv, s, rec=None):
@@ -945,7 +976,9 @@ def kadar_produk(p, lv):
     if d is None:
         return KADAR_L3
     tot = sum(d.values()) + (pb_tambah_l1(p, nb) if lv == "L1" else 0.0)
-    sb = spek_l3v(p, nb)[0] if lv == "L3v" else 0.0     # Sb dilacak terpisah dari neraca
+    if lv == "L2":                                       # Sb umpan seluruhnya ikut crude tin; dilacak di luar neraca
+        return d["sn"] / (tot + sum(nb["umpan"].values()) * p["x_sb"]) * 100
+    sb = spek_l3v(p, nb)[0] if lv == "L3v" else 0.0
     return (d["sn"] / tot - sb) * 100
 
 
@@ -979,20 +1012,21 @@ SEBARAN = {
     "p0": (0.40, 0.55, 0.90),               # tanpa kuotasi; batas atas di atas semua ambang kelayakan (§6)
     "w_v1": (0.0, 0.0, 1.0),                 # variasi umpan V1 vs Y2
     "d_pay_L1": (-0.30, 0.0, 0.05),          # payable L1 55-90%: mencakup harga lapak solder bersih [@rockaway]
-    "d_pay_L2": (-0.05, 0.0, 0.03),
-    "d_pay_L3": (-0.05, 0.0, 0.03),
-    "d_pay_L3v": (-0.05, 0.0, 0.03),
-    # Kelas 5 (-50%/+100%) terhadap estimasi TANPA kontingensi: kontingensi 20% sudah menggeser angka deterministik
-    # ke dekat rata-rata sebaran ini (1,17x), jadi rentangnya dibagi 1,2 agar risiko yang sama tidak dihitung dua kali.
-    "m_capex": (0.5 / 1.2, 1.0 / 1.2, 2.0 / 1.2),
+    "d_pay_L2": (-0.15, 0.0, 0.03),          # 78-96%: ujung bawah = crude tin tetap berstatus limbah B3
+    "d_pay_L3": (-0.10, 0.0, 0.015),         # 88-99,5%: pasar domestik, tanpa merek LME
+    "d_pay_L3v": (-0.10, 0.0, 0.015),
+    # AACE 18R-97: rentang Kelas 5 berlaku terhadap estimasi SETELAH kontingensi pada keyakinan ~50%. Modus 0,667
+    # dipilih agar median segitiga (0,5; modus; 2,0) tepat 1,0 = estimasi base (yang sudah memuat kontingensi 20%).
+    "m_capex": (0.5, 2 / 3, 2.0),
     "m_opex": (0.8, 1.0, 1.3),
     "s1_pulih_a": (0.4, 0.8, 0.9),           # pemisah dross: angka 80-90% dari dross oksida [@us370], belum diuji
     "capex_pulih_a": (6250, 12500, 25000),   # asumsi tim, -50%/+100%
     "s1_terbawa": (0.8, 1.5, 2.8),           # dross Cu industri: US 4.678.507, US 4.033.761
     "s1_sn_per_lain": (0.0, 1.0, 2.0),
+    "s0_snpb_ke_skim": (0.03, 0.06, 0.12),
     "pay_dross_sn": (0.0, 0.11, 0.40),       # 0 = tanpa kredit; 0,11 = harga lapak; 0,40 = asumsi lama
     "s2_sn_kondensat": (0.004, 0.0073, 0.011),   # pada titik ukur 1.125 C; naik otomatis bila suhu lebih tinggi
-    "s2_p": (1.0, None, 30.0),                   # log-seragam: spesifikasi Metallo .. tungku penjual [@chmm]
+    "s2_p": (0.5, None, 10.0),                   # log-seragam: CAPEX memuat pompa untuk 1,2 Pa; ujung atas = spesifikasi penjual [@chmm]
     "s2_dt_industri": (0, 29, 323),              # kesetimbangan .. titik Metallo .. koreksi paten CN (§3b)
     "s2_pb_di_crude": (0.006, 0.01, 0.03),       # rentang Metallo 0,6-10%, dipotong 3% (potongan pen_pb)
     "s1_cu_sisa": (0.0005, 0.0016, 0.0086),      # dengan sulfur .. CALPHAD 250 C .. drossing 350 C (§3c)
@@ -1098,10 +1132,10 @@ def evppi(x, ys, bins=20):
 
 # Besaran yang diukur di Fase 0 (Lampiran L): kuotasi payable, uji lab pemisah dan lelehan terbawa, kuotasi dross,
 # penawaran CAPEX, jaminan tekanan tungku, assay. Sisanya tetap tak pasti saat keputusan.
-FASE0 = ("d_pay_L1", "d_pay_L2", "d_pay_L3", "d_pay_L3v", "s1_pulih_a", "s1_terbawa", "pay_dross_sn", "m_capex", "capex_pulih_a",
+FASE0 = ("d_pay_L1", "d_pay_L2", "d_pay_L3", "d_pay_L3v", "s0_snpb_ke_skim", "s1_pulih_a", "s1_terbawa", "pay_dross_sn", "m_capex", "capex_pulih_a",
          "s2_p", "x_ag", "x_sb", "w_v1")
 LABEL_FASE0 = {"d_pay_L1": "payable paduan", "d_pay_L2": "payable crude tin", "d_pay_L3": "payable katode", "d_pay_L3v": "payable Sn L3v",
-               "s1_pulih_a": "pemulihan pemisah dross", "s1_terbawa": "lelehan terbawa", "pay_dross_sn": "harga dross",
+               "s0_snpb_ke_skim": "logam terbawa skim S0", "s1_pulih_a": "pemulihan pemisah dross", "s1_terbawa": "lelehan terbawa", "pay_dross_sn": "harga dross",
                "m_capex": "CAPEX", "capex_pulih_a": "CAPEX pemisah dross", "s2_p": "tekanan tungku",
                "x_ag": "kadar Ag", "x_sb": "kadar Sb", "w_v1": "variasi umpan"}
 
@@ -1142,6 +1176,8 @@ TORNADO = [  # (label, kunci, rendah, tinggi)
     ("Tekanan S2 (Pa)", "s2_p", 30.0, 1.0),
     ("Geser payable paduan L1 (fraksi LME)", "d_pay_L1", -0.30, 0.05),
     ("Lelehan terbawa dross (kg/kg padatan)", "s1_terbawa", 2.8, 0.8),
+    ("Logam terbawa skim S0 (fraksi)", "s0_snpb_ke_skim", 0.15, 0.03),
+    ("Harga FOB tungku S2 (pengali)", "m_tungku", 4.0, 1.0),
     ("Sn terikat Fe/Ni (kg/kg lain)", "s1_sn_per_lain", 2.0, 0.0),
     ("Kredit Sn dross Cu_{6}Sn_{5} (fraksi LME)", "pay_dross_sn", 0.0, 0.40),
     ("ΔT S2 di atas kesetimbangan MIVM (K)", "s2_dt_industri", 323, 0),
@@ -1177,16 +1213,16 @@ def tornado(lv, s):
 def asumsi_lama(p):
     """Parameter laporan 'Analisis case' (sebelum pajak, tanpa modal kerja, p0 60%, payable Pb L2/L3 85%,
     energi lama) untuk cek konsistensi mesin TEA. Mengembalikan dict p; LEVEL dipulihkan setelah blok."""
-    simpan = {lv: LEVEL[lv]["pay_pb"] for lv in ("L2", "L3")}
+    simpan = {lv: (LEVEL[lv]["pay_pb"], LEVEL[lv]["operator"]) for lv in ("L2", "L3")}
     try:
         for lv in simpan:
-            LEVEL[lv]["pay_pb"] = 0.85
+            LEVEL[lv].update(pay_pb=0.85, operator=LEVEL[lv]["operator"] - 1)   # sebelum operator pengganti S2
         yield dict(p, pajak=0.0, modal_kerja_bulan=0.0, x_ag=0.0, p0=0.60, bpjs=0.0, pay_dross_sn=0.0,
                    s2_jam_panas=0, s2_kru_bersama=0, ramp=0, s2_dt_industri=255, s2_p=2.0, s2_kopel=0,
                    eta_vdf=0.33, v_sel=0.30, ce_er=0.92, s1_pulih_skenario=0, eksp_capex=0.0, eksp_operator=0.0)
     finally:
         for lv, v in simpan.items():
-            LEVEL[lv]["pay_pb"] = v
+            LEVEL[lv].update(pay_pb=v[0], operator=v[1])
 
 
 def cek():
@@ -1218,11 +1254,13 @@ def cek():
     assert abs(ag_sac(0.10) - 0.00268) < 5e-5
     f0, w0_, x0_ = kristalisasi_l1(q, 7.5, 0.0)      # aturan tuas tanpa cairan terbawa
     assert abs(w0_ - W_ALFA) < 1e-9 and 0.8 < f0 < 0.95 and x0_ > LEVEL["L1"]["pay_sn"]
+    # Jalur bertahap: menunda S2 mengubah NPV, dan jeda 0 dekat dengan NPV L2 tahunan
+    assert abs(npv_bertahap(q, 7.5, 0) - tea(q, "L2", 7.5)["npv"]) < 0.15e6
     # Tungku berhenti: NPV L2 turun monoton; L1 tidak terpengaruh
     assert tea(dict(q, s2_henti=0.2), "L2", 7.5)["npv"] < tea(dict(q, s2_henti=0.1), "L2", 7.5)["npv"] < tea(q, "L2", 7.5)["npv"]
     assert tea(dict(q, s2_henti=0.2), "L1", 7.5)["npv"] == tea(q, "L1", 7.5)["npv"]
-    # Tidak ada rugi fiskal tahunan pada base: pajak tidak bergantung pada perisai pajak grup
-    assert all(min(e - d for e, d in zip(t["ebitda"], t["dep"])) > 0 for t in (tea(q, lv, 7.5) for lv in ("L1", "L2")))
+    # Tidak ada rugi fiskal tahun 1-9 pada base; hanya penghapusan nilai buku tahun 10 yang dapat melebihi laba
+    assert all(min(e - d for e, d in zip(t["ebitda"][:-1], t["dep"])) > 0 for t in (tea(q, lv, 7.5) for lv in ("L1", "L2")))
     assert nq["produk_L3v"]["pb"] / mv <= LME_SPEC["pb_maks"] / 100 and nq["produk_L3v"]["cu"] / mv <= LME_SPEC["cu_maks"] / 100
     # (u) Gelombang 2: CAPEX rinci, eskalasi, kopula payable, harga impas, kinetika S2
     c2 = capex_blok("S01") + capex_blok("K3") + capex_blok("S2") + capex_blok("K3S2") + q["capex_pulih_a"]
@@ -1275,8 +1313,11 @@ def cek():
     assert 570 < e2 < 630, e2
     # (f) Kampanye S2: n hasil EOQ minimum lokal terhadap n +- 1; jam jalan x n = kebutuhan bulanan
     kp = kampanye(p, nb)
-    assert all(kp["biaya"] <= kampanye(p, nb, k)["biaya"] for k in (max(1, kp["n"] - 1), kp["n"] + 1)), kp
-    assert abs(kp["jam_jalan"] * kp["n"] - kp["t_bulan"] / p["s2_kapasitas"] * 24) < 1e-9
+    ke = kampanye(dict(p, s2_jam_shift=1e9), nb)         # tanpa batas shift: minimum EOQ
+    assert all(ke["biaya"] <= kampanye(p, nb, k)["biaya"] for k in (max(1, ke["n"] - 1), ke["n"] + 1)), ke
+    assert kp["n"] >= ke["n"] and kp["jam_jalan"] <= p["s2_jam_shift"]
+    # Jam distilasi memenuhi neraca panas: energi S2 per bulan <= daya x jam
+    assert energi(p, nb)["S2 distilasi vakum"] / 12 <= p["s2_daya_kw"] * kp["jam_jalan"] * kp["n"] + 1e-6
     # (e) Sobol/EVPI: Y = X memberi S1 ~1; dua level identik tanpa ketidakpastian memberi EVPI 0
     xx = [i / 999 for i in range(1000)]
     assert sobol1(xx, xx) > 0.99 and abs(evpi([[1.0] * 10, [1.0] * 10])) < 1e-12
@@ -1349,7 +1390,8 @@ def cek():
             qq = dict(q, p0=p0, s1_pulih_a=r, dross_b3=b3, d_pay_L1=x - LEVEL["L1"]["pay_sn"])
             assert abs(tea(qq, "L1", sk)["npv"]) < 1, (sk, p0, r, b3)
         x, r = ambang_payable_l1(q, sk), pulih_min(q, "L1", sk)
-        assert tea(dict(q, d_pay_L1=x - LEVEL["L1"]["pay_sn"], s1_pulih_a=r), "L1", sk)["npv"] < -1e4
+        if tea(q, "L1", sk)["npv"] > 3e4:     # bila base sendiri ~0, kedua ambang berimpit dengan base
+            assert tea(dict(q, d_pay_L1=x - LEVEL["L1"]["pay_sn"], s1_pulih_a=r), "L1", sk)["npv"] < -1e4
     for tk in (5.0, 20.0):
         d = selisih_l2_min(q, 7.5, tk)
         if d is not None:
@@ -1387,10 +1429,10 @@ def tabel(header, rows):
 
 
 def nilai_asumsi(v):
-    if isinstance(v, int) or float(v).is_integer():
-        return n(v)
-    s = n(v, 4) if abs(v) < 10 else n(v, 2)
-    return s.rstrip("0").rstrip(",")
+    """Nilai asumsi dengan digit secukupnya (bilangan kecil tidak dibulatkan menjadi 0)."""
+    if abs(v) >= 1000 or v == int(v):
+        return n(v, 0 if v == int(v) else 2)
+    return f"{v:.6f}".rstrip("0").rstrip(".").replace(".", ",")
 
 
 def laporan():
@@ -1410,7 +1452,7 @@ def laporan():
                    [(k, nilai_asumsi(v[0]), v[1], v[2]) for k, v in ASUMSI.items()]))
     L.append("\n" + tabel(["Level", "Produk", "Payable Sn", "Payable Pb", "CAPEX kumulatif (US$)", "Operator",
                            "Supervisor", "Lab + K3 + B3 (US$/th)", "OPEX variabel (US$/t umpan)"],
-                          [(lv, d["produk"], pct(d["pay_sn"], 0), pct(d["pay_pb"], 0), n(d["capex"]), d["operator"],
+                          [(lv, d["produk"], pct(d["pay_sn"], 0), pct(d["pay_pb"], 0), n(capex_level(p, lv, s)), d["operator"],
                             d["supervisor"], n(d["lab"] + d["k3"] + d["b3"]), n(d["var"])) for lv, d in LEVEL.items()]))
     L.append(f"\nSumber level: {SUMBER_LEVEL}.\n")
 
@@ -1459,7 +1501,7 @@ def laporan():
     nb0 = neraca(dict(p, s1_dross_pulih=0.0, s1_pulih_skenario=0), s)
     L.append(f"\nSpesifikasi LME (BS EN 610) [@lme]: Sn ≥{n(LME_SPEC['sn_min'], 2)}%, Pb ≤{n(LME_SPEC['pb_maks'], 3)}%, "
              f"Cu ≤{n(LME_SPEC['cu_maks'], 3)}%. Crude tin S2 ({pct(crude['pb'] / sum(crude.values()), 1)} Pb) "
-             f"belum memenuhi; hanya L3 yang menargetkan spesifikasi ini.\n\n"
+             f"belum memenuhi; L3, dan L3v bila assay lolos, yang menargetkan spesifikasi ini.\n\n"
              f"Kehilangan Sn terbesar ada di dross S1: tanpa pemulihan dross, Cu_{6}Sn_{5}, intermetalik Fe/Ni, oksida, dan "
              f"lelehan terbawa mengunci "
              f"{n(nb0['dross_S1']['sn'])} kg Sn/bulan ({pct(nb0['dross_S1']['sn'] / sn0)} Sn umpan). "
@@ -1519,7 +1561,7 @@ def laporan():
          f"0,0011% di Metallo VD2 [@us022]; model memakai {pct(p['vd2_pb_produk'], 2)}",
          "Cu harus dibuang dahulu (tidak menguap); Sb/Bi/As/Ag tinggal di produk", "dimodelkan, bersyarat assay (§7b)")]))
     L.append(f"\nL3v memakai tungku S2 yang sama (utilisasi ~{pct(kampanye(p, nb)['utilisasi'], 0)}), dengan pompa vakum "
-             f"tambahan untuk 0,5 Pa dan kettle sulfur (CAPEX tambahan US${n(LEVEL['L3v']['capex_s3'])}, asumsi tim). Pada "
+             f"tambahan untuk 0,5 Pa dan kettle sulfur (CAPEX tambahan US${n(capex_level(p, 'L3v', s) - capex_level(p, 'L2', s))}, asumsi tim). Pada "
              f"{n(s, 1)} t: perolehan Sn {pct(rec['L3v'][0])}, NPV US${n(tv['npv'] / 1e6, 2)} juta pada Sb base (luar "
              f"spesifikasi) dan US${n(tea(dict(p, x_sb=0.0003), 'L3v', s)['npv'] / 1e6, 2)} juta bila Sb umpan 0,03% (lolos); energi lintasan kedua "
              f"{n(energi(p, nb)['S3v distilasi vakum kedua'] / (sum(pv.values()) * 12 / 1000))} kWh/t produk. Start-up "
@@ -1697,12 +1739,12 @@ def laporan():
     t_th2 = kp["t_bulan"] * 12
     e_kont = en["S2 distilasi vakum"]
     nilai_bulan = nb["umpan"]["sn"] / 1000 * p["p0"] * p["harga_sn"]
-    jenuh = p["s2_kapasitas"] * 30.4 / kp["t_bulan"] * s
+    jenuh = s * 729.6 / (kp["jam_jalan"] * kp["n"])          # operasi kontinu, tanpa pemanasan ulang
     L.append(tabel(["Besaran", "Nilai"], [
         ("Paduan S1 ke S2", f"{n(kp['t_bulan'], 2)} t/bulan ({n(kp['t_bulan'] / 30.4 * 1000)} kg/hari)"),
         ("Kapasitas tungku (listing penjual [@alibaba])", f"{n(p['s2_kapasitas'], 0)} t/hari, {n(p['s2_daya_kw'])} kW"),
         ("Utilisasi tungku", pct(kp["utilisasi"], 1)),
-        ("Kampanye optimum (EOQ)", f"{kp['n']} kali/bulan, tungku dipanaskan dari dingin tiap kampanye"),
+        ("Kampanye (satu shift per kampanye)", f"{kp['n']} kali/bulan, tungku dipanaskan dari dingin tiap kampanye"),
         ("Durasi per kampanye", f"{n(p['s2_jam_panas'])} jam pemanasan + {n(kp['jam_jalan'], 1)} jam distilasi + pendinginan"),
         ("Energi start-up", f"{n(kp['kwh_mulai'])} kWh/th ({pct(kp['kwh_mulai'] / e_kont, 0)} dari energi distilasi)"),
         ("Energi S2 efektif (distilasi + start-up)", f"{n((e_kont + kp['kwh_mulai']) / t_th2)} kWh/t paduan "
@@ -1711,6 +1753,10 @@ def laporan():
                                           f"+US${n(kp['stok_bulan'] * nilai_bulan)}"),
         ("Biaya kampanye (start-up + modal stok)", f"US${n(kp['biaya'])}/th"),
     ]))
+    L.append(f"\nDurasi distilasi dibatasi neraca panas: {n(energi(p, nb)['S2 distilasi vakum'] / 12)} kWh/bulan pada "
+             f"{n(p['s2_daya_kw'])} kW memerlukan {n(kp['jam_jalan'] * kp['n'], 1)} jam/bulan, setara kapasitas nyata "
+             f"{n(kp['t_bulan'] / (kp['jam_jalan'] * kp['n']) * 24, 1)} t paduan/hari, di bawah klaim listing. Jumlah kampanye dinaikkan "
+             f"dari optimum EOQ agar distilasi selesai dalam satu shift {n(p['s2_jam_shift'])} jam.\n")
     tahan = 0.3 * p["s2_daya_kw"] * 720
     L.append(f"\nMenahan tungku tetap panas di antara kampanye lebih boros: daya tahan ~{n(0.3 * p['s2_daya_kw'])} kW (asumsi 30% × {n(p['s2_daya_kw'])} kW) "
              f"× 720 jam ≈ {n(tahan)} kWh/bulan ({n(tahan * 12 / kp['kwh_mulai'], 0)}× energi start-up). "
@@ -1736,7 +1782,7 @@ def laporan():
         k2 = kampanye(p, neraca(p, sk))
         rows.append((n(sk, 1), pct(k2["utilisasi"], 1), k2["n"], n(k2["jam_jalan"], 1)))
     L.append(tabel(["t solder/bulan", "Utilisasi tungku", "Kampanye/bulan", "Jam distilasi/kampanye"], rows))
-    L.append(f"\nTungku 6 t/hari baru jenuh pada ~{n(jenuh)} t solder/bulan. Kapasitas menganggur >90% pada skala "
+    L.append(f"\nTungku itu baru jenuh pada ~{n(jenuh)} t solder/bulan. Kapasitas menganggur >90% pada skala "
              f"REMIND adalah peluang: jasa toll refining solder/dross untuk recycler dan pabrik solder lain tanpa "
              f"CAPEX tambahan untuk S2 (belum dihitung sebagai pendapatan).\n")
 
@@ -1841,8 +1887,8 @@ def laporan():
     L.append(f"\nSetelah pajak: PPh {pct(p['pajak'], 0)}, susut garis lurus {p['susut_tahun']} tahun (nilai buku sisa "
              f"dibebankan di tahun {p['umur']}), modal kerja "
              f"{n(p['modal_kerja_bulan'], 0)} bulan pendapatan L0 (keluar tahun 0, pulih tahun {p['umur']}). "
-             "Pada base tidak ada tahun dengan rugi fiskal (ΔEBITDA tahun 1 masih di atas susut), jadi hasil tidak bergantung "
-             "pada perisai pajak grup. "
+             "Pada base tidak ada rugi fiskal di tahun 1–9 (ΔEBITDA tahun 1 masih di atas susut). Di tahun 10, penghapusan "
+             "nilai buku dapat melebihi laba L2; manfaat pajaknya kecil karena didiskonto sepuluh tahun. "
              "Semua NPV di §6–§10 adalah NPV setelah pajak.\n")
     pb3 = dict(p, dross_b3=1)
     rows = []
@@ -1943,7 +1989,7 @@ def laporan():
         rows.append((n(sk, 1), *[n(harga_impas(p, sk, b, a)) if harga_impas(p, sk, b, a) else "–"
                                  for b, a in (("L1", None), ("L2", None), ("L3v", None), ("L3", None),
                                               ("L2", "L1"), ("L3v", "L2"), ("L3", "L2"))]))
-    L.append(tabel(["Skala (t/bulan)", "NPV L1 = 0", "NPV L2 = 0", "NPV L3v = 0", "NPV L3 = 0", "L2 = L1",
+    L.append(tabel(["Skala (t/bulan)", "NPV L1 = 0", "NPV L2 = 0", "NPV L3v = 0 (Sb base, luar spesifikasi)", "NPV L3 = 0", "L2 = L1",
                     "L3v = L2", "L3 = L2"], rows))
     L.append(f"\nHarga Sn LME (US$/t) di mana NPV atau selisih NPV menjadi nol; parameter lain base (p0 "
              f"{pct(p['p0'], 0)}, harga Pb tetap). Base memakai US${n(p['harga_sn'])}/t. Karena L0 juga dibayar "
@@ -2006,25 +2052,18 @@ def laporan():
                  "K3S3": "K3 S3"}
     L.append(tabel(["Blok", "Alat", "Harga dasar (US$)", "Pengali", "Terpasang (US$)", "Sumber / status"],
                    [(nama_blok[b], a, n(fob), n(f, 2), n(fob * f), sb) for b, a, fob, f, sb in CAPEX_RINCI]))
-    p0c = dict(p, capex_rinci=0)
     rows = []
     for lv in LEVEL:
-        r1, r0 = tea(p, lv, s), tea(p0c, lv, s)
         k3 = sum(capex_blok(b) for b in BLOK_LEVEL[lv] if b.startswith("K3"))
-        rows.append((lv, n(capex_level(p0c, lv, s) / 1e3), n(capex_level(p, lv, s) / 1e3), n(k3 / 1e3),
-                     n(LUAS_M2[lv] * p["sewa_m2"] * 12 / p["kurs"] / 1e3, 1), n(r0["npv"] / 1e6, 2),
-                     n(r1["npv"] / 1e6, 2), n(tea(p0c, lv, S_REAL)["npv"] / 1e6, 2),
+        rows.append((lv, n(capex_level(p, lv, s) / 1e3), n(k3 / 1e3), pct(p["kontingensi"], 0),
+                     n(LUAS_M2[lv] * p["sewa_m2"] * 12 / p["kurs"] / 1e3, 1), n(tea(p, lv, s)["npv"] / 1e6, 2),
                      n(tea(p, lv, S_REAL)["npv"] / 1e6, 2)))
-    L.append("\n" + tabel(["Level", "CAPEX angka bulat (US$ rb)", "CAPEX rinci (US$ rb)", "di antaranya K3",
-                           "Sewa bangunan (US$ rb/th)", f"NPV bulat pada {n(s, 1)} t", f"NPV rinci pada {n(s, 1)} t",
-                           f"NPV bulat pada {n(S_REAL, 1)} t", f"NPV rinci pada {n(S_REAL, 1)} t"], rows))
+    L.append("\n" + tabel(["Level", "CAPEX total (US$ rb)", "di antaranya K3", "Kontingensi (sudah termasuk)",
+                           "Sewa bangunan (US$ rb/th)", f"NPV pada {n(s, 1)} t", f"NPV pada {n(S_REAL, 1)} t"], rows))
     L.append(f"\nCAPEX termasuk pemisah dross (US${n(p['capex_pulih_a'])}) dan, untuk L1, langkah spesifikasi "
              f"(US${n(p['capex_spek_l1'])}). Pengali alat = landed 1,10–1,12 × instalasi 2,5–3,0 tanpa bangunan, "
-             "karena bangunan disewa (OPEX). Faktor Lang penuh (3,6–4,8) sudah memuat bangunan, jadi angka bulat "
-             "lama (tungku S2 4× FOB) berisiko menghitung bangunan dua kali bila bangunan juga disewa. Kekurangan "
-             "material angka bulat adalah K3 dan lingkungan (LEV, baghouse, scrubber, fasilitas higiene Pb), yang "
-             "merupakan syarat izin. Harga alat dari listing dan katalog, bukan kuotasi: AACE Kelas 5 (−50%/+100%), "
-             "sama dengan rentang m_capex di Monte Carlo. Kelas 4 baru sah setelah kuotasi vendor dan layout. "
+             "karena bangunan disewa (OPEX). Harga alat dari listing dan katalog, bukan kuotasi: AACE Kelas 5 "
+             "(−50%/+100% terhadap estimasi yang sudah memuat kontingensi). Kelas 4 baru sah setelah kuotasi vendor dan layout. "
              f"OPEX yang belum punya harga (krusibel tungku, oli pompa vakum ber-Pb sebagai limbah B3, APD, uji "
              f"emisi) dianggap tercakup biaya rawat {pct(p['rawat'], 0)} CAPEX/tahun dan anggaran K3 per level. "
              "Pemantauan Pb darah ~Rp100 rb/sampel, kecil terhadap anggaran K3.\n")
@@ -2054,12 +2093,12 @@ def laporan():
              "pertama, bukan formalitas.\n")
 
     L.append("## 5i. Pengaruh pos konservatif, tingkat diskonto, dan kebutuhan kas\n")
-    baru = {"S01": 5e3, "S2": 30.5e3, "S3": 10e3}          # baris komisioning, suku cadang, daya listrik
+    baru = {"S01": 15e3, "S2": 75.5e3, "S3": 10e3, "K3": 30e3}   # pos pendamping: pompa, utilitas, komisioning, scrubber
     lama = {lv: 1 - sum(v for b, v in baru.items() if b in BLOK_LEVEL[lv])
             / (capex_level(dict(p, kontingensi=0.0), lv, s)) for lv in LEVEL}
     langkah = [("Tanpa pos pendamping, Sb umpan 0,03%", lambda lv: dict(p, kontingensi=0.0, modal_kerja_bulan=1.0, l1_sn_target=0,
                                                             x_sb=0.0003, m_capex=lama[lv])),
-               ("+ komisioning, suku cadang, daya listrik", lambda lv: dict(p, kontingensi=0.0, modal_kerja_bulan=1.0,
+               ("+ pos pendamping (pompa, utilitas, komisioning, scrubber)", lambda lv: dict(p, kontingensi=0.0, modal_kerja_bulan=1.0,
                                                                           l1_sn_target=0, x_sb=0.0003)),
                ("+ kontingensi 20%", lambda lv: dict(p, modal_kerja_bulan=1.0, l1_sn_target=0, x_sb=0.0003)),
                ("+ modal kerja 2 bulan", lambda lv: dict(p, l1_sn_target=0, x_sb=0.0003)),
@@ -2072,8 +2111,14 @@ def laporan():
     L.append(tabel(["Tingkat diskonto", *[f"NPV {lv} pada {n(s, 1)} t" for lv in LEVEL], f"NPV L1 pada {n(S_REAL, 1)} t"],
                    [(pct(w_, 0), *[n(tea(dict(p, wacc=w_), lv, s)["npv"] / 1e6, 2) for lv in LEVEL],
                      n(tea(dict(p, wacc=w_), "L1", S_REAL)["npv"] / 1e6, 2)) for w_ in (0.12, 0.15, 0.20)]))
+    L.append("\n**Urutan pembangunan** (perhitungan bulanan dari awal konstruksi L1):\n")
+    L.append(tabel(["Jalur", f"NPV pada {n(s, 1)} t (US$ juta)", "NPV pada 15 t (US$ juta)"],
+                   [(nama, n(npv_bertahap(p, s, j_) / 1e6, 2), n(npv_bertahap(p, 15.0, j_) / 1e6, 2)) for nama, j_ in
+                    (("Paket: L1 dan tungku S2 dipesan bersama", 0), ("Bertahap: S2 dipesan bulan ke-8", 8),
+                     ("Bertahap: S2 dipesan bulan ke-20", 20))]))
+    L.append("\nTungku S2 beroperasi 10 bulan setelah dipesan (fabrikasi, pengiriman, pemasangan, komisioning, SLO; asumsi).\n")
     L.append("\n**Kebutuhan kas sampai operasi** (US$ ribu):\n")
-    f0, amd = 131e6 / p["kurs"], p["biaya_amdal"] / p["kurs"]
+    f0, amd = 161e6 / p["kurs"], p["biaya_amdal"] / p["kurs"]
     rows = []
     for lv in ("L1", "L2"):
         r_ = tea(p, lv, s)
@@ -2262,7 +2307,7 @@ def laporan():
         L.append(f"\nPeluang tidak ada level layak (L0 terbaik): {pct(best['L0'], 0)}. Keputusan menurut rata-rata NPV: "
                  f"{lv_r if rata[lv_r] > 0 else 'L0 (tidak ada level dengan rata-rata positif)'}. p0 dipatok pada nilai "
                  "base karena REMIND membacanya dari faktur (kepekaan di §9.4); payable paduan 55–90%, jadi tidak pernah "
-                 "di bawah p0. Sebaran input lain: segitiga, kecuali tekanan S2 (log-seragam 1–30 Pa), saling bebas.\n")
+                 "di bawah p0. Sebaran input lain: segitiga, kecuali tekanan S2 (log-seragam 0,5–10 Pa), saling bebas.\n")
 
     L.append("## 9.4 Kepekaan terhadap p0 (4.000 iterasi per baris)\n")
     rows = []
@@ -2279,7 +2324,7 @@ def laporan():
     L.append(tabel(["p0", f"Keputusan rata-rata pada {n(S_REAL, 1)} t (US$ juta)", f"Peluang L0 pada {n(S_REAL, 1)} t",
                     f"EVPI pada {n(S_REAL, 1)} t (US$ rb)", f"Keputusan rata-rata pada {n(s, 1)} t (US$ juta)",
                     f"Peluang L0 pada {n(s, 1)} t", f"EVPI pada {n(s, 1)} t (US$ rb)"], rows))
-    L.append("\nBaris terakhir memakai sebaran p0 segitiga 40–55–90% seperti versi sebelumnya. Hasilnya mencerminkan "
+    L.append("\nBaris terakhir memakai sebaran p0 segitiga 40–55–90%. Hasilnya mencerminkan "
              "pilihan sebaran itu, bukan ketidakpastian yang dihadapi REMIND, dan sebagian iterasinya membayar solder "
              "kasar lebih tinggi daripada paduan bersih.\n")
 
@@ -2315,7 +2360,7 @@ def laporan():
              "dipilih level dengan NPV tertinggi bila positif. Peluang rugi sisa berasal dari besaran yang tidak diukur "
              "(harga Sn, OPEX, Sn di kondensat, dan lainnya). Nilai data Fase 0 adalah batas atas biaya Fase 0 yang masih "
              "menguntungkan. Jalur paket = NPV L1 < 0 tetapi level lain positif, sehingga L1 dan L2 (atau L3) "
-             "diajukan sekaligus (Gambar 3, Lampiran L.1). Nilai data adalah batas atas, karena Fase 0 dianggap mengukur "
+             "diajukan sekaligus (Gambar 6.3, Lampiran L.1). Nilai data adalah batas atas, karena Fase 0 dianggap mengukur "
              "tanpa galat: pemulihan dari uji lab 50–100 kg disamakan dengan skala penuh, dan penawaran CAPEX dengan biaya "
              "akhir. Karena itu peluang rugi sisa adalah batas bawah.\n")
 

@@ -1,5 +1,7 @@
 # Kerangka 5 Pertanyaan: Tulang Punggung Full Paper Case 02
 
+> **Arsip gelombang 1–2.** Angka di dokumen ini memakai basis lama (NPV L2 US$0,59 juta). Angka yang berlaku ada di `model/angka_fp.json`; tesis yang berlaku ada di `TESIS_DAN_STRUKTUR.md`.
+
 *Status 16 Desember 2026. Angka dari model gelombang 2 (`model/output_case02.md`, skala brief 7,5 t solder/bulan, p0 = 55%, CAPEX rinci termasuk K3), kecuali disebut lain. Gelombang 1 memasukkan S-01 sampai S-04 (`audit/AUDIT_SUBSTANSI_DAN_PETA_BREAKDOWN.md` §9); gelombang 2 memasukkan D1–D6, C2, B4 (§10). Tanda **[TM2]** = masih menunggu data REMIND atau kuotasi.*
 
 **Aturan pakai.** Setiap bab, tabel, gambar, dan paket kerja harus menjawab minimal satu dari lima pertanyaan di bawah. Pekerjaan yang tidak menjawab satu pun ditunda atau dibuang. Setiap bab Full Paper dibuka dengan satu kalimat yang menyatakan pertanyaan mana yang dijawabnya.

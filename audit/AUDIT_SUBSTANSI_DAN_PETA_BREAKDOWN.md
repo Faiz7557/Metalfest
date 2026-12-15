@@ -417,3 +417,82 @@ Sesi dihentikan dekat batas kuota yang ditetapkan tim, jadi **perbaikan temuan b
 2. Model: skenario Sb dan Ag dari data (M-02, M-03), anggaran pengotor per unsur (M-04), pos CAPEX terlewat dan kontingensi (P-07), kepekaan WACC dan tanpa perisai pajak grup (P-09), ketersediaan tungku (P-06).
 3. Riset: peta pembeli dan tata niaga timah (P-01), status B3 produk dan PP 28/2025 (P-02, P-08), anggaran Fase 0 bawah-ke-atas (P-03).
 4. Gambar: Ellingham, harga impas terhadap sebaran historis, diagram alir dengan VD2 dan cabang L1; bangun ulang peta keputusan, pohon keputusan, peta jalan.
+
+---
+
+## 12. Hasil gelombang 3b (16 Desember 2026): temuan §11 dan lima juri baru
+
+Keputusan tim lewat pilihan ganda: basis konservatif sebagai angka utama; L2 utama dan L3v opsi bersyarat; PDF, DOCX, dan lampiran lengkap; bahasa formal tanpa em dash dan dirapikan; lima juri simulasi; commit dan push. Riset regulasi dan pasar: `audit/putaran6/riset_regulasi_pasar.md`. Hasil: `paper/output/fullpaper/`.
+
+**Keputusan yang diambil orkestrator dan perlu dikonfirmasi tim.** Setelah temuan lima juri masuk model, tesis "L2 layak pada 7,5 t" tidak bertahan. Pertanyaan pilihan tesis ditutup tanpa jawaban, jadi naskah memakai opsi yang direkomendasikan: *crude tin* adalah target kemurnian, dan REMIND tidak membangun pada 7,5 t sebelum Fase 0.
+
+### 12.1 Pergeseran angka (7,5 t/bulan, p0 55%)
+
+| Besaran | Gelombang 2–3 | Setelah §11 | Setelah lima juri |
+|---|---|---|---|
+| CAPEX L2 (US$ ribu) | 408 | 532 | 634 |
+| NPV L1 / L2 kasus dasar (US$ juta) | 0,47 / 0,59 | 0,35 / 0,40 | 0,25 / 0,22 |
+| Rata-rata Monte Carlo L2 (US$ juta) | 0,25 | 0,16 | −0,19 |
+| Peluang NPV L2 > 0 | 81% | 72% | 32% |
+| Silang L1–L2 (t/bulan) | 5,3 | 6,6 | 8,0 |
+| Skala agar rata-rata L2 positif (t/bulan) | – | – | ~9,4 |
+| Harapan NPV setelah Fase 0 (US$ ribu) | 331 | 253 | 116 |
+
+### 12.2 Status temuan §11
+
+| ID | Status | Penanganan |
+|---|---|---|
+| M-01 | Selesai | Klaim "dasar termodinamika" dihapus dari naskah dan model; Rayleigh, kinetika, dan batas gelembung VD2 ditampilkan (Bab 3.5–3.6) |
+| P-01 | Sebagian | Tabel calon pembeli dan larangan ekspor Permendag 6/2026 dari teks asli; kuotasi tetap belum ada |
+| P-02 | Selesai di naskah | Status B3 menjadi gerbang G0s; Pasal 107 dan 109 Permen LHK 6/2021; perlu konfirmasi KLH |
+| P-04, P-05, M-08 | Selesai | Kasus dasar selalu disandingkan dengan Monte Carlo; peluang memakai satu penyebut |
+| M-02 | Selesai | Rasio Sn/Pb tidak lagi dipakai sebagai bukti; skenario SAC305 0–10% |
+| M-03 | Selesai | Base Sb 0,125% |
+| M-04 | Selesai | Tabel spesifikasi per unsur; sebutan "kimia Sn99,85" |
+| M-05 | Selesai | Hipotesis hulu diturunkan; bukti tandingan Sn/Pb PCB TV 0,76–1,34 |
+| M-06 | Selesai | Harris dikoreksi; kristalisasi ke Sn60Pb40 dihitung; elektrolit non-sulfat dibahas |
+| M-07, M-09 | Selesai | Pb 1% dinyatakan optimistis; waktu distilasi berupa rentang |
+| P-03 | Selesai | Tabel Fase 0 dengan pelaksana dan biaya Rp73–161 juta |
+| P-06 | Selesai | Skenario tungku berhenti; suku cadang dan uji terima masuk CAPEX |
+| P-07 | Selesai | Kontingensi, komisioning, daya, modal kerja 2 bulan |
+| P-08 | Selesai | PP 28/2025 dan Permen LHK 4/2021 dibaca; jalur dasar AMDAL, jalur cepat RKL-RPL rinci kawasan industri |
+| P-09 | Selesai | Kebutuhan kas, diskonto 15–20% |
+| M-10 sampai M-15, P-10 sampai P-13 | Selesai | Di Bab 3–8 |
+
+### 12.3 Lima juri baru (`audit/putaran6/juri_*.md`)
+
+Skor naskah sebelum perbaikan 12.3: REMIND 80,6; metalurgi 80,0; akademisi 79,6; praktisi 79,1; lingkungan 78,5 (rata-rata 79,6; gelombang 3: 69 dan 71). **Naskah setelah perbaikan belum dinilai ulang.**
+
+| Temuan | Status | Penanganan |
+|---|---|---|
+| AK-01 (Kritis), RM-01, AK-09, PR-02: L1 disarankan padahal rata-ratanya negatif; jalur paket terlewat | Selesai | Rekomendasi L1 dicabut; jalur paket dan NPV bertahap (`npv_bertahap`) dihitung |
+| AK-02: rentang CAPEX terhadap estimasi setelah kontingensi | Selesai | Segitiga 0,5; 0,667; 2 (median 1) |
+| AK-03: sebaran *payable* L2 terlalu sempit | Selesai | 78–96%; L3 dan L3v 88–99,5% |
+| AK-04: p0 dipatok | Selesai | EVPPI p0 US$82 ribu; semua peluang disebut bersyarat p0 |
+| AK-05, MT-04: tabel validasi sirkular | Selesai | Tabel 4.6 memisahkan masukan dari uji |
+| AK-06, RM-02: harga Sn | Selesai | Penurunan ke median lima tahun; rezim historis di kesimpulan |
+| AK-07, RM-04, PR-08: target 6.000 t | Selesai | Ditulis sebagai kumulatif akhir 2025 |
+| AK-08: CAPEX lama di lampiran | Selesai | Tabel A memakai CAPEX rinci |
+| RM-03: umpan V1, satu sampel | Selesai | Bab 2.1 dan 2.6 |
+| RM-05, PR-04: alat terlewat | Selesai | Pompa 1,2 Pa, pendingin, UPS, *scrubber*, detektor, katrol |
+| RM-06, PR-06: uji tungku 2×2 tidak dianggarkan | Selesai | Tabel 6.4, Lampiran L langkah 0f |
+| RM-07: OPEX tetap dan variabel | Selesai | Tabel 5.2 |
+| RM-08: tungku kecil dan jasa *toll* | Sebagian | Ongkos jasa impas dihitung; harga tungku kecil belum diperoleh |
+| MT-01: Al terlarut | Sebagian | Dibahas dan masuk assay; belum dimodelkan |
+| MT-02: logam terbawa *skim* S0 | Selesai | Base 6%, sebaran 3–12% |
+| MT-03, PR-01: neraca panas dan kru | Selesai | Jam distilasi dibatasi 100 kW; 5 kampanye per bulan dalam satu *shift*; satu operator pengganti |
+| MT-05: *crystallizer* bertahap | Sebagian | Alasan penolakan dilunakkan; tidak dimodelkan |
+| PR-03: jadwal S2 | Selesai | 10 bulan dari pesan sampai operasi |
+| PR-05: harga tungku | Selesai | Uji 2× dan 3× |
+| PR-07: batas sistem dan lokasi | Sebagian | Bangunan sewa dinyatakan; angkutan antarlokasi belum dihitung |
+| LK-01: Pasal 107 karena Pb ditambahkan | Selesai di naskah | Perlu konfirmasi KLH |
+| LK-02, LK-03, LK-04: air *scrubber*, dioksin, NH₃, emisi Pb | Selesai | Bab 4.6, 7.3–7.5, Lampiran K |
+
+### 12.4 Masih terbuka
+
+1. Konfirmasi tim atas tesis (lihat atas).
+2. Jawaban TM2 dan data REMIND: p0, tonase, total analisis, beda V1 dan Y2.
+3. Kuotasi *payable* dan tungku, termasuk tungku yang lebih kecil dari 6 t/hari.
+4. Konfirmasi KLH tentang status produk dan Pasal 107 atau 109; kode limbah solder kasar.
+5. Teks asli AACE 18R-97, PP 22/2021, ASTM B339, dan metadata `jsdewes` serta `us845`.
+6. Penilaian ulang naskah oleh juri setelah perbaikan 12.3.
