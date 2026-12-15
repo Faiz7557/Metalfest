@@ -309,6 +309,48 @@ def pohon_keputusan(p):
     return tab_a, tab_b
 
 
+SKALA_KURVA = (m.S_REAL, 7.5, 15.0, 30.0)
+SKALA_WARNA = ("#b9c4d0", "#7d8da0", "#4a5d73", "#1f2f44")   # ordinal terang -> gelap = skala kecil -> besar
+
+
+def kurva_kemurnian(p):
+    """Gambar 5e: NPV terhadap kadar Sn produk per skala. Sumbu x = pengotor (100 - %Sn), log, dibalik."""
+    kk = m.kurva_kemurnian(p, SKALA_KURVA)
+    jalur = [r for r in kk if "luar" not in r[0] and r[1] != "L0"]   # titik pada spesifikasi, urut kemurnian
+    luar = [r for r in kk if "luar" in r[0]]
+    jalur.sort(key=lambda r: r[2])
+    fig, ax = plt.subplots(figsize=(3.2, 2.7), layout="constrained")
+    ax.axhline(0, color=TEKS2, lw=0.6)
+    ax.text(100 - jalur[0][2], -0.12, "L0 = jual solder kasar (NPV 0)", fontsize=6, color=TEKS2, va="top")
+    for sk, c in zip(SKALA_KURVA, SKALA_WARNA):
+        xs = [100 - r[2] for r in jalur]
+        ys = [r[3][sk] / 1e6 for r in jalur]
+        ax.plot(xs, ys, "-", color=c, lw=1.1, zorder=1)
+        best = max(jalur, key=lambda r: r[3][sk])
+        ax.plot(100 - best[2], best[3][sk] / 1e6, "o", ms=7, mfc="none", mec=c, mew=1.2, zorder=3)
+        ax.text(xs[-1] * 0.8, ys[-1], f"{angka(sk, 'g')} t", fontsize=6.5, va="center", color=c)
+        for r in jalur:
+            ax.plot(100 - r[2], r[3][sk] / 1e6, "o", ms=3.2, color=LEVEL_WARNA[r[1]], mec="#ffffff", mew=0.4,
+                    zorder=2)
+        for r in luar:
+            ax.plot(100 - r[2], r[3][sk] / 1e6, "x", ms=3.5, color=c, mew=0.9, zorder=2)
+    top = SKALA_KURVA[-1]
+    for r in jalur:
+        if r[1] != "L2" or "base" in r[0]:
+            ax.annotate(r[1], (100 - r[2], r[3][top] / 1e6), xytext=(0, 5), textcoords="offset points",
+                        ha="center", fontsize=6.5, weight="bold")
+    ax.set_xscale("log")
+    ax.invert_xaxis()
+    tik = (50, 90, 99, 99.9)
+    ax.set_xticks([100 - t for t in tik], [angka(t, "g") for t in tik])
+    ax.set_xlabel("Kadar Sn produk (%)")
+    ax.set_ylabel("NPV setelah pajak (US$ juta)")
+    _gaya(ax, "NPV terhadap kemurnian produk per skala", koma="y")
+    fig.savefig(OUT / "kurva_kemurnian.png", dpi=300)
+    plt.close(fig)
+    return kk
+
+
 ABU, ABU2 = "#9a9a9a", "#cfcfcf"
 
 
@@ -610,6 +652,9 @@ if __name__ == "__main__":
     assert angka(ag * 100, ".3f") + "%" == js["ag_ambang"]
     nilai_data(js)
     z, skala, p0s = peta_keputusan(p)
+    kk = kurva_kemurnian(p)
+    assert all(abs(r[3][7.5] - m.tea(dict(p, **d), r[1], 7.5)["npv"]) < 1e-6
+               for r, (_, _, d) in zip(kk[1:], m.TITIK_KEMURNIAN))
     # self-check: neraca tertutup; sel peta di dekat base sama dengan terbaik() langsung
     keluar = sum(sum(nb[k].values()) for k in ("skim_S0", "dross_S1", "kondensat_S2", "katoda_S3", "slime_S3"))
     assert abs(keluar - sum(nb["umpan"].values())) < 1e-6

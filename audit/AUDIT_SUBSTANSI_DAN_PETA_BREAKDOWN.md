@@ -282,7 +282,7 @@ Prioritas: **P1** = dapat mengubah kesimpulan atau skor besar, kerjakan dahulu; 
 | Gelombang | Waktu | Isi | Ketergantungan |
 |---|---|---|---|
 | 1 | 16–31 Des (sambil menunggu pengumuman) | A1/C4 parameter non-logam; B1+B2 spesifikasi dan matriks pengotor (termasuk Zn dan sulfur); riset B3 *crystallizer*; argumen A2; daftar pertanyaan TM2 | Murah, tidak menunggu data REMIND |
-| 2 | 1–12 Jan | Jawaban TM2 masuk; D1/D2 rincian CAPEX-OPEX; C2 kinetika S2; B4 opsi dross; D3/D5; jalankan ulang model; D6 kurva kemurnian; peta keputusan baru | D6 butuh B1, B3, A1. D1 butuh B3 (daftar alat) |
+| 2 | 1–12 Jan (dikerjakan 16 Des kecuali TM2, §10) | Jawaban TM2 masuk; D1/D2 rincian CAPEX-OPEX; C2 kinetika S2; B4 opsi dross; D3/D5; jalankan ulang model; D6 kurva kemurnian; peta keputusan baru | D6 butuh B1, B3, A1. D1 butuh B3 (daftar alat) |
 | 3 | 13–25 Jan | F1–F3 tesis dan struktur; tulis Full Paper; satu ronde juri simulasi (metalurgi + praktisi REMIND) | Semua di atas |
 
 ---
@@ -345,4 +345,75 @@ Batas model yang sudah diketahui:
 - Bi dan As belum dimodelkan.
 - Jam tungku tambahan untuk VD2 belum masuk perhitungan kampanye.
 
+---
+
+## 10. Hasil gelombang 2 (16 Desember 2026)
+
+Dikerjakan lebih awal dari jadwal (rencana 1–12 Jan) tanpa jawaban TM2; butir yang menunggu REMIND ditandai. Riset: `audit/putaran4/riset_capex_opex.md`, `riset_kinetika_s2.md`, `riset_dross_harga.md`. Model: `model/case02_model.py` (self-check lolos, uji baru (u)), bagian baru di `model/output_case02.md` §4c, §5c–§5g, §7b, §9.7, §9.8. Gambar baru: `EA/lampiran/gambar/kurva_kemurnian.png`.
+
+| Paket | Yang dikerjakan | Hasil (7,5 t, p0 55%, kecuali disebut) |
+|---|---|---|
+| D1 CAPEX rinci | Daftar alat per blok (FOB × landed × instalasi tanpa bangunan) + baris K3; parameter `capex_rinci` (base 1) | Angka bulat lama S0–S2 masuk rentang bersumber; S3 tampak tinggi (FOB alat ~US$60 rb). **CAPEX K3 tidak ada di model lama**: LEV + baghouse, ruang ganti, XRF, scrubber = US$120–185 rb per level. CAPEX L1/L2/L3/L3v: 142/332/632/382 → 212/408/630/477 rb. AACE Kelas 5 (−50%/+100%), sama dengan rentang `m_capex` |
+| D2 OPEX | Sewa bangunan 400–800 m² (Rp42.500/m²/bulan) | US$11–22 rb/th. Krusibel, oli vakum, APD, uji emisi tidak berharga di sumber; dianggap masuk rawat 5% + anggaran K3 |
+| D1+D2 akibat | Jalankan ulang | NPV L1/L2/L3/L3v: 0,59/0,73/0,42/0,82 → **0,47/0,59/0,33/0,66 juta**. Urutan level tetap. Skala minimum L1 2,3 → 3,2 t; silang L1–L2 4,8 → 5,3 t; L3v > L2 2,4 → 4,5 t. Pada 4,4 t L1 terbaik (0,13), L2 dan L3v 0,08 |
+| C2 kinetika S2 | Hertz-Knudsen-Langmuir + integrasi batch (`fluks_pb`, `jam_distilasi`); α 0,13 dari koefisien perpindahan massa Zhao 2017; jam VD2 masuk kampanye | Laju turun ~49× dari 52% ke 1% Pb. Pada luas 9 m² (turunan ~1,5 m² per t/hari, bukan data vendor): S2 3,7 jam dan VD2 0,9 jam per kampanye, di bawah 7,3 jam kapasitas listing. Jadi kapasitas tungku masuk akal bila tray bertingkat; luas dan jam per siklus termal dimintakan ke vendor. Bukti umur krusibel hanya dari operasi kontinu: operasi per kampanye adalah risiko belum berbukti |
+| C2 unsur minor | Partisi S2 dari tabel Metallo VD1 | Bi 1–5% tinggal di crude tin (ikut Pb), As 20–60%, Sb 60–85% (model tetap 100%). Batas umpan agar L3v lolos LME: Sb 0,10%, Bi 0,21%, **As 0,017%**. Bi bukan kendala; As menjadi assay yang menentukan bersama Sb dan Ag |
+| B4 opsi dross | Pohon opsi §5f, ΔNPV L2 sebagai batas CAPEX yang dibenarkan | Tanpa pemisah: −0,43 juta. Pemisahan kristal lebih baik (terbawa 1,0/0,5 kg/kg): +71/+141 rb. Na₂S: +88 rb. Dross ke smelter Sn pada payable 25/40%: +165/+341 rb. Hulu, Cu umpan −25/−50%: +222/+444 rb tanpa CAPEX. Angka sentrifugal, payable smelter, dan efek suhu tungku pada Cu **tidak ditemukan**, jadi semua opsi kecuali a dan b adalah asumsi uji |
+| D3 basis finansial | Parameter `eskalasi`, `inflasi` (2,5%, sasaran BI); `npv_bulan0` jalur AMDAL dan UKL-UPL; §5c | Base (harga datar, WACC 12% nominal) konservatif: basis riil konsisten (WACC 9,3%) NPV L2 0,74, nominal dengan eskalasi 0,72. Dilihat dari bulan 0 termasuk dokumen: AMDAL 0,46, UKL-UPL 0,53. Urutan level tidak berubah di semua basis |
+| D5 harga Sn | Harga impas §5d; Monte Carlo harga jangka panjang §9.8; payable berkorelasi §9.7 | Harga impas pada 7,5 t: L1 19,0 rb, L2 22,2 rb, L3v 22,5 rb; **L2 > L1 hanya di atas US$28,8 rb**, L3v > L2 di atas 25,1 rb. Pada 4,4 t L1 butuh ≥30,7 rb. Sebaran historis 2016–2025 (median 23 rb): **L0 terbaik menurut rata-rata pada kedua skala** (peluang L0 67% pada 7,5 t). Rezim 2021–2026: L2 0,14 juta. Korelasi payable ρ 0,9 hampir tidak mengubah keputusan (L2 tetap; EVPI 113 → 96 rb) |
+| D6 kurva kemurnian | `kurva_kemurnian()`, tabel §5e, Gambar kurva_kemurnian | Optimum: 4,4 t L1 (47,8% Sn); 7,5–30 t L3v (99,87% Sn) bila lolos LME; bila tidak, kurva turun ke crude tin 98,6% (L2). Menurunkan Pb crude di bawah 1% tidak menambah nilai tanpa kuotasi yang membayarnya. Elektrorefining selalu di bawah L3v |
+| Peta keputusan | §8 dijalankan ulang | Pada p0 55%: L1 dari ~5 t ke bawah, L3v dari 7,5 t ke atas; L0 di 2,5 t. Monte Carlo 7,5 t tetap memilih **L2** (rata-rata 0,25 juta; L3v terbaik hanya di 10% iterasi karena syarat assay) |
+
+**Akibat terhadap tesis Full Paper**
+1. Jawaban kemurnian bersyarat tiga: skala, assay (Ag, Sb, As), dan harga Sn. Rute S0–S2 adalah inti yang kuat; lintasan kedua (L3v) ditambahkan bila assay lolos; elektrorefining hanya bila Ag ≥0,088%.
+2. Risiko terbesar yang belum dibahas EA adalah harga Sn. Proyek layak pada rezim harga sejak 2021, tidak pada rata-rata 2016–2025. Full Paper perlu menyatakan harga impas (L2 ~22 rb, L2 > L1 ~29 rb) sebagai gerbang, sama seperti p0.
+3. Tuas termurah setelah pemisah dross ada di hulu (Cu umpan lebih rendah) dan di pembeli dross (smelter Sn). Keduanya tanpa CAPEX dan menunggu data REMIND (TM2 pertanyaan 1, 4, 6).
+
+**Masih terbuka untuk gelombang 3 atau setelah TM2**
+- Jawaban TM2 (§7): komposisi tak ternormalisasi, Zn terpisah, dross tungku pembongkar, tonase board TV, faktur p0.
+- Kuotasi: tungku (luas tray, tekanan, jam per siklus), payable dross smelter Sn, biaya dokumen lingkungan.
+- Kriteria AMDAL vs UKL-UPL dan efek PP 28/2025 belum dibaca.
+- Biaya UKL-UPL Rp0,15 miliar dan semua alat bertanda "asumsi" di §5g.
+- Harga Sn 2026 dari IMF/FRED (~51 rb Jan–Okt) lebih tinggi dari harga brief (40,8 rb, 24 Nov 2026); model tetap memakai brief.
+
 **Catatan EA.** `paper/script/content.py` masih berisi teks EA. Angka di `model/angka_naskah.json` sudah berubah (L3v ikut level), jadi build EA sekarang tidak lagi mereproduksi PDF yang dikumpulkan. Versi EA yang dikumpulkan tetap ada di commit 6efb0db.
+
+---
+
+## 11. Hasil gelombang 3 (16 Desember 2026)
+
+Dikerjakan lebih awal dari jadwal (rencana 13–25 Jan), tanpa jawaban TM2:
+- F1–F3: `fullpaper/TESIS_DAN_STRUKTUR.md`. Keputusan tim: tesis memimpin dengan rute dan kemurnian (L2 inti, L3v bersyarat assay), gerbang sebagai pengaman; draf Markdown per bab.
+- Draf Full Paper 8 bab: `fullpaper/naskah/00–08_*.md`, ~10.700 kata. Gerbang harga Sn (Gh) dan gerbang VD2 (G2v) ditambahkan.
+- Satu ronde juri simulasi: `audit/putaran5/juri_g3_metalurgi.md` (skor perkiraan 69/100), `audit/putaran5/juri_g3_praktisi.md` (~71/100).
+
+Sesi dihentikan dekat batas kuota yang ditetapkan tim, jadi **perbaikan temuan belum dikerjakan**.
+
+**Temuan Kritis dan Mayor** (ringkasan; rincian dan bukti di laporan juri). Kolom cek: diperiksa orkestrator terhadap `model/output_case02.md`.
+
+| ID | Tingkat | Lokasi | Temuan | Cek |
+|---|---|---|---|---|
+| M-01 | Kritis | 03 §3.5–3.6; model §3b | Kalimat "dasar termodinamika mengapa LME tidak tercapai dalam satu lintasan" bertentangan dengan L3v. Tabel suhu gelembung bukan batas bagi penguapan batch ke vakum (Rayleigh, β ~10⁴). Kendala satu lintasan adalah penguapan Sn dan waktu, bukan kesetimbangan | Benar; kalimat yang sama ada di teks model §3b |
+| P-01 | Kritis | 04 §4.4, 05 §5.1, §5.8 | Tidak ada peta pembeli dan tata niaga di Indonesia untuk paduan, *crude tin*, dan Sn tanpa merek. *Payable* 85/93/98% diturunkan dari biaya olah konsentrat. Risiko Permendag 5 dan 6/2026 hanya ada di model | Benar |
+| P-02 | Kritis | 07 §7.2–7.3 | Status limbah B3 produk hanya disebut sambil lalu; bila produk tetap B3, pembeli menyempit dan *payable* jatuh | Benar |
+| P-04, P-05, M-08 | Mayor | 00, 05 §5.3, 06, 08 | Angka utama deterministik, padahal Monte Carlo berbeda. Pada 4,4 t L0 terbaik 61%. Pada 7,5 t rata-rata L3 0,16 > L3v 0,14. Pada 30 t L3 terbaik 65%. Klaim "elektrorefining selalu di bawah L3v" hanya berlaku deterministik. "77% ke 14%" memakai penyebut berbeda | Benar (§9.1–§9.3, §9.6) |
+| M-02 | Mayor | 02 §2.6, 03 §3.6 | Inferensi Ag sirkular: rasio Sn/Pb dipakai sekaligus untuk hipotesis hulu dan untuk menyingkirkan SAC; 10% SAC sudah memberi Ag ~0,3% | Belum dicek |
+| M-03 | Mayor | 03 Tabel 3.5, abstrak | Base Sb 0,03% bertentangan dengan satu-satunya data (0,125%), di atas batas L3v 0,10% | Benar; base dari ISO kelas E, data dari solder bak *wave*, bukan *board* TV |
+| M-04 | Mayor | 03 §3.6, 04 Tabel 4.3 | Anggaran pengotor tidak per unsur (Ag 0,055%, Fe, Ni+Co, S, Zn, Cd); produk tanpa merek LME tetapi dibayar 98% | Belum dicek |
+| M-05 | Mayor | 02 §2.4–2.5, 08 | Hipotesis oksidasi selektif Sn bertentangan dengan Zn yang masih tersisa di solder; nilainya masuk kesimpulan | Belum dicek |
+| M-06 | Mayor | 03 Tabel 3.1 | Kristalisasi ke eutektik ~Sn63Pb37 (produk solder) terlewat; mekanisme Harris salah; elektrolit fluosilikat atau MSA tidak dibahas | Belum dicek |
+| M-07 | Mayor | 03 §3.5, 04 Tabel 4.6 | Pb 1% diambil dari ujung terbaik rentang industri 0,6–10% lalu disebut validasi | Benar (§11 model menyebut "batas bawah") |
+| M-09 | Mayor | 03 §3.5 | α 0,13 dan luas 9 m² berasal dari abstrak dan turunan, tetapi 3,7 jam disajikan sebagai hasil | Benar |
+| P-03 | Mayor | 06 §6.5, 08 §8.2 | Fase 0 tanpa pelaksana dan tanpa biaya bawah-ke-atas (US$38–80 rb adalah nilai informasi, bukan anggaran); kirim sampel B3 ke vendor luar negeri terhalang aturan | Benar |
+| P-06 | Mayor | 03 §3.5, 04 §4.5 | Satu tungku vendor Tiongkok tanpa faktor ketersediaan, suku cadang, rencana saat tungku mati | Benar |
+| P-07 | Mayor | 05 §5.1 | CAPEX terlewat: bea impor, tambah daya PLN, komisioning, kontingensi, assay wasit; modal kerja 1 bulan | Belum dicek |
+| P-08 | Mayor | 07 §7.3 | PP 28/2025, daftar wajib AMDAL, KBLI, lokasi belum dipetakan; UKL-UPL 9 bulan menopang klaim "masuk jendela REMIND" | Benar (sudah tercatat terbuka di §10) |
+| P-09 | Mayor | 01 §1.1, 05 | Kas L2 ~US$0,6 juta ≈ 45% dana US$1,3 juta tidak dibahas; WACC 12% rendah untuk perusahaan rintisan; perisai pajak grup | Benar |
+
+**Catatan orkestrator (di luar juri):** lokasi "Kabupaten Tangerang, Banten" di 01 §1.1 disimpulkan dari UMK dan faktor emisi model, perlu dicek ke brief. Kalimat "*dross* solder terutama oksida timah" di 02 §2.4 belum bersitasi. Lima kunci pustaka baru (`zhao2017`, `aacere`, `imffred`, `metals2022`, `janaf`) belum ada di `PUSTAKA`.
+
+**Urutan perbaikan yang disarankan (gelombang 3b)**
+1. Teks saja: M-01 (juga teks model §3b), P-04/P-05/M-08 (angka utama menyandingkan deterministik dan rata-rata Monte Carlo), M-07, M-09, M-06.
+2. Model: skenario Sb dan Ag dari data (M-02, M-03), anggaran pengotor per unsur (M-04), pos CAPEX terlewat dan kontingensi (P-07), kepekaan WACC dan tanpa perisai pajak grup (P-09), ketersediaan tungku (P-06).
+3. Riset: peta pembeli dan tata niaga timah (P-01), status B3 produk dan PP 28/2025 (P-02, P-08), anggaran Fase 0 bawah-ke-atas (P-03).
+4. Gambar: Ellingham, harga impas terhadap sebaran historis, diagram alir dengan VD2 dan cabang L1; bangun ulang peta keputusan, pohon keputusan, peta jalan.
