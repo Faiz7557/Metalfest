@@ -1,16 +1,18 @@
-<!-- Draf Full Paper gelombang 3, 16 Des 2026. Angka dari model/output_case02.md (7,5 t, p0 55%). [TM2] = menunggu data REMIND. -->
-
-# Distilasi Vakum Bertahap untuk Pemurnian Timah dari Solder Kasar Board TV: Crude Tin 98,6% pada 7,5 t/Bulan dan Kelas LME Bersyarat Assay
-
-Faiz Iqbal I'tishom¹, Nathanael Orlando Situmorang², Khairunnisa Keisha Anjani¹
-
-¹Teknologi Sains Data, Fakultas Teknologi Maju dan Multidisiplin, Universitas Airlangga
-²Teknik Sipil, Fakultas Teknik, Universitas Gadjah Mada
-
-Tim IRIS x GMBB
+# Distilasi Vakum untuk Pemurnian Timah dari Solder Kasar Board TV: Crude Tin 98,6% pada Skala 7,5 t/Bulan dan Syarat Membangunnya
 
 ## ABSTRAK
 
-PT Daur Material Indonesia (REMIND) menjual solder kasar hasil pembongkaran *board* TV apa adanya. Sn menyumbang 96% nilai Sn+Pb, tetapi solder itu hanya mengandung 43,4% Sn, bercampur 40,1% Pb, 9,9% Al, dan 4,6% Cu, sehingga pembeli diperkirakan membayar sekitar 55% nilai Sn terkandung. Data brief menunjukkan bahwa fluks menaikkan logam terukur ~15% tanpa mengubah rasio Sn/Pb (1,10 menjadi 1,08): Sn dan Pb larut sempurna dalam satu fasa cair, sehingga pemisahan memerlukan fasa kedua. Kajian ini membandingkan empat level produk terhadap kondisi sekarang (L0) dengan CALPHAD, *molecular interaction volume model* (MIVM), kinetika Hertz-Knudsen-Langmuir, tekno-ekonomi setelah pajak, serta Monte Carlo dengan nilai informasi. Rute yang diusulkan terdiri atas *liquation* (S0), *drossing* Cu₆Sn₅ dekat 250 °C dengan pemisah *dross* (S1), dan distilasi vakum pada 982 °C dan 1,2 Pa (S2). Pada 7,5 t solder/bulan, rute ini menghasilkan *crude tin* 98,6% Sn dengan perolehan 79,8% dan menjual 94% Pb umpan sebagai kondensat; nilai kini bersih (NPV) setelah pajak US$0,59 juta (IRR 33%, CAPEX US$408 ribu termasuk K3). Bila kadar Ag, Sb, dan As umpan rendah, lintasan vakum kedua pada 1.049 °C dan 0,5 Pa di tungku yang sama mencapai kelas LME 99,88% Sn tanpa elektrolit (NPV US$0,66 juta). Elektrorefining baru unggul bila Ag umpan ≥0,088% atau skala ≥46 t/bulan. Kesimpulan ini bersyarat: proyek layak selama harga Sn di atas ~US$22 ribu/t dan *payable* solder kasar sekarang di bawah ~64%. Pada laju historis REMIND (~4,4 t/bulan), paduan Sn-Pb (L1) menjadi pilihan terbaik, dan uji Fase 0 senilai paling banyak US$38–80 ribu menurunkan peluang rugi investasi dari 77% menjadi 14%.
+PT Daur Material Indonesia (REMIND) menjual solder kasar dari pembongkaran *board* TV apa adanya. Sn menyumbang 96% nilai Sn+Pb, tetapi kadarnya hanya 43,4%, bercampur 40,1% Pb, 9,9% Al, dan 4,6% Cu. Kajian ini menjawab sampai kemurnian berapa Sn itu layak dimurnikan. Data brief menunjukkan bahwa fluks menaikkan logam terukur sekitar 15% tanpa mengubah rasio Sn/Pb (1,10 menjadi 1,08), karena Sn dan Pb larut sempurna dalam satu fasa cair; pemisahan memerlukan fasa kedua. Rute yang diusulkan ialah *liquation*, *drossing* Cu₆Sn₅ dekat 250 °C dengan pemisah *dross*, dan distilasi vakum pada 982 °C dan 1,2 Pa. Pada 7,5 t solder/bulan, rute ini menghasilkan *crude tin* {=kadar_l2}% Sn dengan perolehan {=rec_l2} dan mengeluarkan {=pb_kondensat_pct} Pb umpan sebagai kondensat jual. Kasus dasar memberi nilai kini bersih (NPV) setelah pajak US${=npv_l2} juta dan IRR {=irr_l2}; di bawah ketidakpastian, rata-rata NPV turun ke US${=mc_l2} juta dengan peluang positif {=mcp_l2}. Elektrorefining dan lintasan vakum kedua belum layak, kecuali assay Ag, Sb, dan As membuktikan sebaliknya. Di bawah {=x12} t/bulan, paduan S-Pb55Sn45 mengungguli *crude tin*. Permendag 6/2026 melarang ekspor kedua produk itu, sehingga pembeli domestik dan status limbah B3 menentukan kelayakan sama kuatnya dengan teknologi. Rekomendasinya ialah Fase 0 senilai US${=f0_biaya_lo}–{=f0_biaya_hi} ribu sebelum investasi apa pun, yang menurunkan peluang rugi dari {=rugi_sekarang} menjadi {=f0_rugi_total}.
 
-**Kata kunci:** *crude tin*, distilasi vakum, MIVM, nilai informasi, solder Sn-Pb
+**Kata kunci:** *crude tin*; distilasi vakum; MIVM; nilai informasi; solder Sn-Pb
+
+Tabel 1 merangkum jawabannya.
+
+**Tabel 1.** Jawaban ringkas bagi pengambil keputusan.
+
+| Pertanyaan | Jawaban |
+|---|---|
+| Sampai kemurnian berapa? | *Crude tin* {=kadar_l2}% Sn (L2) pada skala ≥{=x12} t solder/bulan; paduan S-Pb55Sn45 (L1) pada {=x_l1}–{=x12} t; di bawah {=x_l1} t tetap menjual solder kasar |
+| Berapa nilainya pada 7,5 t? | Kasus dasar: NPV US${=npv_l2} juta, IRR {=irr_l2}, *payback* {=pb_l2} tahun. Monte Carlo: median US${=mc50_l2} juta, {=irr50_l2}, {=pb50_l2} tahun |
+| Apa syaratnya? | Solder kasar sekarang dibayar di bawah ~{=ambang_l2} nilai Sn; harga Sn di atas ~US${=h_l2} ribu/t; pembeli domestik berizin membayar *crude tin* ≥{=paymin_l2} nilai Sn |
+| Apa langkah pertama? | Fase 0 selama 6 bulan, US${=f0_biaya_lo}–{=f0_biaya_hi} ribu; nilai datanya US${=f0_nilai} ribu pada 7,5 t |

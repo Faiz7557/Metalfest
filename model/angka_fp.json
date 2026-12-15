@@ -1,0 +1,1862 @@
+{
+ "angka": {
+  "npv_l1": "0,35",
+  "npv_l2": "0,40",
+  "npv_l3v": "0,21",
+  "npv_l3": "0,09",
+  "npv_l3vok": "0,46",
+  "npv_l1_real": "0,05",
+  "npv_l2_real": "−0,07",
+  "npv_l3v_real": "−0,23",
+  "npv_l3_real": "−0,36",
+  "npv_l3vok_real": "−0,09",
+  "npv_l1_15": "1,13",
+  "npv_l2_15": "1,60",
+  "npv_l3v_15": "1,34",
+  "npv_l3_15": "1,27",
+  "npv_l3vok_15": "1,83",
+  "npv_l1_30": "2,76",
+  "npv_l2_30": "4,08",
+  "npv_l3v_30": "3,69",
+  "npv_l3_30": "3,80",
+  "npv_l3vok_30": "4,67",
+  "irr_l1": "28%",
+  "pb_l1": "3,5",
+  "capex_l1": "261",
+  "opex_l1": "95",
+  "ebitda_l1": "169",
+  "ambang_l1": "60,3%",
+  "porsi_l1": "72%",
+  "irr_l2": "23%",
+  "pb_l2": "4,1",
+  "capex_l2": "532",
+  "opex_l2": "132",
+  "ebitda_l2": "249",
+  "ambang_l2": "61,2%",
+  "porsi_l2": "79%",
+  "irr_l3v": "17%",
+  "pb_l3v": "4,9",
+  "capex_l3v": "615",
+  "opex_l3v": "148",
+  "ebitda_l3v": "224",
+  "ambang_l3v": "58,4%",
+  "porsi_l3v": "78%",
+  "irr_l3": "14%",
+  "pb_l3": "5,7",
+  "capex_l3": "811",
+  "opex_l3": "196",
+  "ebitda_l3": "237",
+  "ambang_l3": "56,4%",
+  "porsi_l3": "82%",
+  "irr_l3vok": "23%",
+  "pb_l3vok": "4,1",
+  "capex_l3vok": "615",
+  "opex_l3vok": "148",
+  "ebitda_l3vok": "287",
+  "ambang_l3vok": "62,2%",
+  "porsi_l3vok": "82%",
+  "lompat_15": "0,47",
+  "wc": "158",
+  "capex_l3v_tambah": "83",
+  "capex_s3_tambah": "280",
+  "rec_l1": "78,9%",
+  "k3_l1": "120",
+  "rec_l2": "79,8%",
+  "k3_l2": "160",
+  "rec_l3v": "79,1%",
+  "k3_l3v": "160",
+  "rec_l3": "77,8%",
+  "k3_l3": "185",
+  "sn_umpan": "3.253",
+  "sn_umpan_th": "39,0",
+  "nilai_sn_th": "1,59",
+  "nilai_tertinggal": "0,72",
+  "dross_sn": "608",
+  "dross_pct": "18,7%",
+  "dross_sn_tanpa": "880",
+  "dross_sn_mentah": "1.153",
+  "dross_pct_mentah": "35,4%",
+  "npv_l2_tanpa": "−0,03",
+  "m_skim_s0": "890",
+  "sn_skim_s0": "29",
+  "m_dross_s1": "1.102",
+  "sn_dross_s1": "608",
+  "m_paduan_s1": "5.507",
+  "sn_paduan_s1": "2.616",
+  "m_dross_l1": "141",
+  "sn_dross_l1": "51",
+  "m_paduan_l1": "5.366",
+  "sn_paduan_l1": "2.566",
+  "m_kondensat_s2": "2.875",
+  "sn_kondensat_s2": "21",
+  "m_crude_s2": "2.632",
+  "sn_crude_s2": "2.596",
+  "m_dross_l3v": "32",
+  "sn_dross_l3v": "24",
+  "m_kondensat_l3v": "25",
+  "sn_kondensat_l3v": "0",
+  "m_produk_l3v": "2.575",
+  "sn_produk_l3v": "2.572",
+  "m_slime_s3": "101",
+  "sn_slime_s3": "65",
+  "m_katoda_s3": "2.531",
+  "sn_katoda_s3": "2.531",
+  "kadar_s1": "47,5",
+  "kadar_l1asli": "47,8",
+  "kadar_l1": "45,0",
+  "kadar_l2": "98,6",
+  "kadar_l3v": "99,82",
+  "kadar_l3vok": "99,87",
+  "pb_tambah": "335",
+  "pb_tambah_usd": "2.875",
+  "pb_kondensat_pct": "94%",
+  "overhead_sn": "164",
+  "reagen_l1": "3.110",
+  "so2_l1": "11",
+  "sb_l3v": "0,062%",
+  "tot_l3v": "0,177%",
+  "sb_l3vok": "0,015%",
+  "tot_l3vok": "0,130%",
+  "ag_l3v": "0,055%",
+  "npv_l1_tanpa_spek_real": "0,11",
+  "npv_l2_pb3": "0,30",
+  "t_10pa": "1.146",
+  "pb_10pa": "1,00%",
+  "npv_l2_10pa": "0,39",
+  "t_30pa": "1.200",
+  "pb_30pa": "1,67%",
+  "npv_l2_30pa": "0,34",
+  "npv_l2_10pa_982": "0,02",
+  "x_l1": "3,8",
+  "x_l2": "4,9",
+  "x12": "6,6",
+  "x13": "12,5",
+  "x23": "68",
+  "x2v": "5,1",
+  "x12_board": "265",
+  "ag": "0,104%",
+  "h_l1": "23,4",
+  "h_l2": "27,5",
+  "h_l3": "38,2",
+  "h_l2l1": "35,9",
+  "h_l3v": "27,7",
+  "selisih": "7,0",
+  "ag_real": "0,150%",
+  "h_l1_real": "36,4",
+  "h_l2_real": "44,9",
+  "h_l3_real": "59,5",
+  "h_l2l1_real": "62,1",
+  "h_l3v_real": "45,2",
+  "selisih_real": "12,3",
+  "ag_15": "0,065%",
+  "h_l1_15": "12,9",
+  "h_l2_15": "14,4",
+  "h_l3_15": "21,5",
+  "h_l2l1_15": "17,3",
+  "h_l3v_15": "14,5",
+  "selisih_15": "3,3",
+  "ag_30": "0,039%",
+  "h_l1_30": "6,7",
+  "h_l2_30": "7,1",
+  "h_l3_30": "11,9",
+  "h_l2l1_30": "7,9",
+  "h_l3v_30": "7,2",
+  "selisih_30": "1,4",
+  "paymin_l1": "78,1%",
+  "paymin_l1_real": "83,3%",
+  "ruang_l1": "6,9",
+  "paymin_l2": "85,0%",
+  "paymin_l2_real": "95,5%",
+  "ruang_l2": "8,0",
+  "paymin_l3v": "88,7%",
+  "paymin_l3v_real": "di atas 99,5%",
+  "ruang_l3v": "9,3",
+  "paymin_l3": "96,2%",
+  "paymin_l3_real": "di atas 99,5%",
+  "ruang_l3": "1,8",
+  "npv_l2_pay90": "0,25",
+  "npv_l2_pay88": "0,15",
+  "npv_l2_pay85": "0,00",
+  "gab_pay": "83,3%",
+  "gab_pulih": "71%",
+  "gab_npv": "−0,05",
+  "pulih_min_l2": "44%",
+  "npv0_l2_amdal": "0,31",
+  "npv0_l2_cepat": "0,36",
+  "npv_l2_w15": "0,26",
+  "npv_l2_w20": "0,08",
+  "f0_biaya_lo": "3",
+  "f0_biaya_hi": "7",
+  "amdal_usd": "36",
+  "kas_l1": "450",
+  "kas_pct_l1": "35%",
+  "kas_l2": "733",
+  "kas_pct_l2": "56%",
+  "ag_sac0": "0,02%",
+  "ag_sac2": "0,07%",
+  "ag_sac5": "0,14%",
+  "ag_sac10": "0,27%",
+  "npv_l2_henti6mg": "0,35",
+  "npv_l2_henti80": "0,31",
+  "jam_pesimis_1": "21,9",
+  "jam_pesimis_lme": "33,3",
+  "jam_pesimis_vd2": "5,5",
+  "jam_dasar_1": "3,7",
+  "jam_dasar_lme": "5,7",
+  "jam_dasar_vd2": "0,9",
+  "jam_optimis_1": "0,6",
+  "jam_optimis_lme": "1,0",
+  "jam_optimis_vd2": "0,2",
+  "rayleigh_sn": "0,03%",
+  "pb_gelembung_vd2": "0,10%",
+  "jam_listing": "7,3",
+  "n_kampanye": "3",
+  "utilisasi": "3,0%",
+  "jam_kampanye": "13",
+  "kwh_mulai": "21.600",
+  "sn_kampanye": "872",
+  "paduan_hari": "181",
+  "jenuh": "248",
+  "paduan_6mg": "7,6",
+  "kejar_6mg": "1,3",
+  "e_s2": "592",
+  "e_s2k": "919",
+  "kwh_l1": "12.285",
+  "kwht_l1": "399",
+  "sirkular_l1": "85,7%",
+  "kwh_l2": "73.016",
+  "kwht_l2": "2.344",
+  "sirkular_l2": "86,6%",
+  "kwh_l3v": "84.390",
+  "kwht_l3v": "2.735",
+  "sirkular_l3v": "86,6%",
+  "kwh_l3": "78.959",
+  "kwht_l3": "2.600",
+  "sirkular_l3": "85,6%",
+  "listrik_usd": "4.454",
+  "listrik_pct": "0,4%",
+  "tutup": "7.500",
+  "sb_maks": "0,10%",
+  "bi_maks": "0,21%",
+  "as_maks": "0,017%",
+  "ag_maks": "0,03%",
+  "d_ter05": "141",
+  "d_dross_25": "165",
+  "d_dross_40": "341",
+  "d_dross_b3": "−144",
+  "d_cu25": "222",
+  "d_cu50": "445",
+  "npv_l2_nl20": "0,12",
+  "eut_pay0": "90,2%",
+  "eut_pay3": "96,2%",
+  "mc_pilih": "L2",
+  "mc_l0": "19%",
+  "evpi": "124",
+  "mc_l1": "−0,13",
+  "mc50_l1": "−0,10",
+  "mcp_l1": "41%",
+  "mcrugi_l1": "59%",
+  "mcb_l1": "16%",
+  "mc_l2": "0,16",
+  "mc50_l2": "0,18",
+  "mcp_l2": "72%",
+  "mcrugi_l2": "28%",
+  "mcb_l2": "43%",
+  "mc_l3v": "0,02",
+  "mc50_l3v": "0,03",
+  "mcp_l3v": "55%",
+  "mcrugi_l3v": "45%",
+  "mcb_l3v": "5%",
+  "mc_l3": "0,05",
+  "mc50_l3": "0,06",
+  "mcp_l3": "56%",
+  "mcrugi_l3": "44%",
+  "mcb_l3": "17%",
+  "mc_pilih_real": "L0",
+  "mc_l0_real": "73%",
+  "evpi_real": "28",
+  "mc_l1_real": "−0,24",
+  "mc50_l1_real": "−0,22",
+  "mcp_l1_real": "18%",
+  "mcrugi_l1_real": "82%",
+  "mcb_l1_real": "15%",
+  "mc_l2_real": "−0,22",
+  "mc50_l2_real": "−0,20",
+  "mcp_l2_real": "15%",
+  "mcrugi_l2_real": "85%",
+  "mcb_l2_real": "10%",
+  "mc_l3v_real": "−0,34",
+  "mc50_l3v_real": "−0,33",
+  "mcp_l3v_real": "4%",
+  "mcrugi_l3v_real": "96%",
+  "mcb_l3v_real": "0%",
+  "mc_l3_real": "−0,38",
+  "mc50_l3_real": "−0,37",
+  "mcp_l3_real": "6%",
+  "mcrugi_l3_real": "94%",
+  "mcb_l3_real": "2%",
+  "mc_pilih_30": "L3",
+  "mc_l0_30": "0%",
+  "evpi_30": "138",
+  "mc_l1_30": "0,84",
+  "mc50_l1_30": "0,97",
+  "mcp_l1_30": "70%",
+  "mcrugi_l1_30": "30%",
+  "mcb_l1_30": "0%",
+  "mc_l2_30": "3,11",
+  "mc50_l2_30": "3,22",
+  "mcp_l2_30": "98%",
+  "mcrugi_l2_30": "2%",
+  "mcb_l2_30": "25%",
+  "mc_l3v_30": "2,94",
+  "mc50_l3v_30": "2,96",
+  "mcp_l3v_30": "100%",
+  "mcrugi_l3v_30": "0%",
+  "mcb_l3v_30": "8%",
+  "mc_l3_30": "3,66",
+  "mc50_l3_30": "3,67",
+  "mcp_l3_30": "100%",
+  "mcrugi_l3_30": "0%",
+  "mcb_l3_30": "67%",
+  "p_lolos": "2%",
+  "irr50_l2": "17%",
+  "pb50_l2": "4,9",
+  "evppi_d_pay_l1": "32",
+  "evppi_d_pay_l1_real": "6",
+  "evppi_d_pay_l2": "4",
+  "evppi_d_pay_l2_real": "0",
+  "evppi_s2_dt_industri": "18",
+  "evppi_s2_dt_industri_real": "0",
+  "evppi_s2_p": "7",
+  "evppi_s2_p_real": "0",
+  "evppi_x_ag": "15",
+  "evppi_x_ag_real": "0",
+  "evppi_x_sb": "0",
+  "evppi_x_sb_real": "0",
+  "evppi_m_capex": "18",
+  "evppi_m_capex_real": "1",
+  "evppi_s1_pulih_a": "7",
+  "evppi_s1_pulih_a_real": "0",
+  "evppi_pay_dross_sn": "3",
+  "evppi_pay_dross_sn_real": "0",
+  "evppi_harga_sn": "0",
+  "evppi_harga_sn_real": "0",
+  "evppi_s1_terbawa": "1",
+  "evppi_s1_terbawa_real": "0",
+  "evppi_w_v1": "0",
+  "evppi_w_v1_real": "0",
+  "evppi_s2_pb_di_crude": "0",
+  "evppi_s2_pb_di_crude_real": "0",
+  "f0_nilai": "98",
+  "f0_bangun": "81%",
+  "f0_rugi": "8%",
+  "f0_rugi_total": "6%",
+  "f0_aturan": "253",
+  "f0_sekarang": "155",
+  "f0_sempurna": "280",
+  "rugi_sekarang": "28%",
+  "lv_sekarang": "L2",
+  "f0_nilai_real": "23",
+  "f0_bangun_real": "26%",
+  "f0_rugi_real": "17%",
+  "f0_rugi_total_real": "4%",
+  "f0_aturan_real": "23",
+  "f0_sekarang_real": "0",
+  "f0_sempurna_real": "28",
+  "rugi_sekarang_real": "85%",
+  "lv_sekarang_real": "L2",
+  "rz0_pilih": "L2, 0,16",
+  "rz0_l0": "19%",
+  "rz0_pilih_real": "L0",
+  "rz0_l0_real": "73%",
+  "rz1_pilih": "L0",
+  "rz1_l0": "76%",
+  "rz1_pilih_real": "L0",
+  "rz1_l0_real": "99%",
+  "rz2_pilih": "L2, 0,05",
+  "rz2_l0": "33%",
+  "rz2_pilih_real": "L0",
+  "rz2_l0_real": "82%",
+  "p40_pilih": "L2 (US$1,10 juta)",
+  "p40_l0": "0%",
+  "p40_pilih_real": "L2 (US$0,34 juta)",
+  "p40_l0_real": "2%",
+  "p45_pilih": "L2 (US$0,79 juta)",
+  "p45_l0": "0%",
+  "p45_pilih_real": "L2 (US$0,15 juta)",
+  "p45_l0_real": "11%",
+  "p50_pilih": "L2 (US$0,47 juta)",
+  "p50_l0": "3%",
+  "p50_pilih_real": "L0",
+  "p50_l0_real": "36%",
+  "p60_pilih": "L0",
+  "p60_l0": "60%",
+  "p60_pilih_real": "L0",
+  "p60_l0_real": "96%",
+  "rho_pilih": "L2",
+  "rho_evpi": "102",
+  "tor_p0": "1,95",
+  "tor_m_capex": "0,87",
+  "tor_s1_pulih_a": "0,56",
+  "tor_pay_dross_sn": "0,47",
+  "tor_wacc": "0,43",
+  "tor_d_pay": "0,40",
+  "tor_harga_sn": "0,39",
+  "tor_w_v1": "0,34",
+  "tor_s1_terbawa": "0,28",
+  "tor_m_opex": "0,18",
+  "tor_s1_sn_per_lain": "0,18",
+  "tor_s2_dt_industri": "0,14",
+  "tor_s2_pb_di_crude": "0,10",
+  "tor_modal_kerja_bulan": "0,10",
+  "tor_kontingensi": "0,10",
+  "tor_s2_p": "0,06",
+  "tor_s2_sn_kondensat": "0,05",
+  "tor_capex_pulih_a": "0,02",
+  "tor_susut_tahun": "0,02",
+  "tor_eta_vdf": "0,01",
+  "tor_s2_jam_panas": "0,01",
+  "tor_x_ag": "0,00",
+  "tor_d_pay_l1": "0,00",
+  "tor_x_sb": "0,00",
+  "tor_v_sel": "0,00"
+ },
+ "tabel": {
+  "kinetika": [
+   [
+    "Kasus",
+    "α",
+    "Luas (m²)",
+    "S2 sampai Pb 1% (jam)",
+    "S2 satu lintasan sampai Pb 0,05% (jam)",
+    "VD2, Pb 1% ke 0,03% (jam)"
+   ],
+   [
+    [
+     "Pesimis",
+     "0,05",
+     "4",
+     "21,9",
+     "33,3",
+     "5,5"
+    ],
+    [
+     "Dasar",
+     "0,13",
+     "9",
+     "3,7",
+     "5,7",
+     "0,9"
+    ],
+    [
+     "Optimis",
+     "0,3",
+     "23",
+     "0,6",
+     "1,0",
+     "0,2"
+    ]
+   ]
+  ],
+  "energi": [
+   [
+    "Tahap",
+    "Basis",
+    "Kebutuhan dasar (kWh/t)",
+    "Efisiensi",
+    "Model (kWh/t)",
+    "Pembanding (kWh/t)"
+   ],
+   [
+    [
+     "S0–S1 pelelehan",
+     "t umpan",
+     "34,1",
+     "25%",
+     "137",
+     "–"
+    ],
+    [
+     "S2 distilasi vakum",
+     "t paduan S1",
+     "162,8",
+     "28%",
+     "592",
+     "~600 industri >10 t/hari [@jia2013]; ≤950 penjual [@chmm]"
+    ],
+    [
+     "S2 dengan *start-up* kampanye",
+     "t paduan S1",
+     "–",
+     "–",
+     "919",
+     "792–850 dua tahap [@cn827]; ≤950 [@chmm]"
+    ],
+    [
+     "VD2 lintasan kedua",
+     "t produk L3v",
+     "101,2",
+     "28%",
+     "368",
+     "tidak dilaporkan [@us022]"
+    ],
+    [
+     "S3 elektrorefining",
+     "t katode",
+     "158,0",
+     "81%",
+     "196",
+     "180–220 DC [@mysteel]; 151 [@kim2014]"
+    ]
+   ]
+  ],
+  "emisi": [
+   [
+    "Level",
+    "Listrik (kWh/tahun)",
+    "Emisi (t CO₂/tahun)",
+    "kWh per t Sn jual",
+    "t CO₂ per t Sn jual",
+    "Sn+Pb umpan ke produk jual"
+   ],
+   [
+    [
+     "L1",
+     "12.285",
+     "10,7",
+     "399",
+     "0,35",
+     "85,7%"
+    ],
+    [
+     "L2",
+     "73.016",
+     "63,5",
+     "2.344",
+     "2,04",
+     "86,6%"
+    ],
+    [
+     "L3v",
+     "84.390",
+     "73,4",
+     "2.735",
+     "2,38",
+     "86,6%"
+    ],
+    [
+     "L3",
+     "78.959",
+     "68,7",
+     "2.600",
+     "2,26",
+     "85,6%"
+    ]
+   ]
+  ],
+  "neraca": [
+   [
+    "Aliran",
+    "Total",
+    "Sn",
+    "Pb",
+    "Al",
+    "Cu",
+    "Ca+Ni+Fe",
+    "Zn",
+    "Sn (%)"
+   ],
+   [
+    [
+     "Umpan",
+     "7.500",
+     "3.253",
+     "3.003",
+     "739",
+     "343",
+     "96",
+     "64",
+     "43,38"
+    ],
+    [
+     "*Skim* S0",
+     "890",
+     "29",
+     "27",
+     "702",
+     "51",
+     "48",
+     "32",
+     "3,29"
+    ],
+    [
+     "*Dross* S1",
+     "1.102",
+     "608",
+     "126",
+     "37",
+     "282",
+     "48",
+     "1,3",
+     "55,11"
+    ],
+    [
+     "Paduan S1",
+     "5.507",
+     "2.616",
+     "2.850",
+     "0",
+     "9",
+     "0",
+     "31",
+     "47,51"
+    ],
+    [
+     "*Dross* L1 (cabang)",
+     "141",
+     "51",
+     "55",
+     "0",
+     "4,5",
+     "0",
+     "31",
+     "35,90"
+    ],
+    [
+     "Paduan L1 sebelum pengenceran (cabang)",
+     "5.366",
+     "2.566",
+     "2.795",
+     "0",
+     "4,3",
+     "0",
+     "0,1",
+     "47,81"
+    ],
+    [
+     "Kondensat S2",
+     "2.875",
+     "21",
+     "2.824",
+     "0",
+     "0",
+     "0",
+     "31",
+     "0,72"
+    ],
+    [
+     "*Crude tin* S2",
+     "2.632",
+     "2.596",
+     "26",
+     "0",
+     "9",
+     "0",
+     "0",
+     "98,62"
+    ],
+    [
+     "*Dross* sulfur L3v",
+     "32",
+     "24",
+     "0,2",
+     "0",
+     "8",
+     "0",
+     "0",
+     "74,25"
+    ],
+    [
+     "Kondensat VD2",
+     "25",
+     "0,2",
+     "25",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0,73"
+    ],
+    [
+     "Produk L3v",
+     "2.575",
+     "2.572",
+     "0,8",
+     "0",
+     "0,8",
+     "0",
+     "0",
+     "99,88"
+    ],
+    [
+     "Katode S3 (alternatif)",
+     "2.531",
+     "2.531",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "≥99,9 (target)"
+    ],
+    [
+     "*Slime* S3 (alternatif)",
+     "101",
+     "65",
+     "26",
+     "0",
+     "9",
+     "0",
+     "0",
+     "64,06"
+    ]
+   ]
+  ],
+  "perolehan": [
+   [
+    "Level",
+    "Tahap terakhir",
+    "Produk",
+    "Kadar Sn",
+    "Perolehan Sn ke produk jual"
+   ],
+   [
+    [
+     "L1",
+     "S1 + spesifikasi",
+     "Paduan S-Pb55Sn45",
+     "45,0%",
+     "78,9%"
+    ],
+    [
+     "L2",
+     "S2",
+     "*Crude tin*",
+     "98,6%",
+     "79,8%"
+    ],
+    [
+     "L3v",
+     "S2 + VD2",
+     "Sn, kimia Sn99,85 bila assay lolos",
+     "99,87%",
+     "79,1%"
+    ],
+    [
+     "L3",
+     "S3",
+     "Katode Sn",
+     "≥99,9% (target)",
+     "77,8%"
+    ]
+   ]
+  ],
+  "spesifikasi": [
+   [
+    "Unsur",
+    "ISO 9453 maks. [@iso9453]",
+    "Paduan S1",
+    "Produk L1",
+    "Sn99,85 maks. [@lme]",
+    "Ekspor maks. [@permendag6]",
+    "*Crude tin* S2",
+    "Produk L3v"
+   ],
+   [
+    [
+     "Sn",
+     "44,5–45,5 (Sn45)",
+     "47,5",
+     "45,0",
+     "≥99,85",
+     "≥99,9",
+     "98,62",
+     "99,87"
+    ],
+    [
+     "Pb",
+     "sisa",
+     "51,7",
+     "54,9",
+     "0,050",
+     "0,030",
+     "0,996",
+     "0,030"
+    ],
+    [
+     "Cu",
+     "0,08",
+     "0,159",
+     "0,080",
+     "0,050",
+     "0,015",
+     "0,333",
+     "0,030"
+    ],
+    [
+     "Zn",
+     "0,001",
+     "0,559",
+     "0,001",
+     "0,0010",
+     "0,0010",
+     "0,000",
+     "0,000"
+    ],
+    [
+     "Sb",
+     "0,20 (E: 0,05)",
+     "tidak diukur",
+     "tidak diukur",
+     "0,050",
+     "0,015",
+     "tidak diukur",
+     "0,015 / 0,062"
+    ],
+    [
+     "Ag",
+     "0,10",
+     "tidak diukur",
+     "tidak diukur",
+     "tidak dibatasi",
+     "masuk total",
+     "tidak diukur",
+     "0,055"
+    ],
+    [
+     "Total pengotor",
+     "–",
+     "–",
+     "–",
+     "0,150",
+     "0,1",
+     "–",
+     "0,130 / 0,177"
+    ]
+   ]
+  ],
+  "minor": [
+   [
+    "Unsur",
+    "Batas Sn99,85",
+    "Penyisihan di S2 dan VD2",
+    "Kadar maks. di umpan",
+    "Terukur di solder 60/40 bekas [@ferrell1976]"
+   ],
+   [
+    [
+     "Sb",
+     "0,050%",
+     "83% ke *overhead* VD2 (inferensi satu tabel paten [@us022])",
+     "0,10%",
+     "0,125% (2 lot)"
+    ],
+    [
+     "Bi",
+     "0,030%",
+     "95–99% ikut Pb ke kondensat S2",
+     "0,21%",
+     "<0,002–0,02%"
+    ],
+    [
+     "As",
+     "0,030%",
+     "40–80% menguap di S2 (orde besar)",
+     "0,017%",
+     "tidak diukur"
+    ],
+    [
+     "Ag",
+     "total ≤0,15%",
+     "tidak menguap [@us938]",
+     "~0,03%",
+     "0,018% (1 lot)"
+    ]
+   ]
+  ],
+  "capex": [
+   [
+    "Pos (US$ ribu)",
+    "L1",
+    "L2",
+    "L3v",
+    "L3"
+   ],
+   [
+    [
+     "Alat proses, komisioning, suku cadang",
+     "98",
+     "283",
+     "352",
+     "491"
+    ],
+    [
+     "K3 dan lingkungan",
+     "120",
+     "160",
+     "160",
+     "185"
+    ],
+    [
+     "Kontingensi 20%",
+     "44",
+     "89",
+     "102",
+     "135"
+    ],
+    [
+     "**CAPEX total**",
+     "261",
+     "532",
+     "615",
+     "811"
+    ],
+    [
+     "Sewa bangunan (OPEX per tahun)",
+     "11,2",
+     "16,7",
+     "16,7",
+     "22,3"
+    ]
+   ]
+  ],
+  "hasil": [
+   [
+    "Indikator",
+    "L1",
+    "L2",
+    "L3v (assay lolos)",
+    "L3v (Sb 0,125%)",
+    "L3"
+   ],
+   [
+    [
+     "CAPEX (US$ ribu)",
+     "261",
+     "532",
+     "615",
+     "615",
+     "811"
+    ],
+    [
+     "Modal kerja (US$ ribu)",
+     "146",
+     "158",
+     "158",
+     "158",
+     "158"
+    ],
+    [
+     "ΔPendapatan (US$ ribu/tahun)",
+     "263",
+     "381",
+     "435",
+     "372",
+     "433"
+    ],
+    [
+     "OPEX (US$ ribu/tahun)",
+     "95",
+     "132",
+     "148",
+     "148",
+     "196"
+    ],
+    [
+     "ΔEBITDA (US$ ribu/tahun)",
+     "169",
+     "249",
+     "287",
+     "224",
+     "237"
+    ],
+    [
+     "**NPV₁₀ setelah pajak (US$ juta)**",
+     "0,35",
+     "0,40",
+     "0,46",
+     "0,21",
+     "0,09"
+    ],
+    [
+     "IRR setelah pajak",
+     "28%",
+     "23%",
+     "23%",
+     "17%",
+     "14%"
+    ],
+    [
+     "*Payback* (tahun)",
+     "3,5",
+     "4,1",
+     "4,1",
+     "4,9",
+     "5,7"
+    ],
+    [
+     "Biaya penuh per kg Sn (US$)",
+     "33,04",
+     "35,41",
+     "36,72",
+     "36,72",
+     "40,03"
+    ],
+    [
+     "Penerimaan per kg Sn (US$)",
+     "37,02",
+     "40,38",
+     "42,50",
+     "40,45",
+     "43,11"
+    ],
+    [
+     "Porsi nilai Sn terkandung yang diterima",
+     "72%",
+     "79%",
+     "82%",
+     "78%",
+     "82%"
+    ],
+    [
+     "Ambang p0 (NPV = 0)",
+     "60,3%",
+     "61,2%",
+     "62,2%",
+     "58,4%",
+     "56,4%"
+    ]
+   ]
+  ],
+  "kemurnian": [
+   [
+    "Produk",
+    "Kadar Sn (%)",
+    "7,5 t",
+    "4,4 t",
+    "15 t",
+    "30 t"
+   ],
+   [
+    [
+     "L0 solder kasar",
+     "43,4",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "L1 paduan S-Pb55Sn45",
+     "45,0",
+     "0,35",
+     "0,05",
+     "1,13",
+     "2,76"
+    ],
+    [
+     "L2 *crude*, Pb 3%",
+     "96,6",
+     "0,30",
+     "−0,13",
+     "1,39",
+     "3,67"
+    ],
+    [
+     "**L2 *crude*, Pb 1% (base)**",
+     "98,6",
+     "0,40",
+     "−0,07",
+     "1,60",
+     "4,08"
+    ],
+    [
+     "L2 *crude*, Pb 0,6%",
+     "99,0",
+     "0,40",
+     "−0,07",
+     "1,60",
+     "4,09"
+    ],
+    [
+     "L3v, Sb umpan 0,125% (luar spesifikasi)",
+     "99,82",
+     "0,21",
+     "−0,23",
+     "1,34",
+     "3,69"
+    ],
+    [
+     "L3v, assay lolos",
+     "99,87",
+     "0,46",
+     "−0,09",
+     "1,83",
+     "4,67"
+    ],
+    [
+     "L3 elektrorefining",
+     "≥99,9",
+     "0,09",
+     "−0,36",
+     "1,27",
+     "3,80"
+    ]
+   ]
+  ],
+  "harga": [
+   [
+    "Skala",
+    "L1 = 0",
+    "L2 = 0",
+    "L3v = 0 (assay lolos)",
+    "L3 = 0",
+    "L2 = L1"
+   ],
+   [
+    [
+     "7,5 t",
+     "23.398",
+     "27.547",
+     "27.651",
+     "38.154",
+     "35.912"
+    ],
+    [
+     "4,4 t",
+     "36.403",
+     "44.913",
+     "45.164",
+     "59.458",
+     "62.072"
+    ]
+   ]
+  ],
+  "dross": [
+   [
+    "Opsi",
+    "Sn di *dross* (kg/bulan)",
+    "NPV L2 (US$ juta)",
+    "ΔNPV L2 (US$ ribu)",
+    "Dasar"
+   ],
+   [
+    [
+     "Tanpa pemisah (pengepresan 40%)",
+     "880",
+     "−0,03",
+     "−428",
+     "asumsi"
+    ],
+    [
+     "**Pemisah solder-*dross* 80% (base)**",
+     "608",
+     "0,40",
+     "0",
+     "[@us370]"
+    ],
+    [
+     "Base + lelehan terbawa 0,5 kg/kg",
+     "521",
+     "0,54",
+     "141",
+     "asumsi uji; analog skala 10 g [@metals2022]"
+    ],
+    [
+     "Natrium sulfida (94% lelehan terbawa)",
+     "530",
+     "0,48",
+     "82",
+     "[@us761]"
+    ],
+    [
+     "*Dross* ke *smelter* Sn, *payable* 25%",
+     "608",
+     "0,57",
+     "165",
+     "asumsi uji; tidak ada kuotasi"
+    ],
+    [
+     "*Dross* ke *smelter* Sn, *payable* 40%",
+     "608",
+     "0,74",
+     "341",
+     "asumsi uji; tidak ada kuotasi"
+    ],
+    [
+     "*Dross* ke pengelola B3 (kredit 0 + biaya)",
+     "608",
+     "0,26",
+     "−144",
+     "[@kemenlh2026]"
+    ],
+    [
+     "Hulu: Cu umpan −25%",
+     "470",
+     "0,62",
+     "222",
+     "arah diketahui, besar belum terukur"
+    ],
+    [
+     "Hulu: Cu umpan −50%",
+     "332",
+     "0,85",
+     "445",
+     "arah diketahui, besar belum terukur"
+    ]
+   ]
+  ],
+  "silang": [
+   [
+    "Kondisi",
+    "Skala (t solder/bulan)",
+    "Rentang (eksponen CAPEX 0,5–0,7)",
+    "Setara *board* (t/bulan)"
+   ],
+   [
+    [
+     "L1 layak (NPV = 0)",
+     "3,8",
+     "–",
+     "153"
+    ],
+    [
+     "L2 layak (NPV = 0)",
+     "4,9",
+     "–",
+     "195"
+    ],
+    [
+     "L3v melampaui L2 (assay lolos)",
+     "5,1",
+     "–",
+     "203"
+    ],
+    [
+     "L2 melampaui L1",
+     "6,6",
+     "–",
+     "265"
+    ],
+    [
+     "L3 melampaui L2 (Ag 0,02%)",
+     "68",
+     "49,2–115,8",
+     "2.723"
+    ]
+   ]
+  ],
+  "finansial": [
+   [
+    "Basis",
+    "L1",
+    "L2",
+    "L3v (assay lolos)"
+   ],
+   [
+    [
+     "Base: harga datar, diskonto 12%",
+     "0,35",
+     "0,40",
+     "0,46"
+    ],
+    [
+     "Riil konsisten: diskonto riil 9,3%",
+     "0,46",
+     "0,56",
+     "0,63"
+    ],
+    [
+     "Nominal konsisten: eskalasi 2,5%/tahun",
+     "0,43",
+     "0,52",
+     "0,60"
+    ],
+    [
+     "Diskonto 15%",
+     "0,26",
+     "0,26",
+     "0,30"
+    ],
+    [
+     "Diskonto 20%",
+     "0,13",
+     "0,08",
+     "0,10"
+    ],
+    [
+     "Dari bulan 0, jalur AMDAL (18 bulan, Rp0,65 miliar)",
+     "0,26",
+     "0,31",
+     "0,35"
+    ],
+    [
+     "Dari bulan 0, jalur kawasan industri (9 bulan, Rp0,15 miliar)",
+     "0,32",
+     "0,36",
+     "0,41"
+    ]
+   ]
+  ],
+  "payable": [
+   [
+    "Level",
+    "Minimum, 7,5 t",
+    "Minimum, 4,4 t",
+    "Asumsi",
+    "Uji 1",
+    "Uji 2",
+    "Uji 3"
+   ],
+   [
+    [
+     "L1",
+     "78,1%",
+     "83,3%",
+     "85%: 0,35",
+     "80%: 0,10",
+     "75%: −0,16",
+     "65%: −0,67"
+    ],
+    [
+     "L2",
+     "85,0%",
+     "95,5%",
+     "93%: 0,40",
+     "90%: 0,25",
+     "88%: 0,15",
+     "85%: 0,00"
+    ],
+    [
+     "L3v (assay lolos)",
+     "88,7%",
+     "di atas 99,5%",
+     "98%: 0,46",
+     "96%: 0,36",
+     "95%: 0,31",
+     "93%: 0,21"
+    ],
+    [
+     "L3",
+     "96,2%",
+     "di atas 99,5%",
+     "98%: 0,09",
+     "96%: −0,01",
+     "95%: −0,06",
+     "93%: −0,15"
+    ]
+   ]
+  ],
+  "nonlogam": [
+   [
+    "Non-logam",
+    "Sn umpan (kg/bulan, 7,5 t)",
+    "NPV L2 pada 7,5 t (US$ juta)",
+    "NPV L1 pada 4,4 t (US$ juta)",
+    "Skala min. L1 (t/bulan)",
+    "Silang L1–L2 (t/bulan)"
+   ],
+   [
+    [
+     "0%",
+     "3.253",
+     "0,40",
+     "0,05",
+     "3,8",
+     "6,6"
+    ],
+    [
+     "10%",
+     "2.928",
+     "0,26",
+     "0,00",
+     "4,4",
+     "7,4"
+    ],
+    [
+     "20%",
+     "2.603",
+     "0,12",
+     "−0,06",
+     "5,3",
+     "8,3"
+    ]
+   ]
+  ],
+  "sac": [
+   [
+    "Porsi SAC305 di solder umpan",
+    "Ag umpan",
+    "NPV L2, 7,5 t",
+    "NPV L3, 7,5 t",
+    "NPV L1, 4,4 t",
+    "NPV L3, 4,4 t",
+    "Terbaik 7,5 t / 4,4 t"
+   ],
+   [
+    [
+     "0%",
+     "0,02%",
+     "0,40",
+     "0,09",
+     "0,05",
+     "−0,36",
+     "L2 / L1"
+    ],
+    [
+     "2%",
+     "0,07%",
+     "0,40",
+     "0,27",
+     "0,05",
+     "−0,25",
+     "L2 / L1"
+    ],
+    [
+     "5%",
+     "0,14%",
+     "0,40",
+     "0,55",
+     "0,05",
+     "−0,09",
+     "L3 / L1"
+    ],
+    [
+     "10%",
+     "0,27%",
+     "0,40",
+     "1,01",
+     "0,05",
+     "0,18",
+     "L3 / L3"
+    ]
+   ]
+  ],
+  "eutektik": [
+   [
+    "Cairan terbawa kristal (kg/kg)",
+    "Porsi Sn ke cairan",
+    "Kadar Sn kristal",
+    "*Payable* Sn60Pb40 agar setara L1"
+   ],
+   [
+    [
+     "0,0",
+     "87,0%",
+     "19,0%",
+     "90,2%"
+    ],
+    [
+     "0,3",
+     "74,3%",
+     "28,9%",
+     "96,2%"
+    ],
+    [
+     "0,6",
+     "61,6%",
+     "35,1%",
+     "104,7%"
+    ]
+   ]
+  ],
+  "mc": [
+   [
+    "Skala",
+    "Level",
+    "NPV base",
+    "Rata-rata",
+    "P10 / P50 / P90",
+    "Peluang NPV > 0",
+    "Peluang terbaik"
+   ],
+   [
+    [
+     "7,5 t",
+     "L1",
+     "0,35",
+     "−0,13",
+     "−0,70 / −0,10 / 0,38",
+     "41%",
+     "16%"
+    ],
+    [
+     "",
+     "**L2**",
+     "0,40",
+     "0,16",
+     "−0,24 / 0,18 / 0,54",
+     "72%",
+     "43%"
+    ],
+    [
+     "",
+     "L3v",
+     "0,21",
+     "0,02",
+     "−0,36 / 0,03 / 0,39",
+     "55%",
+     "5%"
+    ],
+    [
+     "",
+     "L3",
+     "0,09",
+     "0,05",
+     "−0,42 / 0,06 / 0,51",
+     "56%",
+     "17%"
+    ],
+    [
+     "4,4 t",
+     "L1",
+     "0,05",
+     "−0,24",
+     "−0,57 / −0,22 / 0,07",
+     "18%",
+     "15%"
+    ],
+    [
+     "",
+     "L2",
+     "−0,07",
+     "−0,22",
+     "−0,49 / −0,20 / 0,05",
+     "15%",
+     "10%"
+    ],
+    [
+     "",
+     "L3v",
+     "−0,23",
+     "−0,34",
+     "−0,63 / −0,33 / −0,08",
+     "4%",
+     "0%"
+    ],
+    [
+     "",
+     "L3",
+     "−0,36",
+     "−0,38",
+     "−0,72 / −0,37 / −0,06",
+     "6%",
+     "2%"
+    ],
+    [
+     "30,0 t",
+     "L1",
+     "2,76",
+     "0,84",
+     "−1,43 / 0,97 / 2,85",
+     "70%",
+     "0%"
+    ],
+    [
+     "",
+     "L2",
+     "4,08",
+     "3,11",
+     "1,73 / 3,22 / 4,45",
+     "98%",
+     "25%"
+    ],
+    [
+     "",
+     "L3v",
+     "3,69",
+     "2,94",
+     "1,71 / 2,96 / 4,14",
+     "100%",
+     "8%"
+    ],
+    [
+     "",
+     "**L3**",
+     "3,80",
+     "3,66",
+     "2,16 / 3,67 / 5,15",
+     "100%",
+     "67%"
+    ]
+   ]
+  ],
+  "evppi": [
+   [
+    "Parameter",
+    "EVPPI 7,5 t",
+    "EVPPI 4,4 t",
+    "EVPPI 30 t",
+    "Indeks Sobol NPV L2, 7,5 t"
+   ],
+   [
+    [
+     "*Payable* paduan L1",
+     "32,4",
+     "5,7",
+     "0,0",
+     "0,00"
+    ],
+    [
+     "CAPEX",
+     "18,3",
+     "1,2",
+     "0,0",
+     "0,20"
+    ],
+    [
+     "ΔT S2 di atas kesetimbangan",
+     "18,1",
+     "0,0",
+     "0,0",
+     "0,13"
+    ],
+    [
+     "Kadar Ag umpan",
+     "14,9",
+     "0,0",
+     "9,8",
+     "0,00"
+    ],
+    [
+     "Pemulihan pemisah *dross*",
+     "7,5",
+     "0,0",
+     "0,0",
+     "0,13"
+    ],
+    [
+     "Tekanan tungku S2",
+     "7,2",
+     "0,0",
+     "0,0",
+     "0,07"
+    ],
+    [
+     "*Payable* *crude tin*",
+     "4,5",
+     "0,0",
+     "0,0",
+     "0,05"
+    ],
+    [
+     "Harga *dross*",
+     "2,6",
+     "0,0",
+     "0,0",
+     "0,12"
+    ],
+    [
+     "Lelehan terbawa *dross*",
+     "1,2",
+     "0,0",
+     "0,0",
+     "0,06"
+    ],
+    [
+     "Kadar Sb umpan",
+     "0,0",
+     "0,0",
+     "0,0",
+     "0,00"
+    ],
+    [
+     "Harga Sn (36–49 ribu)",
+     "0,0",
+     "0,0",
+     "0,0",
+     "0,04"
+    ],
+    [
+     "Variasi umpan V1–Y2",
+     "0,0",
+     "0,0",
+     "0,0",
+     "0,04"
+    ],
+    [
+     "Pb di *crude tin*",
+     "0,0",
+     "0,0",
+     "0,0",
+     "0,00"
+    ]
+   ]
+  ],
+  "fase0": [
+   [
+    "Skala",
+    "Langsung membangun: rata-rata NPV",
+    "Peluang rugi",
+    "Setelah Fase 0: rata-rata NPV",
+    "Peluang membangun",
+    "Peluang rugi (dari semua kasus)",
+    "Nilai data Fase 0"
+   ],
+   [
+    [
+     "7,5 t",
+     "L2: 155",
+     "28%",
+     "253",
+     "81%",
+     "6%",
+     "98"
+    ],
+    [
+     "4,4 t",
+     "L2: −218",
+     "85%",
+     "23",
+     "26%",
+     "4%",
+     "23"
+    ]
+   ]
+  ],
+  "rezim": [
+   [
+    "Sebaran harga Sn",
+    "Min / modus / maks (US$/t)",
+    "Pilihan, 7,5 t (US$ juta)",
+    "Peluang L0, 7,5 t",
+    "Pilihan, 4,4 t",
+    "Peluang L0, 4,4 t"
+   ],
+   [
+    [
+     "Jangka pendek, base",
+     "36.000 / 40.825 / 49.000",
+     "L2, 0,16",
+     "19%",
+     "L0",
+     "73%"
+    ],
+    [
+     "Rezim 2021–2026",
+     "25.912 / 31.383 / 55.360",
+     "L2, 0,05",
+     "33%",
+     "L0",
+     "82%"
+    ],
+    [
+     "Historis 2016–2025",
+     "17.853 / 23.029 / 32.554",
+     "L0",
+     "76%",
+     "L0",
+     "99%"
+    ]
+   ]
+  ],
+  "tornado": [
+   [
+    "Parameter",
+    "Rendah",
+    "Tinggi",
+    "NPV L2 rendah",
+    "NPV L2 tinggi",
+    "Rentang (US$ juta)"
+   ],
+   [
+    [
+     "Payable solder kasar saat ini p0",
+     "0,4",
+     "0,7",
+     "1,38",
+     "−0,57",
+     "1,95"
+    ],
+    [
+     "Pengali CAPEX",
+     "0,5",
+     "2",
+     "0,69",
+     "−0,18",
+     "0,87"
+    ],
+    [
+     "Pemulihan pemisah dross",
+     "0,4",
+     "0,9",
+     "−0,04",
+     "0,51",
+     "0,56"
+    ],
+    [
+     "Kredit Sn dross Cu_{6}Sn_{5} (fraksi LME)",
+     "0",
+     "0,4",
+     "0,27",
+     "0,74",
+     "0,47"
+    ],
+    [
+     "WACC",
+     "0,2",
+     "0,1",
+     "0,08",
+     "0,51",
+     "0,43"
+    ],
+    [
+     "Geser payable produk (fraksi LME)",
+     "−0,05",
+     "0,03",
+     "0,15",
+     "0,55",
+     "0,40"
+    ],
+    [
+     "Harga Sn (US$/t)",
+     "36.000",
+     "49.000",
+     "0,26",
+     "0,65",
+     "0,39"
+    ],
+    [
+     "Variasi umpan (0=Y2, 1=V1)",
+     "1",
+     "0",
+     "0,06",
+     "0,40",
+     "0,34"
+    ],
+    [
+     "Lelehan terbawa dross (kg/kg padatan)",
+     "2,8",
+     "0,8",
+     "0,22",
+     "0,50",
+     "0,28"
+    ],
+    [
+     "Pengali OPEX tetap",
+     "0,8",
+     "1,3",
+     "0,47",
+     "0,29",
+     "0,18"
+    ],
+    [
+     "Sn terikat Fe/Ni (kg/kg lain)",
+     "2",
+     "0",
+     "0,31",
+     "0,49",
+     "0,18"
+    ],
+    [
+     "ΔT S2 di atas kesetimbangan MIVM (K)",
+     "323",
+     "0",
+     "0,26",
+     "0,40",
+     "0,14"
+    ]
+   ]
+  ]
+ }
+}

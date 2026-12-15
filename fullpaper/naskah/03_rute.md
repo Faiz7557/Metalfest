@@ -1,40 +1,30 @@
-<!-- Draf G3. RM2. Menjawab Q2 dan Q4. Sumber: model/output_case02.md §3b, §3c, §3d, §3e, §4c, §7b; audit/putaran3, putaran4. -->
+# 3. PEMILIHAN RUTE DAN KONDISI OPERASI (RM2)
 
-## 3. PEMILIHAN RUTE DAN KONDISI OPERASI (RM2)
+## 3.1 Kriteria
 
-*Bab ini menjawab RM2: rute apa yang memisahkan Sn dari Pb dan pengotor, pada kondisi apa, dan mengapa alternatifnya ditolak (Q2, Q4).*
+Skala REMIND kecil: 7,5 t solder per bulan setara 250 kg per hari. Rute dinilai menurut lima kriteria, yaitu Pb keluar sebagai produk jual, kebutuhan reagen rendah, dapat dijalankan per kampanye, produk memenuhi spesifikasi yang dibayar pembeli, dan paparan Pb dapat dikendalikan. Tabel 3.1 menilai lima rute terhadap kriteria itu.
 
-### 3.1 Kriteria pemilihan
+## 3.2 Pembanding rute Sn-Pb
 
-Skala REMIND kecil: 7,5 t solder/bulan setara ~250 kg/hari. Rute dinilai dengan lima kriteria:
+**Tabel 3.1.** Rute pemisahan Pb dari paduan Sn-Pb untuk umpan REMIND.
 
-1. Pb keluar sebagai produk jual, bukan residu B3.
-2. Reagen sedikit, karena setiap reagen menambah OPEX dan residu.
-3. Dapat dijalankan per kampanye pada utilisasi rendah.
-4. Produk memenuhi spesifikasi yang dibayar pembeli (ISO 9453 untuk paduan, LME untuk Sn).
-5. Paparan Pb dapat dikendalikan dengan LEV dan higiene standar.
+| Rute | Prinsip | Kendala pada umpan 47,5% Sn | Keputusan |
+|---|---|---|---|
+| Distilasi vakum | Pb menguap (β_Pb ~10⁴), Sn tinggal | Suhu ~1.000 °C dan tungku vakum | **Dipilih (S2)** |
+| Kristalisasi | Pendinginan ke 183 °C mengendapkan kristal kaya Pb; cairan mendekati 61,9% Sn | Tidak dapat melampaui komposisi eutektik; Sn terbawa kristal | Opsi L1 (Bab 3.4) |
+| Pemurnian basa (proses Harris) | NaOH/NaNO₃ mengoksidasi As, Sn, Sb dari Pb [@us845] | Dirancang untuk Sn kecil di Pb; pada 47,5% Sn, produk utamanya justru terbuang sebagai stanat | Ditolak |
+| Elektrorefining langsung, sulfat | Pb mengendap sebagai PbSO₄ | Anode separuh Pb; *slime* besar dan pasivasi | Hanya setelah S2 (L3) |
+| Elektrorefining langsung, fluosilikat atau metanasulfonat | Sn dan Pb sama-sama larut dan mengendap | Menghasilkan paduan Sn+Pb murni [@yang2025], tidak memisahkan keduanya | Ditolak untuk tujuan ini |
 
-### 3.2 Pembanding rute pemisahan Sn-Pb
+Distilasi vakum memenuhi tiga kriteria pertama sekaligus. Gambar 3.1 menunjukkan rute lengkapnya.
 
-**Tabel 3.1.** Rute pemisahan Pb dari paduan Sn-Pb.
+{{gambar:diagram_alir.png|Gambar 3.1. Diagram alir rute utama S0–S2, cabang spesifikasi L1, dan dua tahap akhir bersyarat.}}
 
-| Rute | Prinsip | Kelebihan | Kendala untuk umpan REMIND | Keputusan |
-|---|---|---|---|---|
-| Distilasi vakum | Pb menguap (β_Pb ~10⁴), Sn tinggal di residu | Tanpa reagen; Pb menjadi kondensat jual | Suhu ~1.000 °C; tungku vakum | **Dipilih (S2)** |
-| Kristalisasi | Kristal kaya satu unsur terpisah dari cairan eutektik | Tanpa reagen | Umpan 47,5% Sn berada di sisi kaya Pb dari eutektik 61,9% Sn: kristal yang terbentuk kaya Pb, Sn tertahan di cairan eutektik | Ditolak sebagai tahap utama |
-| Klorinasi, proses Harris | Pb atau Sn diikat sebagai garam selektif | Selektif | Reagen besar, residu garam Pb | Ditolak |
-| Elektrorefining langsung | Pb mengendap sebagai PbSO₄ di elektrolit sulfat | Kemurnian tinggi | Anode ~50% Pb: *slime* PbSO₄ sebesar separuh massa anode | Ditolak; dipakai hanya setelah S2 (L3) |
-| Distilasi vakum dua tahap | Tahap kedua pada tekanan lebih rendah | Pb <0,05% | Dirancang untuk umpan besar [@cn827] | Diadaptasi sebagai VD2 di tungku yang sama (L3v) |
+## 3.3 S0 *liquation* dan S1 *drossing* Cu₆Sn₅
 
-Distilasi vakum dipilih karena memenuhi kriteria 1–3 sekaligus. Rute lengkap ditunjukkan Gambar 3.1.
+**S0.** Solder kasar dilelehkan dalam *kettle* listrik pada 250–350 °C. Al dan intermetalik Fe tetap padat, naik ke permukaan, lalu diangkat sebagai *skim* sebanyak {=m_skim_s0} kg per bulan yang membawa 95% Al umpan.
 
-*Gambar 3.1. Diagram alir S0–S2, cabang spesifikasi L1, lintasan kedua VD2 (L3v), dan S3 (L3), dengan neraca massa (kg/bulan) pada 7,5 t solder/bulan.* **[GAMBAR PERLU DIPERBARUI: `diagram_alir_kolom.png` masih S0–S3 tanpa VD2 dan cabang L1]**
-
-### 3.3 S0 *liquation* dan S1 *drossing* Cu₆Sn₅
-
-**S0.** Solder kasar dilelehkan dalam *kettle* besi tuang pada 250–350 °C. Al padat dan intermetalik Fe naik ke permukaan dan diangkat sebagai *skim*: 890 kg/bulan, membawa 95% Al umpan. Lelehan basah yang terbawa *skim* (3% Sn+Pb) dipulihkan sebagian lewat *sweating*.
-
-**S1.** Lelehan kemudian didinginkan ke dekat *liquidus*, ~250 °C, agar Cu mengkristal sebagai Cu₆Sn₅ yang mengapung. Suhu ini ditentukan dengan CALPHAD (pycalphad [@pycalphad], basis data solder NIST [@nist]).
+**S1.** Lelehan didinginkan ke dekat *liquidus*, sekitar 250 °C, agar Cu mengkristal sebagai Cu₆Sn₅. Suhu ini dipilih dengan CALPHAD (pycalphad [@pycalphad] dan basis data solder NIST [@nist]).
 
 **Tabel 3.2.** Kelarutan Cu di lelehan S1 menurut suhu (CALPHAD).
 
@@ -45,81 +35,76 @@ Distilasi vakum dipilih karena memenuhi kriteria 1–3 sekaligus. Rute lengkap d
 | 350 °C | Cu₃Sn | 0,86% | 54 |
 | 400 °C | Cu₃Sn | 1,50% | 94 |
 
-Pada 350 °C, Cu sisa lima kali lebih besar daripada pada 250 °C (Tabel 3.2). Cek konsistensi dengan basis data yang sama memberi Cu cair 0,89% pada 227 °C, sesuai eutektik Sn-0,9Cu. Cu sisa tidak menguap di S2, jadi ikut ke *crude tin*. Batas Cu umpan distilasi industri ≤0,5% [@us938] terpenuhi dengan *drossing* pada 250 °C.
+Cu sisa pada 350 °C lima kali lebih besar daripada pada 250 °C (Tabel 3.2). Basis data yang sama memberi Cu cair 0,89% pada 227 °C untuk biner Cu-Sn, sesuai eutektik Sn-0,9Cu. Batas Cu umpan distilasi industri, ≤0,5% [@us938], terpenuhi pada 250 °C.
 
-**Lelehan terbawa dan pemisah *dross*.** Padatan *dross* membawa lelehan ~1,5 kg per kg padatan. Angka ini median *dross* Cu industri (0,8–2,8 kg/kg) [@us507; @us761]; analoginya *dross* berbasis sulfida pada *bullion* Pb, bukan Cu₆Sn₅ dalam Sn-Pb, sehingga diacak lebar di Monte Carlo. Mesin pemisah solder-*dross* mengembalikan 80–90% solder dari campuran solder-*dross* oksida [@us370]; model memakai batas bawah 80%. Tanpa pemisah, Sn yang terkunci di *dross* naik dari 608 ke 880 kg/bulan dan NPV L2 turun dari US$0,59 juta ke US$0,16 juta. Pemisah *dross* karena itu adalah bagian inti rute, bukan opsi.
+Kristal harus diberi waktu untuk naik. Dengan selisih densitas sekitar 0,25 g/cm³ dan viskositas 2 mPa·s (perkiraan tim), hukum Stokes memberi 29 menit untuk kristal 50 µm naik setinggi 0,3 m, tetapi 12 jam untuk kristal 10 µm. Pendinginan karena itu dibuat lambat agar kristal tumbuh, dan waktu tahan dipastikan di uji lab.
 
-### 3.4 Cabang spesifikasi L1
+**Pemisah *dross*.** Padatan *dross* membawa lelehan sekitar 1,5 kg per kg padatan. Angka ini median *dross* Cu industri (0,8–2,8 kg/kg) [@us507; @us761]. Sumbernya *dross* sulfida pada *bullion* Pb, jadi hanya analogi. Mesin pemisah solder-*dross* mengembalikan 80–90% solder dari *dross* oksida [@us370], dan model memakai 80%. Tanpa pemisah, Sn di *dross* naik dari {=dross_sn} ke {=dross_sn_tanpa} kg per bulan dan NPV L2 turun dari US${=npv_l2} juta ke US${=npv_l2_tanpa} juta. Rute ini hanya layak dengan pemisah *dross*, dan pemulihan minimumnya {=pulih_min_l2}.
 
-Paduan S1 melanggar ISO 9453:2006 untuk Sn50/Sn60/Sn63 pada dua unsur: Cu 0,159% (batas 0,08%) dan Zn 0,559% (batas 0,001%) [@iso9453]. Tanpa koreksi, paduan itu bersaing dengan solder skrap pada ~53–55% nilai Sn [@rockaway], bukan pada *payable* paduan 85% yang diasumsikan untuk L1.
+## 3.4 Cabang L1: memenuhi spesifikasi solder
 
-Cabang L1 menambah dua langkah di *kettle* yang sama:
-- **Zn** dibuang lewat *drossing* klorida dengan NH₄Cl (2,5 kg/kg Zn, 1,5× stoikiometri). Zn teroksidasi sebelum Sn (Bab 2.4), sehingga Sn yang ikut terbuang kecil.
-- **Cu** sisa diikat sulfur sebagai Cu₂S (0,33 kg S/kg Cu, ~130% stoikiometri); Cu₂S dominan di bawah 250 °C.
+Paduan S1 ({=kadar_s1}% Sn) melanggar ISO 9453:2006 pada Cu (0,159% terhadap batas 0,08%) dan Zn (0,559% terhadap 0,001%) [@iso9453]. Kadar Sn-nya pun tidak masuk paduan mana pun di standar itu. Kesesuaian standar di sini bersifat wajib: produk pemanfaatan limbah B3 harus memenuhi SNI atau standar lain yang setara [@permenlhk6].
 
-Hasilnya: *dross* L1 141 kg/bulan membawa 51 kg Sn, reagen US$234/tahun, dan SO₂ ~11 kg/tahun ke kap isap. Produk L1 (47,8% Sn, Cu 0,080%, Zn 0,001%) sengaja di bawah rentang Sn50 (49,5–50,5% Sn), sehingga dijual ke produsen solder sebagai bahan baku, bukan solder jadi. Langkah ini menurunkan NPV L1 pada 4,4 t dari US$0,18 juta ke US$0,13 juta, tetapi tanpanya *payable* 85% tidak dapat dipertahankan.
+Tiga langkah di *kettle* yang sama memperbaikinya:
 
-Tiga parameter cabang ini belum bersumber (logam terbawa 3 kg/kg Zn dan Cu yang dibuang, porsi sulfur yang terbakar menjadi SO₂) dan diuji di Fase 0.
+- Zn dibuang dengan NH₄Cl (2,5 kg/kg Zn). Zn diklorinasi menjadi ZnCl₂ lebih dahulu daripada Sn.
+- Cu sisa diikat sulfur menjadi Cu₂S (0,33 kg S/kg Cu).
+- {=pb_tambah} kg Pb per bulan ditambahkan untuk menurunkan Sn ke 45%, sehingga produk masuk S-Pb55Sn45. Biaya bersihnya hanya US${=pb_tambah_usd} per tahun karena Pb itu ikut terjual.
 
-### 3.5 S2 distilasi vakum
+*Dross* cabang ini {=m_dross_l1} kg per bulan dan membawa {=sn_dross_l1} kg Sn. Logam yang terbawa per kg Zn dan Cu, serta porsi sulfur yang menjadi SO₂, adalah asumsi yang diuji di Fase 0.
 
-**Termodinamika.** Faktor pemisahan β_Pb = γ_Pb·p*_Pb/(γ_Sn·p*_Sn) dihitung dengan MIVM [@tao2000] memakai parameter dan tekanan uap Gao dkk. [@gao2018]. Implementasi mereproduksi Tabel 6 sumber itu dalam 0,5%. Pada 900–1.100 °C, β_Pb bernilai 8×10³ sampai 4,6×10⁴: Pb terkonsentrasi di uap, Sn di residu.
+**Kristalisasi sebagai alternatif.** Mendinginkan paduan S1 ke sedikit di atas 183 °C memberi cairan yang dapat diencerkan menjadi S-Sn60Pb40, solder yang lebih umum dipakai.
 
-**Tabel 3.3.** Suhu minimum agar residu mencapai kadar Pb tertentu (MIVM, kesetimbangan).
+**Tabel 3.3.** Kristalisasi paduan S1 menjadi solder Sn60Pb40 (aturan tuas; kristal dijual pada p0).
 
-| Tekanan | Pb 5% | Pb 1% | Pb 0,1% | Pb 0,05% (LME) |
+{{tabel:eutektik}}
+
+Opsi ini setara L1 bila solder Sn60Pb40 dibayar {=eut_pay0}–{=eut_pay3} nilai Sn (Tabel 3.3). Nilai itu masuk akal untuk solder jadi, sehingga kuotasinya diminta bersama kuotasi paduan. Opsi ini belum dimasukkan ke rute utama karena pemisahan kristal kaya Pb pada suhu itu belum berdata.
+
+## 3.5 S2 distilasi vakum
+
+**Faktor pemisahan.** β_Pb = γ_Pb·p*_Pb/(γ_Sn·p*_Sn) dihitung dengan MIVM [@tao2000] memakai parameter dan tekanan uap Gao dkk. [@gao2018]; implementasinya mereproduksi koefisien aktivitas di sumber itu dalam 0,5%. Pada 900–1.100 °C, β_Pb bernilai 8×10³ sampai 4,6×10⁴.
+
+**Titik desain.** S2 dijalankan pada 982 °C dan 1,2 Pa dengan Pb akhir 1%. Titik ini diambil dari operasi Metallo, yang melaporkan Pb 0,6–10% [@us938]. Kadar 1% berada di ujung baik rentang itu, jadi merupakan target yang optimistis. Bila hasilnya 3% Pb, NPV L2 turun dari US${=npv_l2} juta ke US${=npv_l2_pb3} juta. Uji kontinu pada 950 °C bahkan menyisakan 8% Pb [@jia2013].
+
+**Waktu dan luas.** Laju penguapan per luas dihitung dengan persamaan Hertz-Knudsen-Langmuir, J = α·γ_Pb·x_Pb·p*_Pb·√(M/2πRT). Koefisien α 0,13 diturunkan dari koefisien perpindahan massa yang dilaporkan di abstrak satu makalah [@zhao2017], dan luas evaporasi 9 m² berasal dari korelasi kapasitas tungku. Keduanya belum didukung data vendor, sehingga Tabel 3.4 memberi rentang.
+
+**Tabel 3.4.** Waktu distilasi per kampanye ({=sn_kampanye} kg Sn) menurut asumsi laju dan luas.
+
+{{tabel:kinetika}}
+
+Kapasitas tungku di *listing* penjual menyiratkan {=jam_listing} jam per kampanye. Kasus dasar berada di bawahnya, sedangkan kasus pesimis tiga kali lipat. Laju turun sekitar 49 kali dari Pb 52% ke 1%, sehingga luas evaporasi adalah butir pertama yang dimintakan jaminan vendor.
+
+**Apakah satu lintasan cukup untuk Pb 0,05%?** Secara termodinamika, ya. Dengan β_Pb ~10⁴, distilasi *batch* dari 52% ke 0,05% Pb hanya menguapkan {=rayleigh_sn} Sn (persamaan Rayleigh). Pembatasnya ialah laju yang sebanding dengan x_Pb, percikan, dan tekanan parsial Pb di atas lelehan. Tabel 3.4 menunjukkan bahwa satu lintasan *batch* memerlukan {=jam_dasar_lme} jam pada kasus dasar. Uji Fase 0 karena itu mengukur kurva Pb terhadap waktu, bukan satu titik akhir.
+
+**Tekanan tungku.** Tungku penjual dispesifikasikan 10–30 Pa [@chmm]. Pada 10 Pa, suhu harus naik ke {=t_10pa} °C dan NPV L2 US${=npv_l2_10pa} juta. Pada 30 Pa, batas suhu tungku 1.200 °C membuat Pb naik ke {=pb_30pa} dan NPV US${=npv_l2_30pa} juta. Tungku 10 Pa yang tetap dijalankan pada 982 °C hampir menghapus nilai proyek (US${=npv_l2_10pa_982} juta). Jaminan vendor karena itu harus menyebut pasangan tekanan dan suhu.
+
+## 3.6 Tahap akhir: berhenti di *crude tin* atau lanjut
+
+*Crude tin* S2 memuat 1,0% Pb dan 0,33% Cu. Tiga cara menaikkannya ke ≥99,85% Sn dibandingkan pada Tabel 3.5.
+
+**Tabel 3.5.** Opsi tahap akhir.
+
+| Opsi | Prinsip | Hasil yang dilaporkan | Kendala | Status |
 |---|---|---|---|---|
-| 1,2 Pa | 853 °C | 953 °C | 1.121 °C | 1.164 °C |
-| 5 Pa | 941 °C | 1.058 °C | 1.244 °C | 1.282 °C |
-| 10 Pa | 989 °C | 1.117 °C | 1.308 °C | 1.342 °C |
+| L3: elektrorefining sulfat | Pb mengendap sebagai PbSO₄; Sb, Bi, As, Ag ke *slime* | 99,998% Sn dari anode 2,16% Pb [@ep409] | CAPEX tambahan US${=capex_s3_tambah} ribu; air asam dan *slime* | Bila Ag umpan ≥{=ag} atau skala ≥{=x23} t |
+| L3v: sulfur + lintasan vakum kedua (VD2) | Cu diikat sulfur; Pb diuapkan lagi pada 1.049 °C, 0,5 Pa | Pb 0,0011% [@us022] | Ag, Bi, dan As tinggal di produk; Sb tersisih sebagian | Bila assay lolos (Tabel 3.6) |
+| *Crystallizer* setelah S2 | Kristal kaya Sn; cairan kaya Pb didaur | Pb 0,24% dari umpan ~1% Pb [@us022] | Di atas batas 0,050% | Ditolak |
 
-Satu lintasan pada 1,2 Pa memerlukan ≥953 °C untuk *crude tin* 1% Pb (Tabel 3.3). Untuk Pb 0,05%, suhunya mendekati titik didih Sn murni pada tekanan itu (1.235 °C), sehingga Sn ikut menguap. Inilah dasar termodinamika mengapa kelas LME tidak dicapai dalam satu lintasan.
+L3v memakai tungku S2 yang sama dan menambah CAPEX US${=capex_l3v_tambah} ribu, kurang dari sepertiga tambahan elektrorefining. Kelemahannya, pengotor yang tidak menguap tetap berada di produk.
 
-**Titik desain.** S2 dijalankan pada 982 °C dan 1,2 Pa, titik industri Metallo untuk paduan Sn-Pb yang menghasilkan *crude tin* ~1% Pb [@us938]. MIVM memberi 0,65% Pb di titik itu, jadi titik desain berada 29 K di atas kesetimbangan. Pembanding lain lebih pesimis: pabrik pada paten CN101570827B menyisakan Pb 10–100× di atas kesetimbangan (ΔT 185–323 K) [@cn827], tetapi umpannya paduan ber-Sb 6–13%. Koreksi itu dipakai hanya sebagai batas atas Monte Carlo. Sn di kondensat memakai data industri tahap 1 (0,73%, rentang 0,61–0,85%) [@cn827], bukan nilai kesetimbangan 0,012%, karena percikan dan *entrainment* pada *throughput* industri.
+**Tabel 3.6.** Kadar maksimum unsur minor di umpan agar produk L3v memenuhi kimia Sn99,85.
 
-**Tekanan tungku.** Tungku penjual dispesifikasikan 10–30 Pa [@chmm]. Tekanan lebih buruk dikompensasi dengan suhu sampai batas tungku 1.200 °C (asumsi konservatif [@dming]). Pada 10 Pa suhu naik ke 1.146 °C dan NPV L2 hampir tidak berubah (0,58 vs 0,59); pada 30 Pa Pb *crude tin* naik ke 1,67% dan NPV L2 0,53. Kasus yang merugikan adalah tungku 10 Pa yang dijalankan tanpa menaikkan suhu: NPV L2 jatuh ke 0,21. Karena itu, gerbang G1 memakai tekanan dan suhu yang dijamin vendor, bukan spesifikasi katalog.
+{{tabel:minor}}
 
-**Kinetika dan ukuran tungku.** Kesetimbangan tidak menyatakan waktu. Laju penguapan per luas permukaan dihitung dengan persamaan Hertz-Knudsen-Langmuir,
+Data yang ada tidak mendukung L3v. Sb terukur (0,125%) melebihi batas {=sb_maks}, dan Ag 0,03% sudah menghabiskan anggaran total pengotor. Pb 0,03% yang dipakai model berasal dari satu contoh paten; garis gelembung MIVM pada kondisi VD2 memberi {=pb_gelembung_vd2}, yang hanya terlampaui bila kondensor menahan tekanan parsial Pb jauh di bawah tekanan ruang. Pada simulasi Monte Carlo (Bab 6), produk L3v memenuhi semua batas hanya di {=p_lolos} iterasi. Produk yang gagal dijual setara *crude tin*.
 
-J = α·γ_Pb·x_Pb·p*_Pb·√(M/2πRT),
+Kajian ini karena itu merekomendasikan berhenti di *crude tin*. Assay Ag, Sb, Bi, dan As pada tiga sampel kemudian menentukan apakah salah satu tahap akhir dibuka:
 
-dengan α efektif 0,13 yang diturunkan dari koefisien perpindahan massa Pb terukur 2,7×10⁻⁶ sampai 1,9×10⁻⁵ m/s pada 1.200–1.400 K [@zhao2017]. Nilai α ini sudah memuat hambatan difusi di lelehan. Laju turun ~49 kali dari Pb 52% ke 1%, jadi sebagian besar waktu habis untuk persen Pb terakhir. Pada luas evaporasi 9 m² (turunan ~1,5 m² per t/hari tungku *multi-tray*, bukan data vendor), satu kampanye S2 (872 kg Sn) selesai dalam 3,7 jam dan VD2 dalam 0,9 jam, di bawah 7,3 jam yang tersirat dari kapasitas *listing*. Operasi kontinu pada keluaran 1% Pb butuh luas berkali lipat, karena laju akhir yang rendah berlaku di seluruh lelehan; itulah alasan tungku industri memakai *tray* bertingkat. Luas evaporasi dan jam operasi per siklus termal dimintakan ke vendor bersama jaminan tekanan **[TM2]**.
+1. Sb ≤{=sb_maks}, As ≤{=as_maks}, dan Ag ≤{=ag_maks}: uji VD2.
+2. Ag ≥ ambang skala operasi ({=ag} pada 7,5 t; {=ag_30} pada 30 t): pertimbangkan elektrorefining.
+3. Selain itu: tetap di *crude tin*.
 
-### 3.6 Tahap akhir: ke kelas LME atau berhenti di *crude tin*
+## 3.7 Jawaban RM2
 
-*Crude tin* S2 (98,6% Sn; 1,0% Pb; 0,33% Cu) belum memenuhi spesifikasi LME: Sn ≥99,85%, Pb ≤0,050%, Cu ≤0,050% [@lme]. Tiga opsi tahap akhir dibandingkan (Tabel 3.4).
-
-**Tabel 3.4.** Opsi tahap akhir ke spesifikasi LME.
-
-| Opsi | Prinsip | Pb produk | Kendala | Status |
-|---|---|---|---|---|
-| L3: elektrorefining sulfat (S3) | Pb mengendap sebagai PbSO₄ | 99,998% Sn dari anode 2,16% Pb [@ep409] | CAPEX dan operator terbesar; *slime* PbSO₄ dan air asam | Dimodelkan; Ag ke *slime* dan dibayar |
-| L3b: *crystallizer* setelah S2 | Kristal kaya Sn, cairan kaya Pb didaur | 0,24% dari umpan ~1% Pb [@us022] | Di atas batas LME 0,050%; tipe Yunnan dirancang untuk umpan Pb >15% dan 5–30 t/hari | Ditolak |
-| L3v: sulfur + VD2 | Cu diikat sulfur; Pb diuapkan lagi pada 1.049 °C, 0,5 Pa | 0,0011% di Metallo VD2 [@us022]; model memakai 0,03% | Sb, Bi, As, Ag tidak tersisih dan tinggal di produk | Dimodelkan, bersyarat assay |
-
-**L3v.** Lintasan kedua memakai tungku S2 yang sama, yang pada skala REMIND hanya terpakai 3%. Tambahannya: pompa Roots dan rotari untuk 0,5 Pa, *kettle* sulfur untuk Cu, serta perpipaan dan *cold trap*, dengan CAPEX alat terpasang US$69 ribu. Pembandingnya, blok elektrorefining S3 berharga US$223 ribu termasuk *scrubber* kabut asam. Pada 7,5 t, L3v memberi perolehan Sn 79,1% dan produk 99,88% Sn.
-
-**Anggaran pengotor L3v.** LME membatasi total pengotor 0,15% dan Sb 0,050% [@lme]. L3v tidak punya *slime*, jadi Ag, Cu, Pb, dan Sb sisa tinggal di produk. Pada base (Sb umpan 0,03%, Ag 0,02%), Sb produk 0,015% dan total pengotor 0,130%: lolos. Tabel 3.5 memberi batas umpan.
-
-**Tabel 3.5.** Kadar maksimum unsur minor di umpan agar produk L3v lolos LME.
-
-| Unsur | Batas LME | Penyisihan di S2 dan VD2 | Kadar maks. di umpan | Terukur di solder 60/40 bekas [@ferrell1976] |
-|---|---|---|---|---|
-| Sb | 0,050% | 83% ke *overhead* VD2 (inferensi satu tabel paten [@us022]) | 0,10% | 0,125% (2 lot) |
-| Bi | 0,030% | 95–99% ikut Pb ke kondensat S2 | 0,21% | <0,002–0,02% |
-| As | 0,030% | 40–80% menguap di S2 (orde besar) | 0,017% | tidak diukur |
-| Ag | total ≤0,15% | tidak menguap [@us938] | ~0,04% | 179 ppm (1 lot) |
-
-Bi bukan kendala karena ikut Pb ke kondensat. Sb dan As menjadi assay yang menentukan bersama Ag. Bila salah satunya di atas batas, produk L3v dijual setara *crude tin* (*payable* 93%), dan NPV turun dari 0,66 ke 0,41.
-
-**Elektrorefining (L3)** tetap relevan pada dua kondisi: Ag umpan cukup tinggi untuk dibayar sebagai *slime*, atau skala besar. Ambang Ag agar L3 mengalahkan L2 adalah 0,088% pada 7,5 t dan 0,030% pada 30 t (Bab 5). Pada L3, Sb, Bi, dan As ~93% ke *slime* (batas bawah pada elektrolit fluosilikat [@yang2025]; partisi pada elektrolit sulfat belum terverifikasi).
-
-**Aturan pemilihan tahap akhir:**
-1. Assay ICP-OES Ag, Sb, Bi, dan As pada tiga sampel solder.
-2. Bila Sb ≤0,10%, As ≤0,017%, dan Ag ≤~0,04%: tambahkan VD2 (L3v).
-3. Bila Ag di atas ambang skala operasi: pertimbangkan S3 (L3).
-4. Bila tidak keduanya: berhenti di *crude tin* (L2).
-
-### 3.7 Jawaban RM2
-
-Rute yang dipilih adalah S0 *liquation* (250–350 °C), S1 *drossing* Cu₆Sn₅ pada ~250 °C dengan pemisah *dross*, dan S2 distilasi vakum pada 982 °C dan 1,2 Pa dalam tungku *tray* bertingkat yang dijalankan per kampanye. Distilasi dipilih karena tanpa reagen dan mengubah Pb menjadi produk. Kristalisasi ditolak karena umpan berada di sisi kaya Pb dari eutektik, dan *crystallizer* setelah S2 tidak mencapai batas Pb LME. Tahap akhir ditentukan assay: VD2 di tungku yang sama bila Sb, As, dan Ag rendah; elektrorefining hanya bila Ag tinggi atau skala besar.
+Rute yang dipilih ialah *liquation* pada 250–350 °C, *drossing* Cu₆Sn₅ pada 250 °C dengan pemisah *dross*, dan distilasi vakum pada 982 °C dan 1,2 Pa dalam tungku *tray* bertingkat yang dijalankan per kampanye. Distilasi dipilih karena tidak memerlukan reagen dan mengubah Pb menjadi produk. Tahap akhir ke ≥99,85% Sn ditunda sampai assay umpan tersedia.

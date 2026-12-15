@@ -44,14 +44,17 @@ r = 0,87 berarti unsur lain tidak berubah terhadap massa sampel (hanya pengencer
 | V1 (PR-04, kondisi dasar) | 0,79 |
 | Y2 tanpa flux | 1,10 |
 | Y2 dengan flux | 1,08 |
+| PCB TV CRT 1980–2005 | 1,34 |
+| Residu shredder TV LCD | 0,76 |
 | Solder Sn63Pb37 / Sn60Pb40 | 1,70 / 1,50 |
 
-Hipotesis oksidasi selektif: bila Pb pulih penuh dan perubahan rasio berasal dari Sn yang masuk dross tungku pembongkar. Baris pertama adalah besar efek kondisi tungku (Sn yang lebih sedikit terkutip bila REMIND beroperasi pada kondisi V1 dibanding Y2). Dua baris berikutnya adalah Sn yang hilang di hulu pada operasi sekarang bila solder asal board berkomposisi standar.
+Hipotesis oksidasi selektif: bila Pb pulih penuh dan perubahan rasio berasal dari Sn yang masuk dross tungku pembongkar. Baris pertama adalah besar efek kondisi tungku (Sn yang lebih sedikit terkutip bila REMIND beroperasi pada kondisi V1 dibanding Y2). Tiga baris berikutnya adalah Sn yang hilang di hulu pada operasi sekarang menurut tiga anggapan rasio asal.
 
 | Skenario | Sn hilang | Sn (kg/bulan, 7,5 t) | Nilai Sn terkandung (US$ juta/th) |
 |---|---|---|---|
 | Kondisi V1 terhadap Y2 (efek kondisi tungku) | 28% | 926 | 0,45 |
 | Y2 flux terhadap solder asal Sn60Pb40 | 28% | 1.251 | 0,61 |
 | Y2 flux terhadap solder asal Sn63Pb37 | 36% | 1.860 | 0,91 |
+| Y2 flux terhadap PCB TV CRT utuh | 19% | 760 | 0,37 |
 
-Hipotesis ini belum terbukti: rasio rendah juga bisa berasal dari solder kaya-Pb di komponen atau dari jenis board yang berbeda. Yang membedakan keduanya adalah assay dross tungku pembongkar (Sn dan Pb) dan keterangan beda kondisi V1/Y2 dari REMIND. Bila hipotesis benar, kehilangan Sn di hulu sebanding atau lebih besar daripada seluruh nilai tambah pemurnian hilir, dan menurunkan suhu, waktu kontak udara, atau menutup lelehan dengan flux di tungku pembongkar adalah tuas termurah.
+Hipotesis ini belum terbukti dan bukan satu-satunya penjelasan. Tiga bukti tandingan: (1) PCB TV utuh sendiri memiliki Sn/Pb 1,34 (CRT) dan 0,76 (LCD), sehingga V1 dan Y2 berada di dalam rentang variasi jenis board; (2) Zn lebih mudah teroksidasi daripada Sn tetapi masih tersisa ~0,6–1,1% di solder; (3) kehilangan 28–36% berarti 1,6–2,4 t SnO₂/bulan, aliran yang seharusnya terlihat di lantai pabrik. Angka terhadap Sn63Pb37 karena itu batas atas. Yang membedakan adalah assay Sn dan Pb di dross tungku pembongkar dan keterangan beda kondisi V1/Y2 dari REMIND.

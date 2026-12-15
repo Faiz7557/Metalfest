@@ -43,6 +43,10 @@ SN_UMPAN_KG = 3253        # Sn umpan model pada 7,5 t solder/bulan (output_case0
 HARGA_SN = 40825          # US$/t, brief
 
 
+# Sn/Pb PCB TV utuh: CRT 1980-2005, 10 sampel komposit (Adie dkk. 2017); residu shredder TV LCD (JSDEWES pid7.0312)
+BOARD = {"PCB TV CRT 1980–2005": 4.21 / 3.15, "Residu shredder TV LCD": 10.87 / 14.24}
+
+
 def faktor_total(e):
     """Rasio total logam terukur (dengan/tanpa flux) = perubahan terukur / perubahan ternormalisasi."""
     return (1 + TERUKUR[e]) / (Y2F[e] / Y2[e])
@@ -82,6 +86,7 @@ def cek():
     assert urut[0] == "2/3Al2O3" and urut[1] == "2ZnO" and urut.index("SnO2") < urut.index("2PbO") < urut.index("2Cu2O")
     assert tukar_sn_pbo(623)[1] > 1e10
     z_lo, z_hi = porsi_zn(0.65)[1], porsi_zn(1 / faktor_total("Sn"))[1]
+    assert min(BOARD.values()) < rasio(V1) < rasio(Y2F) < max(BOARD.values())
     assert 0.25 < z_lo < z_hi < 0.55, (z_lo, z_hi)
 
 
@@ -119,25 +124,28 @@ def laporan():
     L += ["## 4. Rasio Sn/Pb: tungku pembongkar mengubah rasio jauh lebih besar daripada flux", "",
           "| Sampel | Sn/Pb |", "|---|---|", f"| V1 (PR-04, kondisi dasar) | {ang(rasio(V1), '.2f')} |",
           f"| Y2 tanpa flux | {ang(rasio(Y2), '.2f')} |", f"| Y2 dengan flux | {ang(rasio(Y2F), '.2f')} |",
+          *[f"| {k} | {ang(v, '.2f')} |" for k, v in BOARD.items()],
           "| Solder Sn63Pb37 / Sn60Pb40 | 1,70 / 1,50 |", ""]
     L += ["Hipotesis oksidasi selektif: bila Pb pulih penuh dan perubahan rasio berasal dari Sn yang masuk dross "
           "tungku pembongkar. Baris pertama adalah besar efek kondisi tungku (Sn yang lebih sedikit terkutip bila "
-          "REMIND beroperasi pada kondisi V1 dibanding Y2). Dua baris berikutnya adalah Sn yang hilang di hulu pada "
-          "operasi sekarang bila solder asal board berkomposisi standar.", "",
+          "REMIND beroperasi pada kondisi V1 dibanding Y2). Tiga baris berikutnya adalah Sn yang hilang di hulu pada "
+          "operasi sekarang menurut tiga anggapan rasio asal.", "",
           "| Skenario | Sn hilang | Sn (kg/bulan, 7,5 t) | Nilai Sn terkandung (US$ juta/th) |",
           "|---|---|---|---|"]
     h = hilang_sn(rasio(Y2), rasio(V1))
     baris = [("Kondisi V1 terhadap Y2 (efek kondisi tungku)", h, SN_UMPAN_KG * h)]
-    for nama, r0 in (("Y2 flux terhadap solder asal Sn60Pb40", 1.5), ("Y2 flux terhadap solder asal Sn63Pb37", 63 / 37)):
+    for nama, r0 in (("Y2 flux terhadap solder asal Sn60Pb40", 1.5), ("Y2 flux terhadap solder asal Sn63Pb37", 63 / 37),
+                     ("Y2 flux terhadap PCB TV CRT utuh", BOARD["PCB TV CRT 1980–2005"])):
         h = hilang_sn(r0, rasio(Y2F))
         baris.append((nama, h, SN_UMPAN_KG * h / (1 - h)))
     for nama, h, kg in baris:
         L.append(f"| {nama} | {ang(h, '.0%')} | {ang(kg, ',.0f')} | {ang(kg * 12 / 1000 * HARGA_SN / 1e6, '.2f')} |")
-    L += ["", "Hipotesis ini belum terbukti: rasio rendah juga bisa berasal dari solder kaya-Pb di komponen atau dari "
-          "jenis board yang berbeda. Yang membedakan keduanya adalah assay dross tungku pembongkar (Sn dan Pb) dan "
-          "keterangan beda kondisi V1/Y2 dari REMIND. Bila hipotesis benar, kehilangan Sn di hulu sebanding atau "
-          "lebih besar daripada seluruh nilai tambah pemurnian hilir, dan menurunkan suhu, waktu kontak udara, "
-          "atau menutup lelehan dengan flux di tungku pembongkar adalah tuas termurah.", ""]
+    L += ["", "Hipotesis ini belum terbukti dan bukan satu-satunya penjelasan. Tiga bukti tandingan: (1) PCB TV utuh sendiri "
+          "memiliki Sn/Pb 1,34 (CRT) dan 0,76 (LCD), sehingga V1 dan Y2 berada di dalam rentang variasi jenis board; "
+          "(2) Zn lebih mudah teroksidasi daripada Sn tetapi masih tersisa ~0,6–1,1% di solder; (3) kehilangan 28–36% "
+          "berarti 1,6–2,4 t SnO₂/bulan, aliran yang seharusnya terlihat di lantai pabrik. Angka terhadap Sn63Pb37 karena "
+          "itu batas atas. Yang membedakan adalah assay Sn dan Pb di dross tungku pembongkar dan keterangan beda kondisi "
+          "V1/Y2 dari REMIND.", ""]
     return "\n".join(L)
 
 

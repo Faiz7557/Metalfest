@@ -1,54 +1,81 @@
-<!-- Draf G3. Menjawab Q3 (dimensi K3 dan lingkungan). Sumber: EA/lampiran/Lampiran_K_K3_lingkungan.md, Lampiran_L_peta_jalan.md, model §4, §5c, §5g. Bab ini dapat dipindah ke lampiran bila batas halaman TM2 ketat. -->
+# 7. PASAR, STATUS PRODUK, K3, DAN PERIZINAN
 
-## 7. K3, LINGKUNGAN, DAN PERIZINAN
+## 7.1 Siapa yang dapat membeli
 
-*Bab ini menjawab dimensi K3 dan lingkungan dari Q3: bahaya apa yang timbul, bagaimana dikendalikan, berapa biayanya, dan izin apa yang menentukan jadwal.*
+Permendag 6/2026 melarang ekspor paduan timah (pos 8001.20), sisa dan skrap timah (8002.00), dan timah batangan dengan Sn <99,9% atau Pb >0,030% [@permendag6]. Larangan itu mencakup solder kasar, *dross*, L1, L2, dan L3v. Hanya katode L3 yang memenuhi kadar ekspor. Produsen solder yang mengekspor pun diarahkan memakai timah batangan yang dibeli lewat bursa dalam negeri atau diimpor [@permendag5], sehingga Sn dari REMIND hanya dapat masuk ke produk untuk pasar domestik.
 
-### 7.1 Bahaya utama dan pengendaliannya
+Tabel 7.1 mendaftar calon pembeli di dalam negeri.
 
-Pb adalah bahaya dominan di semua tahap. Paparan tertinggi terjadi bukan saat distilasi, melainkan saat pembersihan kondensor dan pemanenan kondensat Pb, serta saat mengangkat *dross* dari *kettle*.
+**Tabel 7.1.** Calon pembeli domestik (kebijakan beli dan harga belum dipublikasikan).
 
-**Tabel 7.1.** Matriks bahaya dan pengendalian per tahap.
-
-| Tahap | Bahaya | Pengendalian teknik | Pengendalian administratif dan APD |
+| Produk | Volume REMIND (t/tahun) | Calon pembeli | Dasar |
 |---|---|---|---|
-| S0–S1 *kettle* | Uap dan debu Pb, percikan logam cair | LEV dan *baghouse* ~5.000 cfm; *kettle* tertutup | Respirator, pakaian tahan panas, prosedur *skimming* |
-| S0 *skim* dan S1 *dross* | Al basah melepaskan gas; arsin dan stibin bila ada As dan Sb | Penyimpanan kering dan beratap | Larangan pembasahan *dross* |
-| Cabang L1 | Uap NH₄Cl dan ZnCl₂; SO₂ dari sulfur | Kap isap | Dosis bertahap |
-| S2 dan VD2 | Permukaan ~1.000 °C; debu Pb saat panen kondensat; oli pompa vakum ber-Pb | Perluasan LEV/*baghouse* ~2.000 cfm; *interlock* tungku | Dua operator hadir bersama; tidak ada kerja sendirian di tungku |
-| S3 (bila L3) | Kabut asam sulfat, *slime* PbSO₄ | *Scrubber* kabut asam | Pengelolaan elektrolit dan *bleed* |
+| L1, S-Pb55Sn45 | 68 | PT Solder Tin Andalan Indonesia, Batam (solder 2.000 t/tahun); PT Timah Industri, Cilegon (solder 2.100 t/tahun) | [@stania; @timahindustri] |
+| L2, *crude tin* | 32 | *Smelter* timah yang mendaur *dross* dan *hardhead*, seperti PT Timah | [@ptimah] |
+| Kondensat Pb | 34,5 | *Smelter* Pb sekunder: PT Non Ferindo Utama, Tangerang; PT Muhtomas, Cikarang | [@kompas2018] |
+| *Dross* S1 | 13 | Pemanfaat limbah B3 berizin; *smelter* timah | [@pp22] |
 
-Batas yang dipantau:
-- Pb di udara tempat kerja: nilai ambang batas 0,05 mg/m³ [@permenaker5].
-- Pb darah pekerja: <30 µg/100 ml (indeks pajanan biologis, Lampiran K).
-- Emisi cerobong: Pb 5 mg/Nm³ dan partikulat 150 mg/Nm³, mengacu baku mutu peleburan timah [@permenlh4].
+Volume REMIND kecil terhadap kapasitas pembeli: L1 setara 3% kapasitas satu pabrik solder. Serapan bukan kendala; yang belum diketahui ialah kesediaan menerima bahan sekunder, harga, lot minimum, dan termin bayar. Solder bertimbal juga pasar yang menyusut, sehingga L1 lebih rentan daripada L2 dalam jangka panjang.
 
-Biaya pengendalian ini sudah masuk CAPEX (US$120–185 ribu per level, Tabel 5.1) dan anggaran lab, K3, dan B3 per level (US$33–51 ribu/tahun). Pemantauan Pb darah ~Rp100 ribu per sampel, kecil terhadap anggaran itu.
+## 7.2 Status limbah B3
 
-### 7.2 Residu dan statusnya
+Solder kasar berasal dari limbah elektronik B3, jadi unit ini adalah kegiatan pemanfaatan limbah B3 sebagai bahan baku. Permen LHK 6/2021 Pasal 109 mensyaratkan produknya memenuhi SNI atau standar lain yang setara, serta baku mutu lingkungan [@permenlhk6]. Tabel 7.2 menilai tiap produk terhadap syarat itu.
 
-| Residu | Massa (kg/bulan, 7,5 t) | Status dan tujuan |
+**Tabel 7.2.** Standar acuan dan risiko status per produk (penilaian tim, perlu konfirmasi Kementerian Lingkungan Hidup).
+
+| Produk | Standar setara | Risiko tetap berstatus limbah B3 | Akibat bila tetap limbah B3 |
+|---|---|---|---|
+| L1 | ISO 9453, S-Pb55Sn45 | Rendah setelah penyesuaian kadar | Pembeli terbatas pada pemegang izin; perlu manifes |
+| L2 | Tidak ada standar untuk *crude tin* | Tinggi | Hanya *smelter* berizin pemanfaatan |
+| L3v, L3 | BS EN 610, Sn99,85 | Rendah bila assay lolos | – |
+| Kondensat Pb | ASTM B29 tidak terpenuhi tanpa pemurnian | Tinggi | Hanya *smelter* Pb berizin |
+
+L2 adalah level dengan nilai tertinggi sekaligus status paling lemah. Karena pembeli alaminya, *smelter* timah, memang memerlukan izin yang sama untuk mengolah *dross*, risiko ini dapat ditanggung, asalkan izin pembeli diperiksa sebelum tungku dipesan. Bila tidak ada *smelter* berizin yang berminat, rute berhenti di L1.
+
+## 7.3 Jalur izin
+
+Tenggat di Tabel 7.3 hanya waktu pemerintah. Penyusunan dokumen dan konsultasi publik memerlukan waktu lebih lama, sehingga kajian ini memakai 12 bulan setelah Fase 0 (asumsi tim). Jalur UKL-UPL tertutup selama unit digolongkan peleburan timah hitam.
+
+**Tabel 7.3.** Izin utama.
+
+| Izin | Dasar | Waktu penilaian pemerintah | Catatan |
+|---|---|---|---|
+| AMDAL, KBLI 24202 | Permen LHK 4/2021 Lampiran I: "semua besaran industri peleburan timah hitam" [@permenlhk4] | ≤50 hari kerja penilaian, ≤10 hari kerja keputusan; perbaikan ≤30 hari kerja per putaran [@pp28] | Jalur dasar, karena S2 memisahkan dan menjual Pb |
+| Persetujuan teknis emisi dan limbah B3 | PP 28/2025 Pasal 80 dan 83 [@pp28] | ≤30 hari kerja (emisi); ≤16 hari kerja (limbah B3) | Syarat permohonan persetujuan lingkungan |
+| RKL-RPL rinci di kawasan industri | PP 28/2025 Pasal 102 [@pp28] | Disahkan pengelola kawasan | Jalur cepat bila AMDAL kawasan mencakup peleburan Pb |
+| Surat Kelayakan Operasional | PP 22/2021 [@pp22] | Sebelum operasi | Uji emisi saat komisioning |
+
+{{gambar:peta_jalan.png|Gambar 7.1. Peta jalan pada jalur AMDAL dengan CAPEX kumulatif.}}
+
+Bila Fase 0 dimulai awal 2027, L1 beroperasi sekitar akhir 2028 (Gambar 7.1). Jendela rencana REMIND, 1–3 tahun sejak Mei 2025, berakhir Mei 2028. Satu-satunya cara memenuhi jendela itu ialah menempatkan unit di kawasan industri yang AMDAL-nya mencakup peleburan Pb. Dilihat dari bulan pertama Fase 0, NPV L2 US${=npv0_l2_amdal} juta pada jalur AMDAL dan US${=npv0_l2_cepat} juta pada jalur kawasan industri.
+
+## 7.4 Bahaya dan pengendalian
+
+Pb adalah bahaya utama di semua tahap. Paparan tertinggi terjadi saat membersihkan kondensor, memanen kondensat, dan mengangkat *dross*. Tabel 7.4 memuat pengendaliannya.
+
+**Tabel 7.4.** Bahaya dan pengendalian per tahap (rincian di Lampiran K).
+
+| Tahap | Bahaya | Pengendalian teknik | Administratif dan APD |
+|---|---|---|---|
+| S0–S1 | Uap dan debu Pb; percikan logam | Pengisap lokal dan *baghouse* ~5.000 cfm; *kettle* tertutup | Respirator P100; ladel dipanaskan dahulu |
+| Penyimpanan *skim* dan *dross* | Al lembap melepas H₂; arsin dan stibin bila ada As atau Sb | Ruang kering berventilasi; detektor gas | Larangan pembersihan basah |
+| Cabang L1 | Uap NH₄Cl dan ZnCl₂; SO₂ ~{=so2_l1} kg/tahun | Pengisap lokal dan *scrubber* alkali | Dosis bertahap |
+| S2 | Permukaan ~1.000 °C; debu Pb; kebocoran air pendingin | *Interlock* pintu; kondensor; filter buangan pompa | Dua operator; tungku dibuka setelah dingin |
+| S3 (bila L3) | Kabut H₂SO₄; *slime* PbSO₄ | *Scrubber* kabut asam; tanggul 110% | LOTO; penanganan basah |
+
+Batas yang dipantau ialah Pb udara kerja 0,05 mg/m³ dan Pb darah 30 µg/100 ml [@permenaker5], serta emisi cerobong Pb 5 mg/Nm³ dan partikulat 150 mg/Nm³ sebagai acuan desain [@permenlh4]. Pb darah setiap pekerja diukur sebelum mulai bekerja, lalu tiap enam bulan; pekerja di atas batas dipindahkan dari area Pb. Pekerja hamil atau menyusui tidak ditempatkan di area Pb. Satu petugas K3 bersertifikat memegang program ini, dan biayanya masuk anggaran supervisi dan K3 per level.
+
+## 7.5 Residu
+
+Tabel 7.5 memuat residu dan tujuannya. Semuanya keluar dengan manifes ke pihak berizin.
+
+**Tabel 7.5.** Residu pada 7,5 t solder/bulan (kg/bulan).
+
+| Residu | Massa | Tujuan |
 |---|---|---|
-| *Skim* S0 (Al, oksida) | 890 | Limbah B3; Sn+Pb basah dipulihkan lewat *sweating* sebelum diserahkan |
-| *Dross* S1 (Cu₆Sn₅, oksida) | 1.102 | Diserahkan ke pemanfaat limbah B3 berizin dengan kompensasi [@pp22]; opsi *smelter* Sn (Bab 5.5) |
-| *Dross* L1 (ZnCl₂, Cu₂S) | 141 | Limbah B3 (hanya pada level L1) |
-| *Slime* S3 | 101 | Ke *refiner* logam mulia bila Ag dibayar (hanya pada L3) |
-| Oli pompa vakum | kecil | Limbah B3 |
+| *Skim* S0 (Al, oksida) | {=m_skim_s0} | Pengolah limbah B3 atau peleburan Al sekunder berizin |
+| *Dross* S1 (Cu₆Sn₅, oksida) | {=m_dross_s1} | Pemanfaat limbah B3 berizin, dengan kompensasi |
+| *Dross* L1 (ZnCl₂, Cu₂S) | {=m_dross_l1} | Pengolah limbah B3; hanya pada L1 |
+| *Slime* S3 | {=m_slime_s3} | Pemurni logam mulia; hanya pada L3 |
 
-Status produk perlu ditanyakan bersama kuotasi. Bila paduan, *crude tin*, atau kondensat tetap berstatus limbah B3, hanya pemegang izin yang boleh membelinya, sehingga daftar pembeli menyempit.
-
-### 7.3 Perizinan dan jadwal
-
-Unit pemurnian memerlukan perubahan Persetujuan Lingkungan REMIND dan Surat Kelayakan Operasional untuk instalasi pengendali emisi [@pp22]. Jalurnya menentukan jadwal:
-- **Jalur AMDAL**: ~18 bulan sampai konstruksi L1; biaya dokumen asumsi Rp0,65 miliar.
-- **Jalur UKL-UPL**: ~9 bulan; biaya asumsi Rp0,15 miliar.
-
-Kedua biaya belum didukung penawaran **[TM2]**. Kriteria wajib AMDAL dan pengaruh PP 28/2025 belum dibaca, sehingga jalur yang berlaku belum dapat dipastikan.
-
-Jadwal ini bertemu jendela rencana REMIND, yaitu fasilitas pemurnian dalam 1–3 tahun sejak Mei 2025, yang berakhir ~Mei 2028 [@remind2025]. Pada jalur AMDAL, L1 baru beroperasi ~akhir 2028, di luar jendela itu. Hanya jalur UKL-UPL yang masuk. Penundaan izin menurunkan NPV semua level dengan besar yang hampir sama (Tabel 5.7), jadi jalur izin memengaruhi kapan, bukan level mana.
-
-*Gambar 7.1. Peta jalan bergerbang dari Fase 0 sampai L2/L3v (`EA/lampiran/gambar/peta_jalan.png`).* **[Perlu diperbarui: tambah gerbang G2v dan Gh]**
-
-### 7.4 Ringkasan
-
-Bahaya terbesar adalah Pb pada pembersihan kondensor dan penanganan *dross*, bukan suhu tungku. Pengendaliannya menambah US$120–185 ribu CAPEX per level, pos yang tidak ada di estimasi awal tetapi menjadi syarat izin. Jalur izin, bukan teknologi, menentukan apakah unit dapat beroperasi dalam jendela rencana REMIND.
+Bila *dross* S1 harus dibayar pengolahannya alih-alih dijual, NPV L2 berubah US${=d_dross_b3} ribu. Harga *dross* karena itu ditanyakan bersama kuotasi produk.
