@@ -1,0 +1,1032 @@
+[
+ {
+  "start": 3.73,
+  "spk": "Dodi",
+  "text": "Kak, aku disuruh baca laporan ini. Judulnya aja udah bikin pusing: Distilasi Vakum Bertahap."
+ },
+ {
+  "start": 9.87,
+  "spk": "Kak Mira",
+  "text": "Hehe, wajar. Laporan ini ditulis untuk juri yang paham metalurgi. Tapi isinya sebenarnya cerita yang sederhana."
+ },
+ {
+  "start": 16.53,
+  "spk": "Dodi",
+  "text": "Cerita apa?"
+ },
+ {
+  "start": 19.73,
+  "spk": "Kak Mira",
+  "text": "Cerita tentang solder bekas yang dijual murah, padahal di dalamnya ada logam mahal."
+ },
+ {
+  "start": 25.6,
+  "spk": "Kak Mira",
+  "text": "Kita jalan pelan-pelan. Setiap ada istilah teknis, kartunya muncul di kanan, dan aku jelaskan dulu artinya."
+ },
+ {
+  "start": 32.27,
+  "spk": "Dodi",
+  "text": "Oke. Janji ya, jangan langsung pakai rumus."
+ },
+ {
+  "start": 36.0,
+  "spk": "Kak Mira",
+  "text": "Janji. Ini peta perjalanan kita hari ini."
+ },
+ {
+  "start": 39.73,
+  "spk": "Kak Mira",
+  "text": "Masalahnya, kenapa flux gagal, empat tahap pemurnian, untung-rugi, seberapa yakin, keamanan, lalu rencananya."
+ },
+ {
+  "start": 45.6,
+  "spk": "Dodi",
+  "text": "Siap, ayo mulai!"
+ },
+ {
+  "start": 52.8,
+  "spk": "Kak Mira",
+  "text": "Kita mulai dari sebuah TV tabung bekas."
+ },
+ {
+  "start": 56.8,
+  "spk": "Kak Mira",
+  "text": "Di dalamnya ada papan hijau penuh komponen. Namanya PCB, atau papan sirkuit."
+ },
+ {
+  "start": 62.13,
+  "spk": "Dodi",
+  "text": "Oh, yang kayak di dalam HP itu?"
+ },
+ {
+  "start": 65.87,
+  "spk": "Kak Mira",
+  "text": "Betul. Komponen di papan itu ditempel pakai solder."
+ },
+ {
+  "start": 70.13,
+  "spk": "Dodi",
+  "text": "Solder itu lem?"
+ },
+ {
+  "start": 73.07,
+  "spk": "Kak Mira",
+  "text": "Mirip lem, tapi dari logam. Dilelehkan, lalu membeku dan mengikat kaki komponen ke papan."
+ },
+ {
+  "start": 79.2,
+  "spk": "Kak Mira",
+  "text": "Solder lama dibuat dari dua logam, yaitu timah dan timbal. Simbolnya Sn dan Pb."
+ },
+ {
+  "start": 85.33,
+  "spk": "Dodi",
+  "text": "Sn dan Pb itu kayak H2O buat air?"
+ },
+ {
+  "start": 89.33,
+  "spk": "Kak Mira",
+  "text": "Tepat. Itu cuma singkatan nama unsur kimia."
+ },
+ {
+  "start": 93.33,
+  "spk": "Kak Mira",
+  "text": "Perusahaan daur ulang bernama REMIND memanaskan papan ini di tungku sampai soldernya meleleh dan menetes."
+ },
+ {
+  "start": 99.73,
+  "spk": "Kak Mira",
+  "text": "Lelehan itu dikumpulkan jadi solder kasar. Isinya 43% timah, 40% timbal, sisanya kotoran."
+ },
+ {
+  "start": 105.33,
+  "spk": "Dodi",
+  "text": "Terus dijual?"
+ },
+ {
+  "start": 108.53,
+  "spk": "Kak Mira",
+  "text": "Dijual. Masalahnya ada di harga. Harga logam di seluruh dunia mengacu ke LME."
+ },
+ {
+  "start": 114.4,
+  "spk": "Kak Mira",
+  "text": "Harga timah sekitar 40.825 dolar per ton. Timbal cuma 1.786 dolar per ton."
+ },
+ {
+  "start": 120.0,
+  "spk": "Dodi",
+  "text": "Jauh banget! Berapa kali lipat itu?"
+ },
+ {
+  "start": 123.47,
+  "spk": "Kak Mira",
+  "text": "Sekitar 23 kali. Jadi 96% nilai campuran ini sebenarnya datang dari timahnya."
+ },
+ {
+  "start": 129.07,
+  "spk": "Dodi",
+  "text": "Berarti solder kasar ini harusnya mahal dong?"
+ },
+ {
+  "start": 132.8,
+  "spk": "Kak Mira",
+  "text": "Harusnya. Tapi pembeli hanya mau membayar sebagian. Istilahnya payable."
+ },
+ {
+  "start": 137.07,
+  "spk": "Kak Mira",
+  "text": "Laporan ini memakai angka 55%. Pembeli cuma membayar 55% dari nilai timah di dalamnya."
+ },
+ {
+  "start": 143.2,
+  "spk": "Dodi",
+  "text": "Kenapa cuma segitu?"
+ },
+ {
+  "start": 146.4,
+  "spk": "Kak Mira",
+  "text": "Karena timahnya masih tercampur timbal dan kotoran. Pembeli harus memurnikannya sendiri, jadi harganya dipotong."
+ },
+ {
+  "start": 152.53,
+  "spk": "Kak Mira",
+  "text": "Setiap payable naik 10 poin, REMIND dapat tambahan sekitar 159 ribu dolar per tahun."
+ },
+ {
+  "start": 158.67,
+  "spk": "Dodi",
+  "text": "Jadi intinya, timahnya mahal, tapi karena masih campur, dibayar murah. Kalau dimurnikan, untungnya naik."
+ },
+ {
+  "start": 164.53,
+  "spk": "Kak Mira",
+  "text": "Persis. Pertanyaan besar laporan ini: perlu dimurnikan sampai semurni apa supaya paling untung?"
+ },
+ {
+  "start": 174.67,
+  "spk": "Kak Mira",
+  "text": "Sebelumnya, REMIND sudah mencoba satu cara, yaitu menambahkan flux."
+ },
+ {
+  "start": 178.93,
+  "spk": "Dodi",
+  "text": "Flux itu apa?"
+ },
+ {
+  "start": 182.13,
+  "spk": "Kak Mira",
+  "text": "Bahan kimia yang ditambahkan saat logam dilelehkan, supaya logamnya lebih mudah terkumpul."
+ },
+ {
+  "start": 187.73,
+  "spk": "Kak Mira",
+  "text": "Hasilnya, timah yang terkumpul naik 26%, dan timbal naik 28%."
+ },
+ {
+  "start": 192.53,
+  "spk": "Dodi",
+  "text": "Wah, berhasil dong?"
+ },
+ {
+  "start": 195.47,
+  "spk": "Kak Mira",
+  "text": "Jumlahnya naik. Tapi perbandingan timah dan timbal nyaris tidak berubah, dari 1,10 jadi 1,08."
+ },
+ {
+  "start": 201.6,
+  "spk": "Dodi",
+  "text": "Lho, kok bisa? Sebenarnya flux itu ngapain?"
+ },
+ {
+  "start": 205.33,
+  "spk": "Kak Mira",
+  "text": "Setiap tetesan solder punya kulit tipis dari karat logam. Namanya lapisan oksida."
+ },
+ {
+  "start": 210.93,
+  "spk": "Kak Mira",
+  "text": "Kulit itu bikin tetesan saling memantul dan tidak mau bergabung. Flux melarutkan kulitnya."
+ },
+ {
+  "start": 216.53,
+  "spk": "Kak Mira",
+  "text": "Begitu kulitnya hilang, tetesan kecil menyatu jadi tetesan besar. Ini disebut koalesensi."
+ },
+ {
+  "start": 222.13,
+  "spk": "Dodi",
+  "text": "Oh, jadi flux itu tukang mengumpulkan, bukan tukang memisahkan."
+ },
+ {
+  "start": 226.4,
+  "spk": "Kak Mira",
+  "text": "Kalimat yang bagus. Kenapa flux tidak bisa memisahkan? Kita intip ke dalam tetesannya."
+ },
+ {
+  "start": 232.27,
+  "spk": "Kak Mira",
+  "text": "Di dalam, atom timah dan timbal sudah bercampur rata. Mereka membentuk satu fasa cair."
+ },
+ {
+  "start": 238.4,
+  "spk": "Dodi",
+  "text": "Satu fasa itu maksudnya gimana?"
+ },
+ {
+  "start": 241.6,
+  "spk": "Kak Mira",
+  "text": "Seperti gula yang sudah larut di teh. Tidak ada butiran yang bisa disaring. Semuanya satu cairan."
+ },
+ {
+  "start": 248.27,
+  "spk": "Kak Mira",
+  "text": "Laporan ini juga menemukan dua hal menarik di datanya."
+ },
+ {
+  "start": 252.53,
+  "spk": "Kak Mira",
+  "text": "Pertama, aluminium 9,9% itu hampir pasti potongan sirip pendingin yang ikut terbawa, bukan bagian solder."
+ },
+ {
+  "start": 258.93,
+  "spk": "Kak Mira",
+  "text": "Kedua, tembaga suka menggandeng timah dan membentuk kristal. Ini bisa mengunci sampai 12% timah."
+ },
+ {
+  "start": 265.07,
+  "spk": "Dodi",
+  "text": "Terus, kalau flux gagal, cara memisahkannya gimana?"
+ },
+ {
+  "start": 268.8,
+  "spk": "Kak Mira",
+  "text": "Cuma ada dua cara. Pertama, memanfaatkan beda kemampuan menguap. Kedua, memanfaatkan listrik."
+ },
+ {
+  "start": 274.4,
+  "spk": "Kak Mira",
+  "text": "Dua cara ini nanti jadi tahap ketiga dan keempat di rute pemurnian."
+ },
+ {
+  "start": 279.73,
+  "spk": "Dodi",
+  "text": "Rangkumanku: flux bikin logam lebih banyak terkumpul, tapi timah dan timbal sudah larut jadi satu."
+ },
+ {
+  "start": 286.13,
+  "spk": "Dodi",
+  "text": "Jadi pemisahannya harus pakai uap atau listrik."
+ },
+ {
+  "start": 289.87,
+  "spk": "Kak Mira",
+  "text": "Sempurna."
+ },
+ {
+  "start": 297.33,
+  "spk": "Kak Mira",
+  "text": "Sekarang bagian inti, yaitu rute pemurnian. Tapi sebelumnya, kenalan dulu dengan tangga produk."
+ },
+ {
+  "start": 303.2,
+  "spk": "Kak Mira",
+  "text": "L0 adalah kondisi sekarang: solder kasar dijual apa adanya."
+ },
+ {
+  "start": 307.47,
+  "spk": "Kak Mira",
+  "text": "L1 adalah paduan timah-timbal yang sudah bersih dari kotoran lain."
+ },
+ {
+  "start": 312.27,
+  "spk": "Kak Mira",
+  "text": "L2 adalah crude tin, timah kasar dengan kemurnian sekitar 98,6%."
+ },
+ {
+  "start": 317.07,
+  "spk": "Kak Mira",
+  "text": "L3 adalah timah katoda dengan kemurnian minimal 99,9%, setara standar pasar dunia."
+ },
+ {
+  "start": 322.4,
+  "spk": "Dodi",
+  "text": "Makin tinggi tangganya, makin murni, makin mahal dijual?"
+ },
+ {
+  "start": 326.67,
+  "spk": "Kak Mira",
+  "text": "Betul. Tapi mesinnya juga makin mahal. Nanti kita hitung mana yang paling untung."
+ },
+ {
+  "start": 332.27,
+  "spk": "Kak Mira",
+  "text": "Untuk naik tangga, solder melewati empat tahap: S0, S1, S2, dan S3."
+ },
+ {
+  "start": 337.87,
+  "spk": "Kak Mira",
+  "text": "Tahap S0 disebut liquation. Solder dipanaskan sampai 250 hingga 350 derajat Celsius."
+ },
+ {
+  "start": 343.2,
+  "spk": "Dodi",
+  "text": "Itu panas banget, kan?"
+ },
+ {
+  "start": 346.4,
+  "spk": "Kak Mira",
+  "text": "Untuk logam, itu tergolong hangat. Soldernya sudah meleleh, tapi aluminium dan besi masih padat."
+ },
+ {
+  "start": 352.53,
+  "spk": "Kak Mira",
+  "text": "Potongan padat itu mengapung, lalu diangkat. Lapisan yang diangkat ini disebut skim."
+ },
+ {
+  "start": 357.87,
+  "spk": "Dodi",
+  "text": "Kayak mentega meleleh di panci, terus kerikilnya tinggal diserok."
+ },
+ {
+  "start": 362.4,
+  "spk": "Kak Mira",
+  "text": "Analogi yang pas. Tahap ini membuang sekitar 95% aluminium."
+ },
+ {
+  "start": 366.67,
+  "spk": "Kak Mira",
+  "text": "Tahap S1 disebut drossing. Lelehan didinginkan pelan-pelan sampai sekitar 250 derajat."
+ },
+ {
+  "start": 371.73,
+  "spk": "Kak Mira",
+  "text": "Di suhu itu, tembaga bergabung dengan timah membentuk kristal padat bernama Cu6Sn5."
+ },
+ {
+  "start": 377.33,
+  "spk": "Dodi",
+  "text": "Cu6Sn5 itu kayak kode rahasia."
+ },
+ {
+  "start": 380.27,
+  "spk": "Kak Mira",
+  "text": "Artinya enam atom tembaga berpasangan dengan lima atom timah. Kristalnya mengapung, lalu disendok."
+ },
+ {
+  "start": 386.13,
+  "spk": "Kak Mira",
+  "text": "Setelah itu ditambahkan sulfur dan soda kaustik untuk menangkap sisa tembaga dan seng."
+ },
+ {
+  "start": 392.0,
+  "spk": "Dodi",
+  "text": "Kenapa harus 250 derajat? Kenapa nggak 350 sekalian?"
+ },
+ {
+  "start": 396.0,
+  "spk": "Kak Mira",
+  "text": "Tim menghitungnya dengan CALPHAD."
+ },
+ {
+  "start": 399.2,
+  "spk": "Kak Mira",
+  "text": "Pada 250 derajat, sisa tembaga di lelehan cuma 0,16%. Pada 350 derajat, 0,86%. Lima kali lebih kotor."
+ },
+ {
+  "start": 406.13,
+  "spk": "Kak Mira",
+  "text": "Jadi suhunya dibuat dekat liquidus, titik paling dingin di mana campuran masih cair semua."
+ },
+ {
+  "start": 412.27,
+  "spk": "Kak Mira",
+  "text": "Tapi ada harganya. Kristal itu ikut membawa timah. Di tahap ini sekitar 11% timah hilang."
+ },
+ {
+  "start": 418.67,
+  "spk": "Dodi",
+  "text": "Wah, rugi dong?"
+ },
+ {
+  "start": 421.87,
+  "spk": "Kak Mira",
+  "text": "Tidak sepenuhnya. Kerak itu dijual ke pabrik peleburan lain, dihargai 40% dari nilai timahnya."
+ },
+ {
+  "start": 428.0,
+  "spk": "Kak Mira",
+  "text": "Tembaga harus dibuang dulu karena kristalnya bisa menyumbat tungku di tahap berikutnya."
+ },
+ {
+  "start": 433.33,
+  "spk": "Kak Mira",
+  "text": "Hasil S1 adalah L1: paduan bersih, 49% timah dan sisanya hampir semua timbal."
+ },
+ {
+  "start": 439.2,
+  "spk": "Kak Mira",
+  "text": "Sekarang bintang utamanya. Tahap S2, yaitu distilasi vakum."
+ },
+ {
+  "start": 443.2,
+  "spk": "Dodi",
+  "text": "Distilasi itu yang kayak bikin air suling?"
+ },
+ {
+  "start": 446.93,
+  "spk": "Kak Mira",
+  "text": "Prinsipnya sama. Zat yang lebih mudah menguap dipisahkan lewat uapnya."
+ },
+ {
+  "start": 451.73,
+  "spk": "Kak Mira",
+  "text": "Setiap zat punya tekanan uap, yaitu seberapa ingin zat itu berubah jadi uap."
+ },
+ {
+  "start": 457.6,
+  "spk": "Kak Mira",
+  "text": "Pada suhu operasi, timbal sekitar 2.000 kali lebih ingin menguap dibanding timah."
+ },
+ {
+  "start": 462.93,
+  "spk": "Dodi",
+  "text": "Jadi timbalnya kabur duluan, timahnya tinggal?"
+ },
+ {
+  "start": 466.4,
+  "spk": "Kak Mira",
+  "text": "Persis. Tapi timbal baru menguap di suhu sangat tinggi. Makanya tungkunya dibuat vakum."
+ },
+ {
+  "start": 472.0,
+  "spk": "Kak Mira",
+  "text": "Ingat, di puncak gunung air mendidih di bawah 100 derajat karena tekanan udaranya rendah."
+ },
+ {
+  "start": 478.13,
+  "spk": "Kak Mira",
+  "text": "Tungku ini tekanannya cuma 2 Pascal, kira-kira 50 ribu kali lebih rendah dari udara di sekitar kita."
+ },
+ {
+  "start": 485.33,
+  "spk": "Kak Mira",
+  "text": "Uap timbal naik, lalu mendingin di dinding dingin dan kembali jadi logam. Ini disebut kondensat."
+ },
+ {
+  "start": 491.73,
+  "spk": "Kak Mira",
+  "text": "Hasilnya kondensat 99% timbal. Di bawah tertinggal crude tin 98,6% timah. Itulah L2."
+ },
+ {
+  "start": 497.33,
+  "spk": "Dodi",
+  "text": "Suhunya berapa?"
+ },
+ {
+  "start": 500.53,
+  "spk": "Kak Mira",
+  "text": "Tim memakai model MIVM untuk memperkirakannya. Model itu bilang 989 derajat sudah cukup."
+ },
+ {
+  "start": 506.4,
+  "spk": "Kak Mira",
+  "text": "Tapi data pabrik sungguhan butuh sekitar 255 derajat lebih panas. Jadi dipakai sekitar 1.244 derajat."
+ },
+ {
+  "start": 512.8,
+  "spk": "Dodi",
+  "text": "Kayak resep kue bilang 20 menit, tapi oven di rumah butuh 30 menit."
+ },
+ {
+  "start": 518.4,
+  "spk": "Kak Mira",
+  "text": "Persis begitu. Di pabrik, waktunya terlalu singkat untuk mencapai kondisi ideal."
+ },
+ {
+  "start": 523.73,
+  "spk": "Kak Mira",
+  "text": "Satu lagi. Tungku terkecil bisa memproses 6 ton per hari, padahal REMIND cuma punya sekitar 6 ton per bulan."
+ },
+ {
+  "start": 531.47,
+  "spk": "Kak Mira",
+  "text": "Jadi tungkunya cukup dinyalakan 3 kali sebulan. Istilahnya operasi kampanye."
+ },
+ {
+  "start": 536.0,
+  "spk": "Dodi",
+  "text": "Kenapa nggak dibiarkan nyala terus?"
+ },
+ {
+  "start": 539.2,
+  "spk": "Kak Mira",
+  "text": "Menjaga tungku tetap panas sebulan butuh energi 12 kali lebih banyak daripada menyalakan ulang."
+ },
+ {
+  "start": 545.33,
+  "spk": "Kak Mira",
+  "text": "Tahap terakhir, S3, disebut elektrorefining. Di sini kita pakai cara kedua, yaitu listrik."
+ },
+ {
+  "start": 551.2,
+  "spk": "Kak Mira",
+  "text": "Crude tin dicetak jadi lempengan, lalu dicelupkan ke cairan penghantar listrik bernama elektrolit."
+ },
+ {
+  "start": 556.8,
+  "spk": "Kak Mira",
+  "text": "Lempengan crude tin jadi anoda. Di seberangnya ada lempengan tipis bernama katoda."
+ },
+ {
+  "start": 562.4,
+  "spk": "Kak Mira",
+  "text": "Arus listrik kecil, cuma 0,35 volt, membuat timah larut dari anoda lalu menempel di katoda."
+ },
+ {
+  "start": 568.8,
+  "spk": "Dodi",
+  "text": "Kayak proses menyepuh perhiasan?"
+ },
+ {
+  "start": 572.0,
+  "spk": "Kak Mira",
+  "text": "Betul, mirip sekali. Bedanya, kotorannya tidak ikut menempel."
+ },
+ {
+  "start": 576.0,
+  "spk": "Kak Mira",
+  "text": "Timbal, perak, dan tembaga jatuh ke dasar jadi ampas. Ampas ini disebut slime."
+ },
+ {
+  "start": 581.87,
+  "spk": "Kak Mira",
+  "text": "Hasilnya katoda timah minimal 99,9%. Itulah L3, sesuai standar timah LME."
+ },
+ {
+  "start": 586.93,
+  "spk": "Dodi",
+  "text": "Kenapa distilasi vakumnya nggak diteruskan aja sampai 99,9%?"
+ },
+ {
+  "start": 590.93,
+  "spk": "Kak Mira",
+  "text": "Untuk mencapai batas timbal LME, suhunya harus mendekati titik didih timah itu sendiri."
+ },
+ {
+  "start": 596.8,
+  "spk": "Kak Mira",
+  "text": "Akibatnya timahnya ikut menguap. Karena itu lompatan terakhir butuh listrik."
+ },
+ {
+  "start": 601.6,
+  "spk": "Dodi",
+  "text": "Rangkumanku: S0 buang aluminium, S1 buang tembaga, S2 uapkan timbal, S3 pakai listrik untuk yang paling murni."
+ },
+ {
+  "start": 608.53,
+  "spk": "Kak Mira",
+  "text": "Seratus. Kamu sudah paham rutenya."
+ },
+ {
+  "start": 616.0,
+  "spk": "Kak Mira",
+  "text": "Sekarang kita ikuti ke mana semua logam pergi. Ini namanya neraca massa."
+ },
+ {
+  "start": 621.33,
+  "spk": "Dodi",
+  "text": "Neraca kayak di pelajaran akuntansi?"
+ },
+ {
+  "start": 624.53,
+  "spk": "Kak Mira",
+  "text": "Mirip. Semua yang masuk harus sama dengan semua yang keluar. Tidak ada logam yang hilang tanpa jejak."
+ },
+ {
+  "start": 631.73,
+  "spk": "Kak Mira",
+  "text": "Setiap bulan masuk 7.500 kg solder kasar, berisi 3.253 kg timah dan 3.003 kg timbal."
+ },
+ {
+  "start": 638.13,
+  "spk": "Kak Mira",
+  "text": "S0 mengeluarkan 890 kg skim, yang sebagian besar aluminium."
+ },
+ {
+  "start": 642.4,
+  "spk": "Kak Mira",
+  "text": "S1 mengeluarkan 786 kg kerak tembaga-timah."
+ },
+ {
+  "start": 645.87,
+  "spk": "Kak Mira",
+  "text": "S2 mengeluarkan 2.951 kg kondensat timbal yang bisa dijual."
+ },
+ {
+  "start": 650.4,
+  "spk": "Kak Mira",
+  "text": "S3 menghasilkan 2.762 kg katoda timah murni, ditambah 111 kg ampas."
+ },
+ {
+  "start": 655.47,
+  "spk": "Dodi",
+  "text": "Berapa persen timah yang berhasil diselamatkan?"
+ },
+ {
+  "start": 658.93,
+  "spk": "Kak Mira",
+  "text": "Itu disebut recovery. L1 87,7%, L2 87,1%, dan L3 84,9%."
+ },
+ {
+  "start": 663.73,
+  "spk": "Kak Mira",
+  "text": "Kehilangan terbesar ada di S1. Sekitar 370 kg timah per bulan terkunci di kerak tembaga."
+ },
+ {
+  "start": 670.13,
+  "spk": "Dodi",
+  "text": "Jadi tiap naik tangga, timahnya makin murni, tapi jumlahnya sedikit berkurang."
+ },
+ {
+  "start": 675.2,
+  "spk": "Kak Mira",
+  "text": "Betul. Selalu ada tukar-tambah antara kemurnian dan jumlah."
+ },
+ {
+  "start": 683.47,
+  "spk": "Kak Mira",
+  "text": "Sekarang pertanyaan yang paling ditunggu: untung atau rugi?"
+ },
+ {
+  "start": 687.73,
+  "spk": "Kak Mira",
+  "text": "Bayangkan kamu mau buka warung kopi."
+ },
+ {
+  "start": 690.93,
+  "spk": "Kak Mira",
+  "text": "Uang untuk beli mesin dan renovasi di awal disebut CAPEX."
+ },
+ {
+  "start": 695.73,
+  "spk": "Kak Mira",
+  "text": "Biaya rutin tiap tahun, seperti gaji, listrik, dan bahan, disebut OPEX."
+ },
+ {
+  "start": 700.8,
+  "spk": "Dodi",
+  "text": "Oke. Terus untungnya dihitung gimana?"
+ },
+ {
+  "start": 704.0,
+  "spk": "Kak Mira",
+  "text": "Uang hari ini lebih berharga dari uang tahun depan, karena bisa diputar. Patokan bunganya disebut WACC, di sini 12%."
+ },
+ {
+  "start": 711.73,
+  "spk": "Kak Mira",
+  "text": "Semua untung selama 10 tahun dikurangi modal, lalu dihitung ke nilai uang hari ini. Hasilnya disebut NPV."
+ },
+ {
+  "start": 718.93,
+  "spk": "Dodi",
+  "text": "Kalau NPV-nya positif, berarti untung?"
+ },
+ {
+  "start": 722.13,
+  "spk": "Kak Mira",
+  "text": "Ya, dan makin besar makin bagus. Ada juga IRR, yaitu tingkat imbal hasil investasinya per tahun."
+ },
+ {
+  "start": 728.8,
+  "spk": "Kak Mira",
+  "text": "Lalu payback, yaitu berapa lama modal awal kembali."
+ },
+ {
+  "start": 732.8,
+  "spk": "Kak Mira",
+  "text": "Sekarang lihat hasilnya untuk REMIND, dengan 7,5 ton solder per bulan."
+ },
+ {
+  "start": 737.87,
+  "spk": "Kak Mira",
+  "text": "L1 butuh modal 120 ribu dolar. NPV-nya 1,38 juta dolar, dan modal kembali dalam 0,7 tahun."
+ },
+ {
+  "start": 744.8,
+  "spk": "Kak Mira",
+  "text": "L2 butuh modal 320 ribu dolar. NPV-nya 1,53 juta dolar, IRR 83%, modal kembali dalam 1,2 tahun."
+ },
+ {
+  "start": 751.73,
+  "spk": "Kak Mira",
+  "text": "L3 butuh modal 620 ribu dolar. NPV-nya 1,25 juta dolar, dan modal kembali dalam 2,1 tahun."
+ },
+ {
+  "start": 758.4,
+  "spk": "Dodi",
+  "text": "Lho, L3 paling murni tapi NPV-nya paling kecil?"
+ },
+ {
+  "start": 762.4,
+  "spk": "Kak Mira",
+  "text": "Di skala sekecil ini, mesin tambahan untuk L3 tidak terbayar oleh tambahan harga jualnya."
+ },
+ {
+  "start": 768.53,
+  "spk": "Kak Mira",
+  "text": "Pemenangnya L2. Tambahan pendapatan timahnya 414 ribu dolar setahun, jauh di atas biaya rutinnya 105 ribu dolar."
+ },
+ {
+  "start": 775.73,
+  "spk": "Kak Mira",
+  "text": "Balik ke warung kopi: mesin espresso mahal baru masuk akal kalau pembelinya sudah banyak."
+ },
+ {
+  "start": 781.87,
+  "spk": "Dodi",
+  "text": "Jadi kalau solder REMIND makin banyak, L3 bisa menang?"
+ },
+ {
+  "start": 786.13,
+  "spk": "Kak Mira",
+  "text": "Tepat. Ini peta keputusannya."
+ },
+ {
+  "start": 789.33,
+  "spk": "Kak Mira",
+  "text": "Sumbu bawah adalah skala, berapa ton solder per bulan. Sumbu samping adalah payable yang sekarang diterima REMIND."
+ },
+ {
+  "start": 796.53,
+  "spk": "Kak Mira",
+  "text": "Di atas 5 ton per bulan, L2 mengalahkan L1. Di atas 17,6 ton per bulan, L3 mengalahkan L2."
+ },
+ {
+  "start": 803.73,
+  "spk": "Kak Mira",
+  "text": "Posisi REMIND sekarang ada di sini: 7,5 ton dan payable 55%. Masuk wilayah L2."
+ },
+ {
+  "start": 809.87,
+  "spk": "Dodi",
+  "text": "Area abu-abu di atas itu apa?"
+ },
+ {
+  "start": 813.33,
+  "spk": "Kak Mira",
+  "text": "Itu wilayah L0. Kalau pembeli sekarang sudah membayar di atas 76,5%, memurnikan malah tidak layak."
+ },
+ {
+  "start": 819.73,
+  "spk": "Dodi",
+  "text": "Karena tambahan untungnya nggak sebanding dengan biaya mesinnya."
+ },
+ {
+  "start": 823.73,
+  "spk": "Kak Mira",
+  "text": "Betul. Coba rangkum."
+ },
+ {
+  "start": 826.93,
+  "spk": "Dodi",
+  "text": "Di skala REMIND sekarang, berhenti di L2 paling untung. L3 baru layak kalau solder di atas 17,6 ton sebulan."
+ },
+ {
+  "start": 838.93,
+  "spk": "Dodi",
+  "text": "Kak, tapi angka-angka tadi kan banyak yang tebakan?"
+ },
+ {
+  "start": 842.93,
+  "spk": "Kak Mira",
+  "text": "Pertanyaan kritis. Benar, beberapa angka adalah asumsi."
+ },
+ {
+  "start": 846.93,
+  "spk": "Kak Mira",
+  "text": "Supaya tidak bergantung pada satu tebakan, tim memakai simulasi Monte Carlo."
+ },
+ {
+  "start": 852.0,
+  "spk": "Kak Mira",
+  "text": "Komputer membuat 10.000 dunia. Di tiap dunia, 20 angka asumsi diacak dalam rentang yang wajar."
+ },
+ {
+  "start": 858.4,
+  "spk": "Dodi",
+  "text": "Terus hasilnya?"
+ },
+ {
+  "start": 861.6,
+  "spk": "Kak Mira",
+  "text": "Di 81% dunia, L2 tetap jadi pilihan terbaik."
+ },
+ {
+  "start": 865.6,
+  "spk": "Kak Mira",
+  "text": "Lalu mereka mencari angka mana yang paling menggoyang hasil, pakai diagram tornado dan indeks Sobol."
+ },
+ {
+  "start": 872.0,
+  "spk": "Kak Mira",
+  "text": "Yang paling berpengaruh adalah payable yang diterima REMIND sekarang."
+ },
+ {
+  "start": 876.53,
+  "spk": "Kak Mira",
+  "text": "Uniknya, angka itu menggeser besar untungnya, bukan urutan pemenangnya."
+ },
+ {
+  "start": 880.8,
+  "spk": "Dodi",
+  "text": "Ada kejutan lain?"
+ },
+ {
+  "start": 884.0,
+  "spk": "Kak Mira",
+  "text": "Ada. Harta karun tersembunyi bernama perak, simbolnya Ag. Kadarnya belum pernah diukur."
+ },
+ {
+  "start": 889.6,
+  "spk": "Kak Mira",
+  "text": "Ada cara menghitung berapa nilai uangnya kalau kita tahu satu angka dengan pasti sebelum memutuskan. Namanya EVPPI."
+ },
+ {
+  "start": 896.53,
+  "spk": "Kak Mira",
+  "text": "Kadar perak punya nilai tertinggi. Kalau ternyata di atas 0,085%, L3 jadi lebih untung."
+ },
+ {
+  "start": 902.67,
+  "spk": "Dodi",
+  "text": "Kenapa perak bikin L3 menang?"
+ },
+ {
+  "start": 905.87,
+  "spk": "Kak Mira",
+  "text": "Di L2, perak ikut terjual di dalam crude tin tanpa dibayar. Di S3, perak terpisah ke ampas dan bisa dijual."
+ },
+ {
+  "start": 913.87,
+  "spk": "Kak Mira",
+  "text": "Makanya data pertama yang harus diambil adalah uji kadar perak, antimon, bismut, dan arsen di solder."
+ },
+ {
+  "start": 920.53,
+  "spk": "Dodi",
+  "text": "Jadi hasilnya cukup kuat, tapi ada satu angka penting yang harus dicek di lab dulu."
+ },
+ {
+  "start": 931.2,
+  "spk": "Dodi",
+  "text": "Timbal itu beracun, kan? Prosesnya aman nggak?"
+ },
+ {
+  "start": 934.93,
+  "spk": "Kak Mira",
+  "text": "Timbal memang beracun, dan limbahnya masuk kategori limbah B3."
+ },
+ {
+  "start": 939.47,
+  "spk": "Kak Mira",
+  "text": "Kelebihan distilasi vakum: timbal diuapkan di ruang tertutup, jadi tidak ada asap timbal yang lepas."
+ },
+ {
+  "start": 945.87,
+  "spk": "Kak Mira",
+  "text": "Di area panci pelelehan, asapnya disedot lalu disaring di baghouse."
+ },
+ {
+  "start": 950.67,
+  "spk": "Kak Mira",
+  "text": "Udara kerja dijaga di bawah NAB timbal, 0,05 mg per meter kubik, dan darah pekerja dicek berkala."
+ },
+ {
+  "start": 957.6,
+  "spk": "Kak Mira",
+  "text": "97,5% timbal keluar sebagai kondensat yang dijual. Sisanya diserahkan ke pengolah limbah berizin."
+ },
+ {
+  "start": 963.47,
+  "spk": "Dodi",
+  "text": "Listriknya boros nggak?"
+ },
+ {
+  "start": 966.67,
+  "spk": "Kak Mira",
+  "text": "Biaya listriknya sekitar 41 dolar per ton solder, kurang dari 1% nilai timahnya."
+ },
+ {
+  "start": 972.53,
+  "spk": "Kak Mira",
+  "text": "Karena timah daur ulang menggantikan timah tambang, sekitar 73 ton CO2e per tahun bisa dihindari."
+ },
+ {
+  "start": 978.93,
+  "spk": "Dodi",
+  "text": "Oke, jadi cukup aman dan lebih hijau."
+ },
+ {
+  "start": 986.93,
+  "spk": "Kak Mira",
+  "text": "Terakhir, bagaimana menjalankannya di dunia nyata? Jawabannya: bertahap."
+ },
+ {
+  "start": 990.93,
+  "spk": "Kak Mira",
+  "text": "Setiap tahap punya gerbang keputusan."
+ },
+ {
+  "start": 994.13,
+  "spk": "Kak Mira",
+  "text": "Gerbang G0: cek harga beli solder sekarang dan urus izin. Kalau payable sudah di atas 76,5%, berhenti."
+ },
+ {
+  "start": 1001.07,
+  "spk": "Kak Mira",
+  "text": "Lalu bangun L1 dulu. Gerbang G1: kalau solder minimal 5 ton per bulan, lanjut pasang tungku vakum untuk L2."
+ },
+ {
+  "start": 1008.8,
+  "spk": "Kak Mira",
+  "text": "Gerbang G2: L3 hanya dibangun kalau solder di atas 17,6 ton per bulan, atau kadar peraknya cukup tinggi."
+ },
+ {
+  "start": 1016.27,
+  "spk": "Dodi",
+  "text": "Kayak bangun rumah lantai demi lantai. Nambah lantai kalau duitnya sudah terbukti ada."
+ },
+ {
+  "start": 1022.13,
+  "spk": "Kak Mira",
+  "text": "Persis. Bonusnya, tungku vakum cuma terpakai 3,2%. Sisa kapasitasnya bisa disewakan."
+ },
+ {
+  "start": 1031.47,
+  "spk": "Kak Mira",
+  "text": "Oke Dodi, sekarang giliranmu. Jelaskan seluruh laporan ini ke aku."
+ },
+ {
+  "start": 1036.27,
+  "spk": "Dodi",
+  "text": "Satu: flux cuma mengumpulkan logam. Flux tidak bisa memisahkan timah dan timbal yang sudah larut jadi satu."
+ },
+ {
+  "start": 1043.2,
+  "spk": "Dodi",
+  "text": "Dua: rutenya empat tahap. Buang aluminium, buang tembaga, uapkan timbal di vakum, lalu murnikan dengan listrik."
+ },
+ {
+  "start": 1050.13,
+  "spk": "Dodi",
+  "text": "Tiga: di skala REMIND sekarang, paling untung berhenti di crude tin 98,6%. NPV 1,53 juta dolar, balik modal 1,2 tahun."
+ },
+ {
+  "start": 1058.13,
+  "spk": "Dodi",
+  "text": "Empat: timah 99,9% baru layak kalau solder di atas 17,6 ton per bulan, atau kadar peraknya tinggi."
+ },
+ {
+  "start": 1065.07,
+  "spk": "Dodi",
+  "text": "Dan kalau payable sekarang sudah di atas 76,5%, tidak usah dimurnikan sama sekali."
+ },
+ {
+  "start": 1070.93,
+  "spk": "Kak Mira",
+  "text": "Luar biasa. Kamu baru saja menjelaskan laporan engineering dalam satu menit."
+ },
+ {
+  "start": 1076.0,
+  "spk": "Dodi",
+  "text": "Ternyata kalau pelan-pelan, metalurgi itu masuk akal juga."
+ },
+ {
+  "start": 1080.0,
+  "spk": "Kak Mira",
+  "text": "Kuis singkat buat kamu yang menonton. Jawab dalam hati dulu, ya."
+ },
+ {
+  "start": 1085.33,
+  "spk": "Kak Mira",
+  "text": "Pertanyaan pertama: kenapa flux tidak bisa memisahkan timah dari timbal?"
+ },
+ {
+  "start": 1093.87,
+  "spk": "Kak Mira",
+  "text": "Pertanyaan kedua: kenapa tungku distilasi dibuat vakum?"
+ },
+ {
+  "start": 1101.6,
+  "spk": "Kak Mira",
+  "text": "Pertanyaan ketiga: kenapa L3 belum dipilih sekarang?"
+ },
+ {
+  "start": 1109.33,
+  "spk": "Kak Mira",
+  "text": "Kalau ketiganya bisa kamu jawab, kamu sudah paham inti laporan ini. Sampai jumpa!"
+ }
+]
