@@ -30,7 +30,7 @@ Markup di `content.py`: `*miring*`, `**tebal**`, `_{sub}`, `^{sup}`, sitasi `[@k
 - Kata kunci 5, urut alfabet.
 - Setiap entri `PUSTAKA` disitasi, setiap sitasi ada di `PUSTAKA`.
 - Halaman isi ≤4 (DAFTAR PUSTAKA mulai halaman baru).
-- Kata di halaman isi ≤1.470 (hitungan ketat dari PDF: judul, identitas, caption, tabel, kata kunci ikut dihitung). Batas lomba 1.500.
+- Kata di halaman isi ≤1.490 (hitungan ketat dari PDF: judul, identitas, caption, tabel, kata kunci ikut dihitung). Batas lomba 1.500; hitungan kata Word pada DOCX sekitar 60 kata lebih rendah.
 
 ## Keputusan format
 
@@ -38,7 +38,8 @@ Markup di `content.py`: `*miring*`, `**tebal**`, `_{sub}`, `^{sup}`, sitasi `[@k
 - Judul 14 pt tebal, rata tengah, kapital tiap awal kata (aturan lomba).
 - Judul, identitas, dan abstrak satu kolom; isi dua kolom; Daftar Pustaka dan Lampiran satu kolom di halaman baru.
 - Caption 10 pt, isi tabel 9 pt (lampiran 8,5 pt).
-- Template resmi Google Docs ("Format Extended Abstract ECC Metalfest 2026") tidak ditemukan di Drive yang bisa diakses. Layout ini mengikuti KB §5. Bandingkan dengan template resmi sebelum submit.
+- Lomba ini tidak menyediakan template (dikonfirmasi tim, 8 Des 2026). Layout mengikuti Guidebook dan KB §5.
+- Ditanyakan ke narahubung sebelum submit: apakah Daftar Pustaka ikut dihitung dalam 1.500 kata, dan apakah caption/tabel/lampiran boleh di bawah 12 pt.
 
 ## Wajib diisi sebelum submit
 
