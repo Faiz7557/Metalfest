@@ -63,10 +63,12 @@ ISI = [
           "(LME), solder itu memuat {=sn_umpan_th} t Sn/tahun senilai US${=nilai_sn_th} juta. Bila REMIND kini menerima "
           "55% nilai Sn (p_{0}; asumsi, mendekati bayaran lapak skrap AS [@rockaway]), ~US${=nilai_tertinggal} "
           "juta/tahun tertinggal di pembeli."),
-    ("p", "Fluks menaikkan logam terukur ~15% karena melarutkan kulit oksida, tetapi rasio Sn/Pb hampir tetap (1,10 "
-          "menjadi 1,08). Sn dan Pb larut sempurna dalam satu fasa cair [@gao2018], sehingga pemisahan memerlukan fasa "
-          "kedua, misalnya uap. Cu dari papan sirkuit cetak (PCB) juga larut dan mengikat Sn sebagai Cu_{6}Sn_{5}; tanpa pemisah, "
-          "{=dross_pct_mentah} Sn umpan tertahan di *dross*."),
+    ("p", "Fluks menaikkan logam terukur ~15% dengan melarutkan kulit oksida, tetapi rasio Sn/Pb tetap ~1,1, dalam "
+          "rentang papan sirkuit cetak (PCB) TV (Gambar 1a). Sn dan Pb larut sempurna dalam satu fasa cair [@gao2018], "
+          "dan oksidasi selektif mengikis Sn lebih dulu (Gambar 1b), sehingga pemisahan memerlukan fasa uap. Cu dari PCB "
+          "juga larut dan mengikat Sn sebagai Cu_{6}Sn_{5}; tanpa pemisah, {=dross_pct_mentah} Sn umpan tertahan di "
+          "*dross*."),
+    ("fig", "ea_masalah.png", "Gambar 1. (a) Rasio Sn/Pb [@adie2017; @jsdewes]; (b) Ellingham [@janaf]."),
     ("p", "**Tujuan**: menentukan sampai kemurnian berapa pemurnian layak dan pada skala berapa jawabannya berubah. "
           "Empat level dibandingkan dengan kondisi sekarang (L0, menjual solder kasar): L1 paduan S-Pb55Sn45 "
           "[@iso9453], L2 *crude tin* ~98% Sn, L3v Sn ≥99,85% lewat lintasan vakum kedua (VD2), dan L3 katode ≥99,9% "
@@ -85,24 +87,23 @@ ISI = [
       ["Proses Harris", "oksidasi basa selektif", "Sn ikut terbuang sebagai stanat"],
       ["Elektrorefining sulfat", "PbSO_{4} tak larut", "anode separuh Pb, *slime* besar"],
       ["Elektrorefining fluosilikat", "Sn dan Pb mengendap", "tidak memisahkan [@yang2025]"]],
-     "Distilasi dipilih karena tanpa reagen dan Pb menjadi produk jual."),
-    ("p", "Pada S0 (Gambar 1), solder dilelehkan pada 250–350 °C, lalu Al dan Fe padat diangkat sebagai *skim*. Di S1, "
+     "Distilasi tanpa reagen, dan Pb menjadi produk jual."),
+    ("p", "Pada S0 (Gambar 2), solder dilelehkan pada 250–350 °C, lalu Al dan Fe padat diangkat sebagai *skim*. Di S1, "
           "lelehan didinginkan ke ~250 °C agar Cu mengapung sebagai Cu_{6}Sn_{5}, lalu sulfur mengikat Cu sisa "
           "[@us938]. *Dross* membawa lelehan ~1,5 kg/kg [@us507; @us761]; pemisah *dross* mengembalikan {=pulih_a} "
-          "lelehan itu [@us370] (diacak 40–90% di Monte Carlo). Cabang L1 membuang Zn dengan NH_{4}Cl dan Cu dengan sulfur, lalu "
-          "menambah Pb agar memenuhi S-Pb55Sn45. S2 menguapkan Pb pada {=t_s2} °C dan {=p_s2} Pa, titik industri "
-          "dengan Pb sisa 1,0% [@us938]. VD2 (L3v) [@us022] dan elektrorefining sulfat (L3) [@ep409] hanya dibuka bila "
-          "uji kadar (*assay*) umpan mendukung."),
-    ("fig", "ea_diagram_alir.png",
-     "Gambar 1. Diagram alir S0–S2, cabang L1, dan tahap akhir bersyarat dengan neraca massa."),
+          "lelehan itu [@us370]. Cabang L1 menyesuaikan paduan ke S-Pb55Sn45. S2 menguapkan Pb pada {=t_s2} °C dan "
+          "{=p_s2} Pa, titik industri dengan Pb sisa 1,0% [@us938]. VD2 (L3v) [@us022] dan elektrorefining sulfat (L3) "
+          "[@ep409] hanya dibuka bila uji kadar (*assay*) umpan mendukung."),
     ("h2", "2.2 Model dan data"),
-    ("p", "Faktor pemisahan Pb-Sn dihitung dengan *molecular interaction volume model* (MIVM) [@tao2000; @gao2018] "
-          "dan kelarutan Cu di S1 dengan CALPHAD [@pycalphad; @nist]. Kelayakan dihitung inkremental terhadap L0 "
-          "dengan belanja modal (CAPEX) setara AACE Kelas 5 [@aacere], termasuk pengendalian Pb, *payable* Sn "
-          "85/93/98% (L1/L2/L3 dan L3v), pajak 22% [@uu7], dan susut 16 tahun [@pmk72]. Sebanyak {=n_param} masukan "
+    ("p", "Faktor pemisahan β_{Pb} = γ_{Pb}p°_{Pb}/(γ_{Sn}p°_{Sn}) dihitung dengan *molecular interaction volume "
+          "model* (MIVM) [@tao2000; @gao2018] dan kelarutan Cu di S1 dengan CALPHAD [@pycalphad; @nist]. Kelayakan "
+          "dihitung inkremental terhadap L0 sebagai NPV = Σ_{t=1}^{10} ΔFCF_{t}/1,12^{t} − CAPEX, dengan ΔFCF arus kas "
+          "bebas tambahan dan belanja modal (CAPEX) setara AACE Kelas 5 [@aacere], termasuk pengendalian Pb, *payable* "
+          "Sn 85/93/98% (L1/L2/L3 dan L3v), pajak 22% [@uu7], dan susut 16 tahun [@pmk72]. Sebanyak {=n_param} masukan "
           "diacak 10.000 kali (Monte Carlo, p_{0} tetap), dan nilai informasi parsial (EVPPI) menunjukkan data yang "
           "dapat mengubah keputusan (Lampiran I)."),
 
+    ("fig", "ea_diagram_alir.png", "Gambar 2. Diagram alir dan neraca massa (kg/bulan)."),
     ("h1", "3. HASIL DAN PEMBAHASAN"),
     ("h2", "3.1 Neraca massa dan kemurnian"),
     ("tab", "Tabel 2. Kemurnian dan perolehan Sn per level ({=skala} t solder/bulan).",
@@ -112,12 +113,14 @@ ISI = [
       ["L3v", "Sn99,85 bila *assay* lolos", "{=kadar_l3vok}", "{=rec_l3v}"],
       ["L3", "katode", "≥99,9*", "{=rec_l3}"]],
      "*Target. Spesifikasi LME: Sn ≥99,85%, Pb ≤0,050% [@lme]."),
+    ("fig", "ea_jendela_operasi.png", "Gambar 3. Jendela operasi S1 dan S2."),
     ("p", "Kehilangan Sn terbesar terjadi di S1. Dengan pemisah, *dross* masih menahan {=dross_sn_kg} kg Sn/bulan "
-          "({=dross_sn_pct} Sn umpan); tanpa pemisah, NPV L2 menjadi US${=npv_l2_tanpa} juta. Menurut CALPHAD, Cu sisa naik dari "
-          "{=cu_sisa_250}% pada 250 °C ke {=cu_sisa_350}% pada 350 °C, sehingga *drossing* harus dekat *liquidus*. S2 "
-          "mengeluarkan {=pb_kondensat_pct} Pb umpan sebagai kondensat jual. *Crude tin* (Pb {=pb_crude}%, Cu "
-          "{=cu_crude}%, Sb {=sb_crude}%) belum memenuhi spesifikasi LME (Tabel 2). L3v hanya lolos bila Sb umpan "
-          "≤{=sb_maks}, padahal acuan Sb 0,125% [@ferrell1976]; dalam Monte Carlo, L3v lolos pada {=p_lolos} iterasi."),
+          "({=dross_sn_pct} Sn umpan); tanpa pemisah, NPV L2 menjadi US${=npv_l2_tanpa} juta. Menurut CALPHAD, Cu sisa "
+          "naik dari {=cu_sisa_250}% pada 250 °C ke {=cu_sisa_350}% pada 350 °C (Gambar 3a), sehingga *drossing* harus "
+          "dekat *liquidus*. Pada titik desain S2, MIVM memberi Pb kesetimbangan {=pb_mivm_metallo}% (Gambar 3b). "
+          "*Crude tin* (Pb {=pb_crude}%, Cu {=cu_crude}%, Sb {=sb_crude}%) belum memenuhi spesifikasi LME (Tabel 2). "
+          "L3v hanya lolos bila Sb umpan ≤{=sb_maks}, padahal acuan Sb 0,125% [@ferrell1976]; dalam Monte Carlo, L3v "
+          "lolos pada {=p_lolos} iterasi."),
     ("h2", "3.2 Kemurnian optimum per skala"),
     ("tab", "Tabel 3. Hasil tekno-ekonomi setelah pajak ({=skala} t solder/bulan, p_{0} = {=p0}).",
      ["Indikator", "L1", "L2", "L3v", "L3"],
@@ -129,35 +132,40 @@ ISI = [
       ["NPV pada {=skala_real} t", "{=npv_real_l1}", "{=npv_real_l2}", "{=npv_real_l3v}", "{=npv_real_l3}"],
       ["Rata-rata pada {=skala_real} t", "{=mc_real_rata_l1}", "{=mc_l2_real}", "{=mc_l3v_real}", "{=mc_l3_real}"]],
      "L3v pada Sb umpan 0,125%; bila *assay* lolos, NPV US${=npv_l3vok} juta."),
-    ("p", "Pada kasus dasar, L1 dan L2 hampir setara pada {=skala} t/bulan (Tabel 3): harga *crude tin* per kg Sn "
-          "lebih tinggi, tetapi CAPEX tungku menghabiskan selisihnya. Gambar 2 menunjukkan bahwa nilai terbesar berasal "
-          "dari pengeluaran Pb bila skalanya cukup, sedangkan kemurnian yang tidak lolos spesifikasi tidak dibayar "
-          "(L3v-a). L1 layak mulai {=x_l1} t/bulan, L2 unggul mulai {=x12} t/bulan, dan L3 di atas {=x23} t/bulan "
-          "(Gambar 3). L2 impas pada harga Sn US${=h_l2} ribu/t, yang hanya dilampaui rata-rata tahunan 2025 selama "
-          "2016–2025 [@imffred]."),
-    ("fig", "ea_kurva_kemurnian.png", "Gambar 2. NPV terhadap kadar Sn produk per skala; lingkaran: NPV tertinggi."),
-    ("fig", "ea_peta_keputusan.png", "Gambar 3. Level dengan NPV tertinggi menurut skala dan p_{0} pada kasus dasar."),
+    ("p", "L1 dan L2 hampir setara pada {=skala} t/bulan (Tabel 3), karena CAPEX tungku menghabiskan selisih harga "
+          "*crude tin*. Gambar 4 menunjukkan bahwa nilai terbesar berasal dari pengeluaran Pb bila skalanya cukup, "
+          "sedangkan kemurnian yang tidak lolos spesifikasi tidak dibayar (L3v-a). L1 layak mulai {=x_l1} t/bulan, L2 "
+          "unggul mulai {=x12} t/bulan, dan L3 di atas {=x23} t/bulan (Gambar 5). Nilai p_{0}, CAPEX, dan harga tungku "
+          "paling menggerakkan NPV L2 (Gambar 6a). L2 impas pada harga Sn US${=h_l2} ribu/t, yang hanya dilampaui "
+          "rata-rata tahunan 2025 selama 2016–2025 (Gambar 6b)."),
+    ("fig", "ea_kurva_kemurnian.png", "Gambar 4. NPV terhadap kadar Sn per skala."),
+    ("fig", "ea_peta_keputusan.png", "Gambar 5. Level terbaik menurut skala dan p_{0}."),
+    ("fig", "ea_kepekaan.png", "Gambar 6. Kepekaan NPV L2 dan harga Sn [@imffred]."),
     ("h2", "3.3 Ketidakpastian dan aturan keputusan"),
     ("p", "Kasus dasar bukan nilai harapan. Pada {=skala} t/bulan, rata-rata Monte Carlo semua level negatif (L2 "
-          "tertinggi), dan L0 terbaik pada {=mc_l0} iterasi (Gambar 4); rata-rata L2 baru positif mulai ~{=x_mc_l2} t/bulan. Nilai "
-          "p_{0} membalik jawaban: bila p_{0} = 50%, pilihan pada {=skala} t menjadi {=p50_pilih}, sedangkan pada 60%, "
-          "L0 terbaik pada {=p60_l0} iterasi. Data paling bernilai ialah p_{0} (EVPPI US${=evppi_p0} ribu), lalu kuotasi paduan dan penawaran CAPEX."),
-    ("fig", "ea_ketidakpastian.png", "Gambar 4. Peluang tiap level menjadi yang terbaik menurut skala "
-                                     "(Monte Carlo, p_{0} = {=p0})."),
+          "tertinggi), dan L0 terbaik pada {=mc_l0} iterasi (Gambar 7a); rata-rata L2 baru positif mulai ~{=x_mc_l2} "
+          "t/bulan. Nilai p_{0} membalik jawaban: bila p_{0} = 50%, pilihan pada {=skala} t menjadi {=p50_pilih}, "
+          "sedangkan pada 60%, L0 terbaik pada {=p60_l0} iterasi. Data paling bernilai ialah p_{0} (EVPPI "
+          "US${=evppi_p0} ribu), lalu kuotasi paduan dan penawaran CAPEX (Gambar 7b)."),
+    ("fig", "ea_ketidakpastian.png", "Gambar 7. Monte Carlo dan nilai data Fase 0."),
     ("p", "Fase 0 selama 6 bulan (US${=f0_biaya_lo}–{=f0_biaya_hi} ribu) mengukur data itu beserta tonase, *assay*, "
-          "uji pemisah, dan uji distilasi, serta menanyakan status produk ke Kementerian Lingkungan Hidup (KLH). Membangun L2 sekarang "
-          "merugi pada {=rugi_sekarang} kasus. Dengan aturan bergerbang (Gambar 5), REMIND membangun pada {=f0_bangun} "
-          "kasus, peluang rugi turun ke {=f0_rugi_total}, dan harapan NPV naik ke US${=f0_aturan} ribu. Ambang tunggal "
-          "tidak dapat digabung: *payable* paduan dan pemulihan yang masing-masing tepat di ambangnya bersama memberi NPV "
-          "L1 US${=gab_npv} juta."),
-    ("fig", "ea_pohon_keputusan.png", "Gambar 5. Aturan bergerbang dari Fase 0 sampai tahap akhir (panah kanan: gagal)."),
+          "uji pemisah, dan uji distilasi, serta menanyakan status produk ke Kementerian Lingkungan Hidup (KLH). "
+          "Membangun L2 sekarang merugi pada {=rugi_sekarang} kasus. Dengan aturan bergerbang (Gambar 8), REMIND "
+          "membangun pada {=f0_bangun} kasus, peluang rugi turun ke {=f0_rugi_total}, dan harapan NPV naik ke "
+          "US${=f0_aturan} ribu. Pada {=skala_real} t, cukup langkah tanpa biaya: faktur, tonase, dan minat "
+          "pembeli. L1 beroperasi sekitar bulan 23 dan L2 bulan 36 (Gambar 9)."),
+    ("fig", "ea_pohon_keputusan.png", "Gambar 8. Aturan bergerbang (panah kanan: gagal)."),
+    ("fig", "ea_peta_jalan.png", "Gambar 9. Peta jalan bergerbang (jalur AMDAL)."),
     ("h2", "3.4 Pasar, perizinan, energi, dan K3"),
     ("p", "Permendag 6/2026 melarang ekspor paduan timah, skrap timah, dan timah batangan <99,9% Sn [@permendag6], "
-          "sehingga L1, L2, dan kondensat harus dijual ke pembeli domestik berizin. *Crude tin* belum memiliki standar produk dan berisiko tetap berstatus limbah B3 [@permenlhk6]. "
-          "Peleburan timah hitam wajib AMDAL pada semua besaran [@permenlhk4]. L2 memakai listrik {=kwh_t_sn} kWh per ton "
-          "Sn ({=tco2_t_sn} t CO_{2}), dan {=logam_jual} Sn+Pb umpan terjual. *Baghouse* menargetkan Pb "
-          "5 mg/Nm^{3} [@permenlh4], paparan Pb dipantau terhadap nilai ambang batas 0,05 mg/m^{3} [@permenaker5], dan "
-          "*dross* ber-Al disimpan kering untuk mencegah pelepasan arsin dan stibin (Lampiran K)."),
+          "sehingga L1, L2, dan kondensat harus dijual ke pembeli domestik berizin. *Crude tin* belum memiliki standar "
+          "produk dan berisiko tetap berstatus limbah B3 [@permenlhk6]. Peleburan timah hitam wajib AMDAL pada semua "
+          "besaran [@permenlhk4]. L2 menjual {=rec_l2} Sn umpan sebagai *crude tin* dan {=pb_kondensat_pct} Pb sebagai "
+          "kondensat (Gambar 10a), dengan listrik {=kwh_t_sn} kWh dan {=tco2_t_sn} t CO_{2} per ton Sn (Gambar 10b). "
+          "*Baghouse* menargetkan Pb 5 mg/Nm^{3} [@permenlh4], paparan Pb dipantau terhadap nilai ambang batas "
+          "0,05 mg/m^{3} [@permenaker5], dan *dross* ber-Al disimpan kering untuk mencegah pelepasan arsin dan stibin "
+          "(Lampiran K)."),
+    ("fig", "ea_aliran_energi.png", "Gambar 10. Tujuan logam dan listrik per t Sn."),
 
     ("h1", "4. KESIMPULAN"),
     ("p", "(1) Fluks tidak memisahkan Sn dan Pb; pemisahannya memerlukan distilasi vakum. (2) Kemurnian yang dituju "
@@ -165,7 +173,7 @@ ISI = [
           "menurut rata-rata Monte Carlo mulai ~{=x_mc_l2} t/bulan. (3) Pada {=skala} t/bulan, NPV L2 US${=npv_l2} juta "
           "setara L1, tetapi rata-ratanya US${=mc_rata_l2} juta; pada ~{=skala_real} t/bulan tidak ada level yang "
           "layak. (4) REMIND sebaiknya menjalankan Fase 0, dimulai dari faktur p_{0} dan minat pembeli domestik "
-          "berizin, dan membangun hanya bila uji gabungan Gambar 5 lolos. Elektrorefining ditunda sampai Ag umpan "
+          "berizin, dan membangun hanya bila uji gabungan Gambar 8 lolos. Elektrorefining ditunda sampai Ag umpan "
           "≥{=ag} atau skala ≥{=x23} t/bulan."),
 ]
 
@@ -307,13 +315,13 @@ LAMPIRAN = [
      [f"model:{k}" for k in ("9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7", "9.8", "10.1", "10.2")]),
     ("J", "Perbandingan dengan Data Luar dan Konteks REMIND", ["model:11.", "model:12."]),
     ("K", "K3 dan Lingkungan", ["md:EA/lampiran/Lampiran_K_K3_lingkungan.md"]),
-    ("L", "Peta Jalan dan Gerbang Keputusan", ["md:EA/lampiran/Lampiran_L_peta_jalan.md", "fig:fullpaper/gambar/peta_jalan.png"]),
+    ("L", "Peta Jalan dan Gerbang Keputusan", ["md:EA/lampiran/Lampiran_L_peta_jalan.md"]),
     ("M", "CAPEX per Alat", ["model:5g."]),
     ("N", "Kurva Kemurnian, Opsi Dross, Payable, dan Kebutuhan Kas", ["model:5e.", "model:5f.", "model:5h.", "model:5i."]),
 ]
 
 # Lampiran K dan L dipakai bersama Full Paper; rujukan bab/gambar Full Paper di dalamnya diganti untuk naskah ini.
-RUJUKAN_EA = {"Gambar 6.3": "Gambar 5", "Gambar 7.1": "Gambar L.1", "Bab 6.6": "Bab 3.3", "Tabel 6.3": "Lampiran I.5"}
+RUJUKAN_EA = {"Gambar 6.3": "Gambar 8", "Gambar 7.1": "Gambar 9", "Bab 6.6": "Bab 3.3", "Tabel 6.3": "Lampiran I.5"}
 
 # kunci angka yang dipakai naskah (dicek ulang terhadap teks PDF di build.py)
 KUNCI_NASKAH = sorted(set(PLACEHOLDER.findall(ABSTRAK + repr(ISI))))

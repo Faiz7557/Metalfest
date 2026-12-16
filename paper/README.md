@@ -16,8 +16,8 @@ Peringatan `docx2pdf: AttributeError/com_error` di akhir konversi tidak masalah;
 |---|---|
 | Judul, abstrak, teks bab, tabel isi, caption, kata kunci, peta lampiran | `paper/script/content.py` |
 | Angka model, tabel lampiran | `model/case02_model.py`, lalu `python model/case02_model.py` dan `python model/angka_fp.py` |
-| Gambar kolom naskah (Gambar 1–5, lebar 7,6 cm, `ea_*.png`) | `model/gambar_ea.py` |
-| Gambar lampiran (B.1, I.1, L.1) | `model/gambar_fp.py` (gambar Full Paper, lebar 15,5 cm) |
+| Gambar kolom naskah (Gambar 1–10, lebar 7,6 cm, `ea_*.png`) | `model/gambar_ea.py`, satu fungsi per gambar |
+| Gambar lampiran (B.1, I.1) | `model/gambar_fp.py` (gambar Full Paper, lebar 15,5 cm) |
 | Lampiran K dan L (dipakai bersama Full Paper) | `EA/lampiran/Lampiran_K_K3_lingkungan.md`, `EA/lampiran/Lampiran_L_peta_jalan.md` |
 | Format (font, margin, kolom, lebar tabel) | `paper/script/build.py` |
 
@@ -41,7 +41,7 @@ Markup di `content.py`: `*miring*`, `**tebal**`, `_{sub}`, `^{sup}`, sitasi `[@k
 - Tidak ada em dash dan placeholder `{=` di naskah dan lampiran; setiap sitasi ada di `PUSTAKA`.
 - Kata kunci 5, urut alfabet.
 - Halaman isi ≤4 (DAFTAR PUSTAKA mulai halaman baru).
-- Kata di halaman isi ≤1.490 (hitungan ketat dari PDF: judul, identitas, caption, tabel, kata kunci ikut dihitung; tanda hubung dan garis miring memisah kata). Batas lomba 1.500; hitungan Word pada DOCX lebih rendah. Build 16 Des: 1.477.
+- Kata di halaman isi ≤1.480 menurut hitungan gaya Word (dipisah spasi; judul, identitas, abstrak, caption, tabel, kata kunci ikut). Basis ini dipilih tim (16 Des 2026); batas lomba 1.500. Build 16 Des: 1.465, sama persis dengan Word Count Microsoft Word pada DOCX. Hitungan ketat (tanda hubung memisah kata, 1.526) hanya dilaporkan. Teks di dalam gambar tidak terhitung.
 - Setiap angka `{=kunci}` yang dipakai tampil di halaman isi PDF.
 - Nama file = `<judul polos>_<TIM>_Extended Abstract_Engineering Case Competition`, dan judul halaman 1 sama dengan `JUDUL`.
 
@@ -55,8 +55,10 @@ Markup di `content.py`: `*miring*`, `**tebal**`, `_{sub}`, `^{sup}`, sitasi `[@k
 
 ## Catatan teknis
 
-- Gambar kolom dibuat pada lebar persis 7,6 cm, jadi ukuran huruf di kode = ukuran cetak. Teks di dalam gambar tidak ikut hitungan kata.
-- Halaman 3 kolom kanan menyisakan ruang karena Gambar 4 tidak muat dan pindah ke halaman 4. Menambah ±15 kata di Bab 3.3 masih aman; lebih dari itu cek ulang jumlah halaman.
+- Gambar kolom dibuat pada lebar persis 7,6 cm, jadi ukuran huruf di kode = ukuran cetak (6–7 pt). Diagram (Gambar 2 dan 8) memakai `_kanvas(tinggi, cetak)`: koordinat tetap, tinggi cetak dimampatkan.
+- Sepuluh gambar: 1 rasio Sn/Pb + Ellingham, 2 diagram alir, 3 jendela operasi (CALPHAD dari `model/calphad/s1_drossing_hasil.csv`, MIVM dari `mivm_pbsn.w_residu`), 4 kurva kemurnian, 5 peta keputusan, 6 tornado + harga Sn impas, 7 Monte Carlo + nilai data, 8 gerbang, 9 Gantt, 10 aliran Sn/Pb + listrik.
+- Halaman isi penuh (sisa ≤1,6 cm per kolom). Celah besar muncul bila gambar tidak muat di dasar kolom dan pindah ke kolom berikut. Urutan yang sekarang sengaja: Gambar 3 sebelum paragraf panjang 3.1, Gambar 2 setelah subbab 2.2. Setelah menambah teks atau tinggi gambar, jalankan build dan ukur sisa per kolom; ubah tinggi `figsize` di `gambar_ea.py` dulu sebelum memotong teks.
+- Judul bab memakai spasi sebelum 8 pt, bukan baris kosong.
 - Filter catatan internal (`INTERNAL`) dan `rapikan()` (subskrip, −US$, flux → fluks) ada di `build.py` dan dipakai juga oleh `build_fp.py`.
 
 ## Belum beres (perlu tim)

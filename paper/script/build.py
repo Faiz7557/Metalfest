@@ -25,7 +25,7 @@ OUT = ROOT / "paper" / "output"
 MODEL_MD = ROOT / "model" / "output_case02.md"
 FONT = "Times New Roman"
 KOLOM_CM = 7.6
-BATAS_KATA = 1490          # aturan 500-1.500; hitungan ketat di halaman isi, sisakan margin 10
+BATAS_KATA = 1480          # aturan 500-1.500, hitungan gaya Word (dipisah spasi) di halaman isi; margin 20
 BATAS_HAL = 4
 
 # § di output model -> kode lampiran
@@ -205,9 +205,10 @@ def bangun_inti(doc, nomor):
     for i, b in enumerate(C.ISI):
         jenis = b[0]
         if jenis == "h1":
+            h = par(doc, b[1], WD_ALIGN_PARAGRAPH.LEFT, bold=True).paragraph_format
+            h.keep_with_next = True
             if i:
-                par(doc)
-            par(doc, b[1], WD_ALIGN_PARAGRAPH.LEFT, bold=True).paragraph_format.keep_with_next = True
+                h.space_before = Pt(8)   # pengganti baris kosong: hemat ruang, jarak tetap terlihat
         elif jenis == "h2":
             par(doc, b[1], WD_ALIGN_PARAGRAPH.LEFT, bold=True, italic=True).paragraph_format.keep_with_next = True
         elif jenis == "p":
@@ -383,7 +384,8 @@ def hitung_ketat(s):
 
 
 def hitung_kata(nomor):
-    teks = [C.ABSTRAK]
+    """Kata gaya Word (dipisah spasi) di halaman isi: judul, identitas, abstrak, bab, caption, tabel, kata kunci."""
+    teks = [C.JUDUL, C.PENULIS, *C.AFILIASI, "ABSTRAK", C.ABSTRAK, "Kata Kunci: " + "; ".join(C.KATA_KUNCI)]
     for b in C.ISI:
         if b[0] in ("h1", "h2", "p"):
             teks.append(b[1])
@@ -391,7 +393,7 @@ def hitung_kata(nomor):
             teks.append(b[2])
         else:
             teks += [b[1], b[4]] + [" ".join(map(str, r)) for r in [b[2]] + b[3]]
-    return hitung_ketat(teks_polos(ganti_sitasi(" ".join(teks), nomor)))
+    return len(teks_polos(ganti_sitasi(" ".join(teks), nomor)).split())
 
 
 def cek_isi(nomor):
@@ -423,7 +425,7 @@ def cek_pdf(pdf):
     assert hal_pustaka <= BATAS_HAL, f"isi {hal_pustaka} halaman > {BATAS_HAL}"
     # hitung kata gaya Word: semua teks halaman isi (judul, identitas, caption, tabel, kata kunci)
     n_pdf = sum(hitung_ketat(d[i].get_text()) for i in range(hal_pustaka))
-    assert n_pdf <= BATAS_KATA, f"kata di halaman isi {n_pdf} > {BATAS_KATA}"
+    # hitungan ketat (tanda hubung dan garis miring memisah kata) hanya dilaporkan
     cek_angka_judul(d, hal_pustaka, pdf)
     return hal_pustaka, len(d), fonts, n_pdf
 
@@ -509,7 +511,7 @@ def main():
         print("peringatan docx2pdf:", type(e).__name__)
     assert pdf_path.exists() and pdf_path.stat().st_mtime >= docx_path.stat().st_mtime, "PDF gagal dibuat"
     hal, total, fonts, n_pdf = cek_pdf(pdf_path)
-    print(f"OK: {n_kata} kata naskah, {n_pdf} kata halaman isi, isi {hal} halaman (total {total}), {len(nomor)} pustaka, "
+    print(f"OK: {n_kata} kata (gaya Word), {n_pdf} kata ketat dari PDF, isi {hal} halaman (total {total}), {len(nomor)} pustaka, "
           f"{len(C.KUNCI_NASKAH)} angka JSON cocok, font {sorted(fonts)}")
     laporan_font(pdf_path)
     print(pdf_path)
