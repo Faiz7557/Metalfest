@@ -47,18 +47,8 @@ C.LAMPIRAN = [
 ]
 B.SEKSI_KE_LAMPIRAN.update({"9": "I", "10": "I"})
 
-SUBSKRIP = re.compile(r"([αβγ]|(?<![\w}])[xp]\*?|ΔH|V|η)_(Pb|Sn|uap|sel|vdf)\b")
-
-
-def rapikan(s):
-    """γ_Pb -> subskrip, p*_Pb -> p° (tanda * bentrok dengan markup miring), US$−0,03 -> −US$0,03."""
-    s = SUBSKRIP.sub(lambda m: m.group(1).replace("*", "°") + "_{" + m.group(2) + "}", s)
-    return s.replace("US$−", "−US$")
-
-
+rapikan, INTERNAL = B.rapikan, B.INTERNAL      # dipakai bersama naskah EA
 TANDA = re.compile(r"\{=(\w+)\}")
-# catatan kerja tim (nama berkas riset) tidak ikut ke naskah
-INTERNAL = re.compile(r"\s*\((?:[^()]|\([^()]*\))*?(?:putaran\s?\d|audit/|output_rm1|gelombang)(?:[^()]|\([^()]*\))*?\)")
 
 
 def baca():

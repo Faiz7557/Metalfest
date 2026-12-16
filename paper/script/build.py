@@ -31,17 +31,31 @@ BATAS_HAL = 4
 # § di output model -> kode lampiran
 SEKSI_KE_LAMPIRAN = {"1": "A", "2": "B", "3": "B", "3b": "C", "3c": "D", "4": "E", "4b": "E", "5": "F", "5b": "F",
                      "6": "G", "7": "G", "8": "G", "7b": "H", "9": "I", "10": "I", "11": "J", "12": "J"}
-LEBAR_TABEL = {"Tabel 1": [2.7, 2.2, 2.7], "Tabel 2": [1.0, 1.95, 1.2, 1.65, 1.8],
-               "Tabel 3": [3.9, 1.25, 1.25, 1.2]}  # cm, total 7,6
-CAPTION_LAMPIRAN = {
-    "diagram_alir_aliran.png": "Diagram alir S0–S3 dengan nomor aliran, batas produk L1–L3, dan tabel aliran (kg/bulan).",
-    "ketidakpastian.png": "Ketidakpastian keputusan pada 7,5 t solder/bulan: peluang tiap level terbaik, sebaran NPV, dan tornado NPV L2.",
-    "peta_jalan.png": "Peta jalan implementasi dan gerbang keputusan (CAPEX kumulatif; arsir: bersyarat).",
+LEBAR_TABEL = {"Tabel 1": [2.55, 2.45, 2.6], "Tabel 2": [1.0, 3.2, 1.4, 2.0],
+               "Tabel 3": [2.8, 1.2, 1.2, 1.2, 1.2]}  # cm, total 7,6
+CAPTION_LAMPIRAN = {   # gambar lampiran = gambar Full Paper (lebar 15,5 cm)
+    "fullpaper/gambar/diagram_alir.png": "Diagram alir rute utama S0–S2, cabang spesifikasi L1, dan dua tahap akhir "
+                                         "bersyarat (kg/bulan pada 7,5 t solder kasar).",
+    "fullpaper/gambar/ketidakpastian.png": "(a) Peluang tiap level menjadi yang terbaik menurut skala; (b) sebaran NPV "
+                                           "pada 7,5 t solder/bulan (p0 55%).",
+    "fullpaper/gambar/peta_jalan.png": "Peta jalan bertahap pada jalur AMDAL dengan CAPEX kumulatif; pada jalur paket, "
+                                       "tungku S2 dipesan di G0.",
 }
-LEBAR_LAMPIRAN = {"ketidakpastian.png": 9.5}   # gambar satu kolom: cm, selain itu 15,5
+LEBAR_LAMPIRAN = {}   # cm per gambar lampiran; selain itu 15,5
 
 # ---------- sitasi ----------
 SITASI = re.compile(r"\[@([^\]]+)\]")
+
+# ---------- teks bersama EA dan Full Paper (lampiran dari output model) ----------
+SUBSKRIP = re.compile(r"([αβγ]|(?<![\w}])[xp]\*?|ΔH|V|η)_(Pb|Sn|uap|sel|vdf)\b")
+# catatan kerja tim (nama berkas riset) tidak ikut ke naskah
+INTERNAL = re.compile(r"\s*\((?:[^()]|\([^()]*\))*?(?:putaran\s?\d|audit/|output_rm1|gelombang)(?:[^()]|\([^()]*\))*?\)")
+
+
+def rapikan(s):
+    """γ_Pb -> subskrip, p*_Pb -> p° (tanda * bentrok dengan markup miring), US$−0,03 -> −US$0,03, flux -> fluks (KBBI)."""
+    s = SUBSKRIP.sub(lambda m: m.group(1).replace("*", "°") + "_{" + m.group(2) + "}", s)
+    return re.sub(r"\bflux\b", "fluks", s.replace("US$−", "−US$"))
 
 
 def nomori_sitasi():
@@ -204,6 +218,7 @@ def bangun_inti(doc, nomor):
         elif jenis == "tab":
             _, cap, header, rows, catatan = b
             par(doc, cap, WD_ALIGN_PARAGRAPH.CENTER, 10).paragraph_format.keep_with_next = True
+            rows = [[ganti_sitasi(str(c), nomor) for c in r] for r in rows]
             tabel(doc, header, rows, 9, LEBAR_TABEL[cap.split(".")[0]], satu_blok=True)
             par(doc, ganti_sitasi(catatan, nomor), WD_ALIGN_PARAGRAPH.LEFT, 9)
     par(doc)
@@ -348,7 +363,8 @@ def bangun_lampiran(doc, nomor):
             jenis, arg = s.split(":", 1)
             if jenis == "fig":
                 n_fig += 1
-                gambar(doc, GBR / arg, LEBAR_LAMPIRAN.get(arg, 15.5)).paragraph_format.keep_with_next = True
+                gambar(doc, ROOT / arg if "/" in arg else GBR / arg,
+                       LEBAR_LAMPIRAN.get(arg, 15.5)).paragraph_format.keep_with_next = True
                 par(doc, f"Gambar {kode}.{n_fig}. {CAPTION_LAMPIRAN[arg]}", WD_ALIGN_PARAGRAPH.CENTER, 10)
                 par(doc)
             else:
@@ -386,8 +402,8 @@ def cek_isi(nomor):
     assert "{=" not in semua + lamp, "placeholder tersisa"
     assert C.KATA_KUNCI == sorted(C.KATA_KUNCI, key=lambda k: teks_polos(k).lower()), "kata kunci tidak alfabetis"
     assert len(C.KATA_KUNCI) == 5
-    tak_dipakai = set(C.PUSTAKA) - set(nomor)
-    assert not tak_dipakai, f"pustaka tidak disitasi: {tak_dipakai}"
+    # PUSTAKA dipakai bersama Full Paper; yang tidak disitasi di sini tidak dicetak
+    print(f"  {len(set(C.PUSTAKA) - set(nomor))} entri pustaka hanya dipakai Full Paper (tidak dicetak)")
     n = hitung_kata(nomor)
     assert 500 <= n <= BATAS_KATA, f"jumlah kata {n}"
     return n
@@ -422,12 +438,14 @@ def cek_angka_judul(d, hal_pustaka, pdf):
     js = ROOT / "model" / "angka_naskah.json"
     assert js.stat().st_mtime >= (ROOT / "model" / "case02_model.py").stat().st_mtime, \
         "angka_naskah.json lebih tua dari case02_model.py: jalankan model dulu"
-    isi = _rapat(" ".join(d[i].get_text() for i in range(hal_pustaka)))
-    hilang = [k for k in C.KUNCI_NASKAH if _rapat(C._ANGKA[k].replace("-", "−")) not in isi]
+    # "US$−0,02" dicetak "−US$0,02": lambang mata uang diabaikan saat mencocokkan
+    isi = _rapat(" ".join(d[i].get_text() for i in range(hal_pustaka))).replace("US$", "")
+    hilang = [k for k in C.KUNCI_NASKAH if _rapat(C._ANGKA[k].replace("-", "−")).replace("US$", "") not in isi]
     assert not hilang, f"nilai JSON tidak ditemukan di halaman isi: {hilang}"
-    # judul halaman 1 = judul di nama file (titik dua dibuang karena Windows)
-    assert C.JUDUL.replace(":", "") == C.JUDUL_FILE and pdf.name.startswith(C.JUDUL_FILE)
-    assert _rapat(C.JUDUL).lower() in _rapat(d[0].get_text()).lower(), "judul halaman 1 beda dengan C.JUDUL"
+    # judul halaman 1 = judul di nama file (markup dan titik dua dibuang karena Windows)
+    polos = teks_polos(C.JUDUL)
+    assert polos.replace(":", "") == C.JUDUL_FILE and pdf.name.startswith(C.JUDUL_FILE + "_" + C.TIM + "_")
+    assert _rapat(polos).lower() in _rapat(d[0].get_text()).lower(), "judul halaman 1 beda dengan C.JUDUL"
 
 
 def laporan_font(pdf):
@@ -462,12 +480,19 @@ def laporan_font(pdf):
 
 
 def main():
+    global baris_lampiran
     if "--cepat" not in sys.argv:
-        subprocess.run([sys.executable, "gambar.py"], cwd=ROOT / "model", check=True)
+        for f in ("gambar_fp.py", "gambar_ea.py"):   # gambar lampiran (Full Paper) dan gambar kolom naskah
+            subprocess.run([sys.executable, f], cwd=ROOT / "model", check=True)
+    asli = baris_lampiran       # rujukan bab/gambar Full Paper di lampiran bersama -> nomor naskah ini
+
+    def baris_lampiran():
+        ganti = lambda s: re.sub("|".join(map(re.escape, C.RUJUKAN_EA)), lambda m: C.RUJUKAN_EA[m.group(0)], s)
+        return {k: (j, [rapikan(INTERNAL.sub("", ganti(x))) for x in v]) for k, (j, v) in asli().items()}
     nomor = nomori_sitasi()
     n_kata = cek_isi(nomor)
     doc = Document()
-    doc.core_properties.title = C.JUDUL
+    doc.core_properties.title = teks_polos(C.JUDUL)
     doc.core_properties.author = re.sub(r"\^\{\d\}", "", C.PENULIS)
     atur_dokumen(doc)
     bangun_inti(doc, nomor)
